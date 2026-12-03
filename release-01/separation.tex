@@ -3,7 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Entanglement-assisted zero-error capacity below the Lovasz number on a classical graph},pdfauthor={Information Composition (AI-generated manuscript)}}
+\hypersetup{pdftitle={Entanglement-assisted zero-error capacity below the Lovasz number on a classical graph},pdfauthor={Information Composition}}
 \newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill\(\square\)\par\smallskip}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -26,7 +26,7 @@ below the Lov\'asz number on a classical graph\par}
 \vspace{11pt}
 {\large Information Composition\par}
 \vspace{3pt}
-{\small AI-generated research manuscript \quad $\cdot$ \quad December 2026\par}
+{\small December 2026\par}
 \end{center}
 
 \begin{abstract}
@@ -184,6 +184,11 @@ A primal feasible matrix is $X_0=(I+\bar A/3)/112$. The displayed spectrum of $\
 Its eigenvalues on the three subspaces above are $0$, $168/5$ and $0$. For any feasible $X$, the edge constraints give $\langle A,X\rangle=0$. Thus $0\le\langle S,X\rangle=28-\langle J,X\rangle$. The two certificates give $\vartheta(G)=28$ and finish the proof of Theorem~\ref{thm:main}.
 
 Cubitt et al.~\cite{cmrs} proved the one-use bound $\alpha^*(H)\le\vartheta^-(H)$, where the Schrijver theta program adds entrywise nonnegativity to the primal constraints. Here $X_0$ is entrywise nonnegative. Its tensor power is feasible for $G^{\boxtimes n}$ because every graph edge has an adjacent coordinate, at which the matrix entry is zero. Its objective is $28^n$. Since the ordinary Lov\'asz number is multiplicative under strong products~\cite{lovasz}, $\vartheta^-(G^{\boxtimes n})=28^n$ at every length.
+\section*{Contributions and edition}
+Erald Cala directed the research at Information Composition. AI systems developed the arguments and drafted this manuscript. Separate AI readers checked the proofs.
+
+Release 001, version 1.1 (3 December 2026). This editorial revision moves the contribution disclosure from the title page. The mathematics and references are unchanged. The manuscript is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
 \begin{thebibliography}{13}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{beigi}
 S. Beigi, \emph{Entanglement-assisted zero-error capacity is upper bounded by the Lov\'asz theta function}, Phys. Rev. A \textbf{82} (2010), 010303(R).

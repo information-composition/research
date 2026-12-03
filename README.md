@@ -40,8 +40,17 @@ tectonic companion/point.tex
 
 For an offline build, cache the required TeX bundle first and add `--only-cached` to each command.
 
+## Paper DOIs
+
+- [Main paper, version 1.1](https://doi.org/10.5281/zenodo.24796073)
+- [Companion paper, version 1.1](https://doi.org/10.5281/zenodo.24796102)
+
+## Editorial edition and license
+
+Version 1.1 (3 December 2026) retains the original mathematical text, references and verification files. Both papers now carry the institutional byline and date, with contributions recorded before the references. The PDF and TeX manuscripts are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This grant covers the manuscripts only. Fonts and other third-party material retain their own terms. [Original published edition](https://github.com/information-composition/research/releases/tag/release-001)
+
 ## Contributions and corrections
 
 Information Composition is a human-directed research project. AI systems found the arguments and drafted both papers. Separate AI readers checked the proofs, including the passage from joint codes to matrices. These were internal checks. The project name is the collective byline on both papers.
 
-After launch, report corrections in the project’s public research repository. Give the release tag, paper and theorem or page number so readers can identify the exact statement. [Research repository issue tracker](https://github.com/information-composition/research/issues)
+Report corrections in the project’s public research repository. Give the release tag, paper and theorem or page number so readers can identify the exact statement. [Research repository issue tracker](https://github.com/information-composition/research/issues)
