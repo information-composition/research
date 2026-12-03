@@ -1,0 +1,228 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Entanglement-assisted zero-error capacity below the Lovasz number on a classical graph},pdfauthor={Information Composition (AI-generated manuscript)}}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Entanglement-assisted zero-error capacity\\[3pt]
+below the Lov\'asz number on a classical graph\par}
+\vspace{11pt}
+{\large Information Composition\par}
+\vspace{3pt}
+{\small AI-generated research manuscript \quad $\cdot$ \quad December 2026\par}
+\end{center}
+
+\begin{abstract}
+The collinearity graph of the elliptic quadric $Q^-(5,3)$ has entanglement-assisted zero-error capacity at most $55/2$, while its Lov\'asz number is $28$. For every block length $n$, the number of messages is at most $(55/2)^n$, even when the parties share an arbitrary finite-dimensional state and use joint measurements across all channel uses. The proof pairs the positive conditional states of a code with two vector families from a rank-$22$ fitting matrix. A trace-norm inequality bounds the sum of the resulting message contributions independently of the shared dimension.
+\end{abstract}
+
+\section{The channel and the separation}
+
+Two distinct inputs of a classical channel are adjacent in its \emph{confusability graph} if some output can occur for either input. We also call each input confusable with itself. For $n$ independent channel uses, two words are confusable exactly when their letters are confusable in every coordinate. The graph on these words is the strong power $G^{\boxtimes n}$.
+
+Let $\alpha^*(H)$ be the largest number of messages that an entanglement-assisted code can send through a channel with graph $H$ and zero probability of error. The parties may share any finite-dimensional bipartite state and use arbitrary local measurements. All communication goes from sender to receiver through the channel. In multiplicative units the capacity is
+\[
+ \Theta_*(G)=\sup_{n\ge1}\alpha^*(G^{\boxtimes n})^{1/n}.
+\]
+Taking $\log_2$ gives the capacity in bits per use. Concatenating independent codes shows that the supremum is also the limit as $n\to\infty$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be the collinearity graph of the elliptic quadric $Q^-(5,3)$, also written $Q(5,3)$. For every $n\ge1$,
+\[
+ \alpha^*(G^{\boxtimes n})\le (55/2)^n,
+ \qquad \Theta_*(G)\le 55/2 < 28 = \vartheta(G).
+\]
+\end{theorem}
+
+Beigi~\cite{beigi} and Duan, Severini and Winter~\cite{dsw} proved that the Lov\'asz number~\cite{lovasz} upper bounds the assisted capacity. Leung et al.~\cite[\S5]{lmmor} asked whether this bound can be strict. Theorem~\ref{thm:main} answers that question and refutes universal equality, stated as Conjecture~19 by Li and Zuiddam~\cite{lz}. Their fractional Haemers bound applies to codes with maximally entangled states and projective measurements. Wang and Duan~\cite{wd} obtained a separation on quantum channels with qutrit inputs and outputs. The channel here takes a vertex $u$ as input and returns a uniformly random graph edge incident to $u$.
+
+\section{A trace-norm packing inequality}
+
+Throughout, $T^*$ denotes the adjoint, $S\preceq T$ means that $T-S$ is positive semidefinite, and $\|T\|_1$ denotes the sum of the singular values. All spaces are finite-dimensional complex Hilbert spaces.
+
+\begin{lemma}\label{lem:packing}
+Let $K\succeq0$ on $\HH$. For $1\le i\le M$, let $C_i$ and $D_i$ map into $\HH$, each from its own domain. Suppose that
+\[
+ C_i C_i^*\preceq K,\qquad D_i D_i^*\preceq K,\qquad
+ C_i^*D_j=0\quad (i\ne j).
+\]
+Then $\displaystyle\sum_{i=1}^M\|C_i^*D_i\|_1\le\tr K$.
+\end{lemma}
+
+\begin{proof}
+The range bounds put every image in $\supp K$. Restrict to this space. The maps $U_i=K^{-1/2}C_i$ and $V_i=K^{-1/2}D_i$ are contractions since $U_iU_i^*,V_iV_i^*\preceq I$. For each positive singular value $s$ of $C_i^*D_i$, take the corresponding left and right unit vectors $p,q$ in a singular value decomposition and set $x=U_i p$, $y=V_i q$. Order the resulting triples $(s_j,x_j,y_j)$ by decreasing $s_j$, counting multiplicity. The vectors have norm at most one, and
+\[
+ x_j^*K y_\ell=s_j\,\delta_{j\ell}.
+\]
+For vectors from the same message this is the singular value decomposition. For vectors from two messages it follows from $C_i^*D_{i'}=0$.
+
+Write $b$ for the number of triples. Their pairing matrix has rank $b$, so $b\le\rank K$. If $b=0$, the conclusion holds at once. Write $\kappa_1\ge\cdots\ge\kappa_{\rank K}>0$ for the eigenvalues on $\supp K$. For $1\le k\le b$, the determinant of the first $k$ pairings gives
+\begin{align*}
+ \prod_{j=1}^k s_j
+ &=\big|\langle x_1\wedge\cdots\wedge x_k,
+    (\wedge^k K)(y_1\wedge\cdots\wedge y_k)\rangle\big|\\
+ &\le \|x_1\wedge\cdots\wedge x_k\|\,
+    \|\wedge^k K\|\,\|y_1\wedge\cdots\wedge y_k\|
+ \le \prod_{j=1}^k\kappa_j .
+\end{align*}
+Indeed, Hadamard's determinant inequality bounds each volume by the product of its vector norms. In an eigenbasis of $K$, the largest eigenvalue of $\wedge^kK$ is $\kappa_1\cdots\kappa_k$.
+
+For $t>0$ set $\log_+t=\max(0,\log t)$. Given $a>0$, divide each of the product bounds by $a^k$, take logarithms, and maximize over $0\le k\le b$, using the empty product for $k=0$. Since both lists decrease, this gives
+\[
+ \sum_{j=1}^{b}\log_+(s_j/a)\le
+ \sum_{j=1}^{\rank K}\log_+(\kappa_j/a).
+\]
+Integrate over $a>0$. The identity $\int_0^\infty\log_+(s/a)\,da=s$ converts the left side to $\sum_i\|C_i^*D_i\|_1$ and the right side to $\tr K$.
+\end{proof}
+
+\section{From a physical code to a pair of maps}
+
+Consider a code on a graph $H$. For message $i$ and channel input $u$, let $B_{i,u}$ be Bob's unnormalized conditional state after Alice obtains outcome $u$. For a shared state $\omega$ and Alice's measurement effects $E_{i,u}$, it is
+\[
+ B_{i,u}=\tr_{A}\big[(\sqrt{E_{i,u}}\otimes I)\,\omega\,
+                      (\sqrt{E_{i,u}}\otimes I)\big].
+\]
+Thus $B_{i,u}\succeq0$ and $\sum_u B_{i,u}=\rho$, where $\rho=\tr_A\omega$ has trace one and is independent of $i$. For channel transition probabilities $p(y\mid u)$, Bob's state at output $y$ for message $i$ is proportional to $\sum_u p(y\mid u) B_{i,u}$ when that output occurs. Perfect decoding requires mutually orthogonal supports for these sums at distinct messages. A positive summand has support inside that of the sum, so
+\begin{equation}\label{eq:cross}
+ B_{i,u} B_{j,v}=0
+ \quad\text{if }i\ne j\text{ and }u,v\text{ are confusable}.
+\end{equation}
+This includes $u=v$. Conversely, any such family comes from measuring a purification of $\rho$. In a Schmidt basis on $\supp\rho$, Alice takes effects $(\rho^{-1/2}B_{i,u}\rho^{-1/2})^{\mathsf T}$. They sum to the identity for each $i$. At each output Bob can distinguish the messages by their orthogonal supports~\cite[Theorem~1]{clmw}.
+
+\begin{proposition}\label{prop:vectors}
+Suppose that each vertex $u$ of $H$ has vectors $a_u,b_u\in\C^r$ of norm at most one. Suppose $a_u^*b_v=0$ on distinct nonedges and $a_u^*b_u=\delta>0$ for every $u$. Then $\alpha^*(H^{\boxtimes n})\le(r/\delta)^n$ for all $n\ge1$.
+\end{proposition}
+
+\begin{proof}
+Let $\HH=\supp\rho$. For each message $i$, use block columns indexed by $u$ to define maps from $\bigoplus_{u\in V(H)}\HH$ to $\C^r\otimes\HH$:
+\[
+ C_i=\big[\,a_u\otimes\sqrt{B_{i,u}}\,\big]_u,\qquad
+ D_i=\big[\,b_u\otimes\sqrt{B_{i,u}}\,\big]_u .
+\]
+The norm bound implies $a_u a_u^*\preceq I_r$. Therefore
+\[
+ C_iC_i^*=\sum_u a_u a_u^*\otimes B_{i,u}\preceq I_r\otimes\rho=:K.
+\]
+The same bound holds for $D_iD_i^*$. For $i\ne j$, the $(u,v)$ block of $C_i^*D_j$ is $(a_u^*b_v)\sqrt{B_{i,u}}\sqrt{B_{j,v}}$. If $u,v$ form a distinct nonedge, the scalar vanishes. If $u,v$ are equal or adjacent, \eqref{eq:cross} gives orthogonal supports, so the two square roots have zero product. Hence $C_i^*D_j=0$. For each $i$,
+\[
+ \|C_i^*D_i\|_1\ge |\tr(C_i^*D_i)|
+ =\delta\sum_u\tr B_{i,u}=\delta.
+\]
+Lemma~\ref{lem:packing} now gives $M\delta\le\tr(I_r\otimes\rho)=r$ for a code of size $M$.
+
+For a word $(u_1,\ldots,u_n)$ take $\bigotimes_{k=1}^n a_{u_k}$ and $\bigotimes_{k=1}^n b_{u_k}$. Their norms are at most one in dimension $r^n$, and the own-word pairing is $\delta^n$. Distinct nonconfusable words have a distinct nonedge in at least one coordinate. Apply the bound just proved to the whole block, with its single shared marginal and its states conditioned on full input words.
+\end{proof}
+
+\section{The quadric and its fitting matrix}
+
+Over $\mathbb F_3$ define $q(x)=x_1x_2+x_3x_4+x_5^2+x_6^2$. The vertices of $G$ are the projective points represented by the nonzero zeros of $q$ in $\mathbb F_3^6$. Two distinct such points $x,y$ are adjacent when $q(x+y)=0$. This tests whether their polar pairing vanishes, so it is independent of the representatives. The graph has parameters $(112,30,2,10)$~\cite[\S10.34]{bvm}. For completeness the following finite count verifies them directly. Take each projective representative with first nonzero entry $1$. All vector operations in the count are modulo $3$.
+\begin{quote}
+\begin{tabbing}
+\hspace{1.2em}\=\kill
+$P\gets\{x\in\{0,1,2\}^6\setminus\{0\}: q(x)=0,\ \mbox{first nonzero entry of }x=1\}$\\
+For $x\in P$, set $N_x\gets\{y\in P\setminus\{x\}:q(x+y)=0\}$.\\
+The multiset of degrees $|N_x|$ consists of $112$ copies of $30$.\\
+For each unordered pair $\{x,y\}\subset P$, count $(\one_{y\in N_x},|N_x\cap N_y|)$:\\
+\>$(1,2)$ occurs $1680$ times and $(0,10)$ occurs $4536$ times.
+\end{tabbing}
+\end{quote}
+Let $A$ be the adjacency matrix and $J$ the all-ones matrix. Counting common neighbors gives
+\[
+ A\one=30\one,\qquad A^2=30I+2A+10(J-I-A).
+\]
+Haemers used the complement of the Schl\"afli graph for the classical capacity problem~\cite{haemers}. He later gave the elliptic-quadric family $Q^-(5,q)$, its fitting matrix and its classical upper bound $1+q(q^2-q+1)<q^3+1=\vartheta$~\cite[pp.~269--270]{haemers81}. We use his fit at $q=3$, scaled to diagonal one, in the assisted bound of Proposition~\ref{prop:vectors}.
+
+On $\one^\perp$ the eigenvalues satisfy $t^2+8t-20=0$. Their multiplicities sum to $111$, and $\tr A=0$ fixes the two values. The following table lists the eigenvalues on each subspace. Here $\bar A=J-I-A$ is the adjacency matrix of the complement and $F=I-A/2$ is the scaled fitting matrix.
+\[
+\begin{array}{c|rrr}
+\mbox{dimension} &1\ (\mbox{constant line})&90&21\\ \hline
+ A&30&2&-10\\
+ \bar A&81&-3&9\\
+ F&-14&0&6
+\end{array}
+\]
+The matrix $F$ has rank $22$, diagonal entries one, and zeros on distinct nonedges. Its negative eigenspace has projection $J/112$, so $|F|=F+28J/112$. Every diagonal entry of $|F|$ equals $c=5/4$. In the range of $F$ define
+\[
+ a_u=|F|^{1/2}e_u/\sqrt c,\qquad b_u=\sgn(F)a_u .
+\]
+Here $e_u$ is the coordinate vector at $u$ and $\sgn(F)$ acts by the sign of each nonzero eigenvalue. Both vectors have norm one and $a_u^*b_v=F_{uv}/c$. This normalization is the constant-diagonal case of Schur multiplier factorization~\cite{mathias}. Thus Proposition~\ref{prop:vectors} applies with $r=22$ and $\delta=4/5$. It gives
+\[
+ \alpha^*(G^{\boxtimes n})\le \bigl(22/(4/5)\bigr)^n=(55/2)^n .
+\]
+
+Mghirbi and Douglas~\cite[\S8]{md} ask whether $\vartheta$ is the least point of the entanglement-assisted graph spectrum. Every member of their R\'enyi family is at least $\vartheta$. By the spectral characterization of Li and Zuiddam~\cite[Theorem~17]{lz}, $\Theta_*(G)$ is the minimum over all spectral points at $G$. The strict gap in Theorem~\ref{thm:main} therefore answers their question in the negative.
+\newpage
+\section{The Lov\'asz number}
+\enlargethispage{6pt}
+
+Write $\langle S,T\rangle=\tr(ST)$ for Hermitian matrices. The theta program~\cite{lovasz} is
+\[
+ \vartheta(G)=\max\{\langle J,X\rangle:X\succeq0,\ \tr X=1,\
+                                   X_{uv}=0\ \text{for }uv\in E(G)\}.
+\]
+A primal feasible matrix is $X_0=(I+\bar A/3)/112$. The displayed spectrum of $\bar A$ gives $X_0\succeq0$, and its row sums give $\langle J,X_0\rangle=1+81/3=28$. A dual certificate is
+\[
+ S=28I+\tfrac{14}{5}A-J\succeq0.
+\]
+Its eigenvalues on the three subspaces above are $0$, $168/5$ and $0$. For any feasible $X$, the edge constraints give $\langle A,X\rangle=0$. Thus $0\le\langle S,X\rangle=28-\langle J,X\rangle$. The two certificates give $\vartheta(G)=28$ and finish the proof of Theorem~\ref{thm:main}.
+
+Cubitt et al.~\cite{cmrs} proved the one-use bound $\alpha^*(H)\le\vartheta^-(H)$, where the Schrijver theta program adds entrywise nonnegativity to the primal constraints. Here $X_0$ is entrywise nonnegative. Its tensor power is feasible for $G^{\boxtimes n}$ because every graph edge has an adjacent coordinate, at which the matrix entry is zero. Its objective is $28^n$. Since the ordinary Lov\'asz number is multiplicative under strong products~\cite{lovasz}, $\vartheta^-(G^{\boxtimes n})=28^n$ at every length.
+\begin{thebibliography}{13}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{beigi}
+S. Beigi, \emph{Entanglement-assisted zero-error capacity is upper bounded by the Lov\'asz theta function}, Phys. Rev. A \textbf{82} (2010), 010303(R).
+\href{https://arxiv.org/abs/1002.2488}{arXiv:1002.2488}.
+\bibitem{bvm}
+A.~E. Brouwer and H. Van Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press, 2022, \S10.34.
+\href{https://www.cambridge.org/core/books/strongly-regular-graphs/DDAB43256A32177837C0BE6AF647CC8B}{Publisher's edition}.
+\bibitem{clmw}
+T.~S. Cubitt, D. Leung, W. Matthews and A. Winter, \emph{Improving zero-error classical communication with entanglement}, Phys. Rev. Lett. \textbf{104} (2010), 230503.
+\href{https://arxiv.org/abs/0911.5300}{arXiv:0911.5300}.
+\bibitem{cmrs}
+T. Cubitt, L. Man\v cinska, D. Roberson, S. Severini, D. Stahlke and A. Winter, \emph{Bounds on entanglement assisted source-channel coding via the Lov\'asz theta number and its variants}, IEEE Trans. Inform. Theory \textbf{60} (2014), 7330--7344.
+\href{https://arxiv.org/abs/1310.7120}{arXiv:1310.7120}.
+\bibitem{dsw}
+R. Duan, S. Severini and A. Winter, \emph{Zero-error communication via quantum channels, non-commutative graphs and a quantum Lov\'asz theta function}, IEEE Trans. Inform. Theory \textbf{59} (2013), 1164--1174.
+\href{https://arxiv.org/abs/1002.2514}{arXiv:1002.2514}.
+\bibitem{haemers}
+W.~H. Haemers, \emph{On some problems of Lov\'asz concerning the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25} (1979), 231--232.
+\href{https://doi.org/10.1109/TIT.1979.1056027}{doi:10.1109/TIT.1979.1056027}.
+\bibitem{haemers81}
+W.~H. Haemers, \emph{An upper bound for the Shannon capacity of a graph}, in \emph{Algebraic Methods in Graph Theory}, Colloq. Math. Soc. J\'anos Bolyai \textbf{25} (1981), 267--272.
+\href{https://pure.uvt.nl/ws/portalfiles/portal/66733154/UPPER_.PDF}{Original article}.
+\bibitem{lmmor}
+D. Leung, L. Man\v cinska, W. Matthews, M. Ozols and A. Roy, \emph{Entanglement can increase asymptotic rates of zero-error classical communication over classical channels}, Commun. Math. Phys. \textbf{311} (2012), 97--111.
+\href{https://arxiv.org/abs/1009.1195v2}{arXiv:1009.1195v2}.
+\bibitem{lz}
+Y. Li and J. Zuiddam, \emph{Quantum asymptotic spectra of graphs and non-commutative graphs, and quantum Shannon capacities}, 2020, Conjecture~19.
+\href{https://arxiv.org/abs/1810.00744v3}{arXiv:1810.00744v3}.
+\bibitem{lovasz}
+L. Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\href{https://doi.org/10.1109/TIT.1979.1055985}{doi:10.1109/TIT.1979.1055985}.
+\bibitem{mathias}
+R. Mathias, \emph{The Hadamard operator norm of a circulant and applications}, SIAM J. Matrix Anal. Appl. \textbf{14} (1993), 1152--1167.
+\href{https://doi.org/10.1137/0614080}{doi:10.1137/0614080}.
+\bibitem{md}
+N. Mghirbi and S. Douglas, \emph{The Lov\'asz number is not alone: a continuum of R\'enyi points in the entanglement-assisted spectrum of graphs}, 2026.
+\href{https://arxiv.org/abs/2610.20775}{arXiv:2610.20775}.
+\bibitem{wd}
+X. Wang and R. Duan, \emph{Separation between quantum Lov\'asz number and entanglement-assisted zero-error classical capacity}.
+\href{https://arxiv.org/abs/1608.04508}{arXiv:1608.04508}.
+\end{thebibliography}
+\end{document}

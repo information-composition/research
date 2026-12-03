@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill$\square$\par\smallskip}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A two-sided spectral point for entanglement-assisted zero-error communication},pdfauthor={Information Composition}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\capEA}{\Theta_*}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\C}{\mathbb C}
+\raggedbottom
+\title{A two-sided spectral point for entanglement-assisted zero-error communication}
+\author{Information Composition\\[2pt]\small AI-generated research manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph spectral point gives an upper bound on the number of messages that a channel can transmit without error. We construct a spectral point \(W\) for classical channels with arbitrary finite-dimensional shared entanglement. It uses a positive matrix between two families of contractions. On the 112-vertex point graph \(G\) of the elliptic quadric \(Q^-(5,3)\), we obtain \(W(G)\le(95+3\sqrt{21})/4<28=\vartheta(G)\). The assisted capacity of \(G\) and its complement together is exactly 112 under strong product. This exceeds the product of their separate capacities. Their disjoint union also has capacity strictly greater than the sum of their capacities.
+\end{abstract}
+
+\section{The model and the bound}
+All graphs are finite, simple and undirected. In a confusability graph, an edge joins two distinct inputs that can produce the same output. Write \(x\simeq_G y\) when \(x=y\) or \(xy\) is an edge of \(G\). In the strong product \(G\boxtimes H\), two words are equal or adjacent precisely when their coordinates are equal or adjacent in each factor. Write \(G^{\boxtimes n}\) for the \(n\)-fold product, \(G\sqcup H\) for disjoint union, and \(\overline{G}\) for the complement.
+
+We use the entanglement-assisted cohomomorphism of Li and Zuiddam \cite{LZ}. The comparison \(G\le_* H\) means that some density matrix \(\rho\) and positive semidefinite matrices \(B_{x,y}\), for \(x\in V(G)\) and \(y\in V(H)\), satisfy
+\begin{equation}\label{eq:model}
+ \sum_{y}B_{x,y}=\rho,\qquad
+ B_{x,y} B_{x',y'}=0
+ \quad\text{if }x\not\simeq_G x' \text{ and } y\simeq_H y'.
+\end{equation}
+All matrices act on finite-dimensional complex spaces of arbitrary size. A shared state and the sender's measurement for each \(x\) give the receiver positive semidefinite conditional states \(B_{x,y}\) whose sum is the same density matrix \(\rho\) for every \(x\). Conversely, any family with these properties can be realized on a Schmidt purification of \(\rho\) using the transposes of the effects \(\rho^{-1/2}B_{x,y}\rho^{-1/2}\) in the Schmidt basis. Inverses act on the support. The product condition in \eqref{eq:model} imposes zero error. For an edgeless input graph, it lets the receiver distinguish different messages at each possible channel output.
+
+Let \(\overline K_m\) denote the edgeless graph on \(m\) vertices. Then \(\alpha_*(G)=\max\{m:\overline K_m\le_*G\}\) is the one-use message count. We measure capacity in messages per use, on the scale
+\[
+ \capEA(G)=\lim_{n\to\infty}\alpha_*(G^{\boxtimes n})^{1/n}.
+\]
+The limit exists by supermultiplicativity. Each length permits a new shared state and a joint encoding of the full input block.
+
+For a nonempty graph \(G\), define \(W(G)\) as the infimum of \(\tr K\) over positive semidefinite \(K\) and contractions \(U_x,V_x\) into the space of \(K\) such that
+\begin{equation}\label{eq:witness}
+ U_x^*KV_y=0 \quad(x\not\simeq_G y),\qquad
+ \norm{U_x^*KV_x}_1\ge1 \quad(x\in V(G)).
+\end{equation}
+The trace norm \(\norm{T}_1\) is the sum of the singular values. A contraction has operator norm at most one. Zero padding permits a common domain when needed. Set \(W(\varnothing)=0\). Choosing distinct coordinate lines and \(K=I\) gives \(W(G)\le |V(G)|\). Since \(\norm{U^*KV}_1\le\tr K\), every nonempty graph has \(W(G)\ge1\), with \(W(K_1)=1\).
+
+\begin{theorem}\label{th:main}
+The parameter \(W\) is additive on disjoint unions, multiplicative on strong and lexicographic products, and monotone under \(\le_*\). Thus \(W\) is a spectral point for finite-dimensional entanglement-assisted cohomomorphisms, and \(\capEA(G)\le W(G)\) for every graph \(G\).
+\end{theorem}
+
+\section{Packing and compression}
+One can take \(U_x,V_x\) in \eqref{eq:witness} to be orthogonal projections. Let \(P_x,Q_y\) project onto their ranges. The equality \(U_x^*KV_y=0\) means that every pairing between these two ranges vanishes, hence \(P_xKQ_y=0\). Also
+\(\norm{U_x^*KV_x}_1=\norm{U_x^*(P_xKQ_x)V_x}_1\le\norm{P_xKQ_x}_1\).
+Projections are themselves contractions.
+
+\begin{lemma}[Packing]\label{lem:packing}
+Let \(P_i,Q_i\) be orthogonal projections and \(K\succeq0\). If \(P_iKQ_j=0\) for \(i\ne j\), then \(\sum_i\norm{P_iKQ_i}_1\le\tr K\).
+\end{lemma}
+\begin{proof}
+For each positive singular value of \(P_iKQ_i\), take paired unit left and right singular vectors in the ranges of \(P_i,Q_i\). List the singular values from all pairs in decreasing order \(s_1,\ldots,s_b\), and let \(u_j,v_j\) be their vectors. The matrix \((u_j^*Kv_l)_{jl}\) is diagonal with entries \(s_j\). This follows from the singular vector equations within each pair of spaces and the hypothesis across different pairs. In particular \(b\le\operatorname{rank}K\).
+
+Let \(\kappa_1\ge\cdots\ge\kappa_r>0\) be the positive eigenvalues of \(K\). On the first \(k\le b\) pairs, the determinant is a matrix element of the exterior power \(\bigwedge^k K\) between \(u_1\wedge\cdots\wedge u_k\) and \(v_1\wedge\cdots\wedge v_k\). Both exterior vectors have norm at most one by the Gram determinant bound. Thus
+\[
+ \prod_{j=1}^k s_j\le \left\|\bigwedge\nolimits^k K\right\|
+     =\prod_{j=1}^k\kappa_j .
+\]
+For \(a>0\), divide each product by \(a^k\), take logs, and maximize over \(k\), including \(k=0\). With \(\log_+(t)=\max(0,\log t)\), this gives
+\(\sum_{j=1}^{b}\log_+(s_j/a)\le\sum_{j=1}^{r}\log_+(\kappa_j/a)\).
+Integrating in \(a\) proves the claim since \(\int_0^\infty\log_+(s/a)\,da=s\).
+\end{proof}
+
+\begin{lemma}[Compression]\label{lem:compress}
+Let \(P_x,Q_x,K\) be a witness for \(G\), and let \(S\) be a nonempty vertex set. Write \(P,Q\) for the projections onto the spans of the left and right ranges over \(S\), respectively. Then \(W(G[S])\le\norm{PKQ}_1\).
+\end{lemma}
+\begin{proof}
+Take a singular value decomposition \(PKQ=LDR^*\) on the nonzero singular directions, with \(L,R\) isometries and \(D>0\) diagonal. Use \(L^*P_x,R^*Q_x\) as contractions into the space of \(D\). For \(x,y\in S\), their pairing equals
+\[
+ P_xLDR^*Q_y=P_xPKQQ_y=P_xKQ_y.
+\]
+Every required pairing survives, and the new middle matrix has trace \(\norm{PKQ}_1\).
+\end{proof}
+
+\section{Proof of the spectral properties}
+Bukh and Cox use the ranks of the diagonal fiber blocks of a product fit to prove multiplicativity of the fractional Haemers bound \cite[Theorem~3, \S3]{BC}. Mghirbi and Douglas use nested compressions for their R\'enyi spectral points \cite[\S4]{MD}. For \(W\), the two fiber spans may differ. Lemma~\ref{lem:compress} uses the singular values of \(PKQ\) to preserve all pairings between them. The assisted comparison below uses both families of contractions and the receiver's conditional states.
+
+\paragraph{Products.}
+Tensoring witnesses gives the strong-product upper bound. A distinct nonadjacent pair has a nonedge in at least one coordinate, and the diagonal trace norms multiply. In the lexicographic product \(G[H]\), distinct fibers are completely joined exactly when their first coordinates are adjacent in \(G\). Its nonedges are also nonedges of the strong product, so the tensor witness works there too.
+
+Conversely, use a projection witness for either product. Compress each \(H\)-fiber by Lemma~\ref{lem:compress}. Its span projections \(P_g,Q_g\) satisfy \(\norm{P_gKQ_g}_1\ge W(H)\). For \(g\not\simeq_G g'\), all pairs across the two fibers are nonedges, so \(P_gKQ_{g'}=0\). The span projections and \(K/W(H)\) therefore witness \(G\). Taking the infimum proves the matching lower bound for both products. Empty factors follow from the definition.
+
+\paragraph{Disjoint unions.}
+A direct sum of witnesses gives \(W(G\sqcup H)\le W(G)+W(H)\), by taking the infima. In the reverse direction, let \(P_i,Q_i\) be the span projections of the two summands in a joint witness. Their cross pairings vanish. Lemmas~\ref{lem:compress} and~\ref{lem:packing} give
+\[
+ W(G)+W(H)\le\norm{P_1KQ_1}_1+\norm{P_2KQ_2}_1\le\tr K.
+\]
+This calculation needs no minimizer.
+
+\paragraph{Assisted monotonicity.}
+Suppose \(G\le_*H\) as in \eqref{eq:model}, and take a witness \(U_y,V_y,K\) for \(H\). On input \(x\) form the block columns
+\[
+ U'_x=\big[U_y\otimes\rho^{-1/2}\sqrt{B_{x,y}}\big]_{y\in V(H)},\qquad
+ V'_x=\big[V_y\otimes\rho^{-1/2}\sqrt{B_{x,y}}\big]_{y\in V(H)} .
+\]
+Both are contractions. For example, \(U'_x(U'_x)^*\preceq
+ I\otimes\sum_y\rho^{-1/2}B_{x,y}\rho^{-1/2}=I\).
+Use middle matrix \(K\otimes\rho\). The \(y,y'\) block for \(x,x'\) equals
+\[
+ (U_y^*KV_{y'})\otimes(\sqrt{B_{x,y}}\sqrt{B_{x',y'}}).
+\]
+If \(x\not\simeq_G x'\), the first factor vanishes for \(y\not\simeq_H y'\). The second vanishes for \(y\simeq_H y'\) by \eqref{eq:model}. For \(x=x'\), keep only the blocks \(y=y'\). This operation contracts the trace norm, since it averages left and right multiplication by matching diagonal signs. Thus
+\[
+ \norm{(U'_x)^*(K\otimes\rho)V'_x}_1
+ \ge\sum_y\norm{U_y^*KV_y}_1\,\tr B_{x,y}\ge1 .
+\]
+The trace of the new middle matrix is \(\tr K\), which gives \(W(G)\le W(H)\). Additivity gives \(W(\overline K_m)=m\). Hence every code satisfies \(\alpha_*(G^{\boxtimes n})\le W(G)^n\), proving Theorem~\ref{th:main}.
+
+The positive-state comparison uses the graph simulation parameter \(\Sigma\) of Duan and Winter \cite{DW}, identified as the order-two point in \cite{MD}. Its formulation minimizes \(\tr K\) over \(K\) dominating densities \(S_x\) with \(S_xS_y=0\) on nonedges. Set \(U_x=V_x=K^{-1/2}\sqrt{S_x}\). These are contractions, and their pairings give \(\sqrt{S_x}\sqrt{S_y}\). This proves \(W(G)\le\Sigma(G)\).
+
+\section{A rank-22 fit on 112 vertices}
+A fitting matrix \(F\) has diagonal one and is zero on distinct nonedges \cite{Haemers}. A singular value decomposition gives the following bound even when \(F\) has both positive and negative eigenvalues.
+
+\begin{proposition}\label{prop:fit}
+Let \(F\) fit a graph \(G\) on \(v\) vertices. Suppose the diagonals of \((FF^*)^{1/4}\) and \((F^*F)^{1/4}\) are each constant. Then
+\[
+ W(G)\le \frac{(\tr\sqrt{|F|})^2}{v},\qquad |F|=(F^*F)^{1/2}.
+\]
+The diagonal condition holds when a transitive group preserves \(F\) by simultaneous permutations of its rows and columns.
+\end{proposition}
+\begin{proof}
+Write \(F=LSR^*\) on its nonzero singular directions and put \(z=\tr\sqrt S\). The columns of \(S^{1/4}L^*\) and \(S^{1/4}R^*\) all have squared norm \(z/v\), by the diagonal hypotheses and the traces. Normalize them to unit columns \(u_x,v_y\). With \(K=(z/v)\sqrt S\), their pairings are \(u_x^*Kv_y=F_{xy}\), and \(\tr K=z^2/v\). Transitivity forces both diagonals to be constant by conjugation.
+\end{proof}
+
+Haemers gave the ordinary fitting-matrix bound for the elliptic-quadric family \cite[pp.~269--270]{Haemers81}. Let \(G\) be its point graph for \(Q^-(5,3)\). Its vertices are the projective zeros over \(\mathbb F_3\) of
+\[
+ q(x)=x_1x_2+x_3x_4+x_5^2+x_6^2 .
+\]
+Distinct points \(x,y\) are joined when \(q(x+y)=0\). The graph has strongly regular parameters \((112,30,2,10)\). For an elementary finite calculation, normalize the first nonzero entry of each vector to 1. Keep each resulting nonzero vector for which \(q(x)=0\), forming the set \(T\). For \(x\in T\), form \(N_x=\{y\in T\setminus\{x\}:q(x+y)=0\}\). Counting over the \(3^6\) candidate vectors gives \(|T|=112\), \(|N_x|=30\), and \(|N_x\cap N_y|=2\) for \(y\in N_x\) and 10 for \(y\notin N_x\), \(y\ne x\).
+
+Let \(A\) be its adjacency matrix and \(J\) the all-ones matrix. The counts give \(A^2=20I-8A+10J\). On the constant vectors \(A\) acts by 30. On their orthogonal complement the quadratic gives eigenvalues 2 and \(-10\), with multiplicities 90 and 21 by \(\tr A=0\). Hence \(F=I-A/2\) has eigenvalues \(-14,0,6\), and rank 22. Its spectral projections belong to \(\operatorname{span}\{I,A,J\}\) and have constant diagonal. Proposition~\ref{prop:fit} gives
+\begin{equation}\label{eq:quadric}
+ \capEA(G)\le W(G)\le \frac{(21\sqrt6+\sqrt{14})^2}{112}
+ =\frac{95+3\sqrt{21}}{4}<28 .
+\end{equation}
+
+For comparison, Lov\'asz theta is the maximum of \(\langle J,X\rangle\) over \(X\succeq0\) of trace one with \(X_{xy}=0\) on edges \cite{Lovasz}. Put \(\bar A=J-I-A\). Its eigenvalues on the three eigenspaces above are \(81,-3,9\), respectively. The feasible matrix \(X=(I+\bar A/3)/112\) has objective 28. The matrix \(28I+(14/5)A-J\) is positive semidefinite on the same eigenspaces. Its pairing with any feasible \(X\) proves the reverse bound. Thus \(\vartheta(G)=28\). Since the R\'enyi spectral points of orders \(0\le\alpha\le2\) dominate \(\vartheta\) \cite{MD}, \eqref{eq:quadric} distinguishes \(W\) from each of them.
+
+\section{Strict composition inequalities for capacity}
+\begin{theorem}\label{th:composition}
+For \(G=Q^-(5,3)\) as above, the finite-dimensional entanglement-assisted capacity satisfies
+\begin{align*}
+ \capEA(G\boxtimes\overline G)&=112>\capEA(G)\capEA(\overline G),\\
+ \capEA(G\sqcup\overline G)&>\capEA(G)+\capEA(\overline G).
+\end{align*}
+\end{theorem}
+\begin{proof}
+The points in the projective line spanned by the first and third coordinate vectors form a 4-clique of \(G\), hence an independent set of \(\overline G\). For the reverse bound, \(4I+(4/3)\bar A-J\succeq0\) gives \(\vartheta(\overline G)\le4\). The general bound \(\capEA\le\vartheta\) \cite{Beigi} therefore gives \(\capEA(\overline G)=4\). The 112 diagonal pairs \((x,x)\) form an independent set in \(G\boxtimes\overline G\), since for distinct \(x,y\) exactly one graph has edge \(xy\). Multiplicativity of theta \cite{Lovasz} bounds the product capacity by \(28\cdot4=112\). Equation~\eqref{eq:quadric} yields the strict comparison.
+
+For the union, take any nonempty graphs \(G,H\), and write \(a=\capEA(G)\), \(b=\capEA(H)\), and \(d=\capEA(G\boxtimes H)\). A word over \(G\sqcup H\) specifies which coordinates use each graph. Distinct patterns have no edges between them, so their messages can be combined. For a fixed number \(k\) of \(G\)-positions, all \(\binom nk\) patterns use the same shared state and a permuted copy of the same code. If \(k\ge n/2\), pair each \(H\)-position with a \(G\)-position to get the lower bound
+\[
+ \alpha_*((G\sqcup H)^{\boxtimes n})\ge
+ \binom nk\,\alpha_*((G\boxtimes H)^{\boxtimes(n-k)})
+             \,\alpha_*(G^{\boxtimes(2k-n)}),
+\]
+where the empty power contributes one. The two subcodes can use independent shared resources. When \(k/n\to p\in(1/2,1)\), take \(n\)-th roots and use the capacity limits. With \(h(p)=-p\log p-(1-p)\log(1-p)\), the resulting lower bound is
+\(e^{h(p)}d^{1-p}a^{2p-1}\). Exchanging \(G,H\) handles \(p<1/2\). For \(p=1/2\), take even \(n\) and \(k=n/2\). At \(p=a/(a+b)\), this gives
+\[
+ \capEA(G\sqcup H)\ge (a+b)
+ \left(\frac{d}{ab}\right)^{\min(a,b)/(a+b)} .
+\]
+The first part gives \(d>ab\) for \(H=\overline G\), which proves strictness.
+\end{proof}
+
+\begin{thebibliography}{8}
+\bibitem{Beigi} S. Beigi, Entanglement-assisted zero-error capacity is upper bounded by the Lov\'asz theta function, \emph{Physical Review A} 82 (2010), 010303(R). \href{https://arxiv.org/abs/1002.2488}{arXiv:1002.2488}.
+\bibitem{BC} B. Bukh and C. Cox, On a fractional version of Haemers' bound. \href{https://arxiv.org/abs/1802.00476}{arXiv:1802.00476}.
+\bibitem{DW} R. Duan and A. Winter, No-signalling assisted zero-error capacity of quantum channels and an information theoretic interpretation of the Lov\'asz number. \href{https://arxiv.org/abs/1409.3426}{arXiv:1409.3426}.
+\bibitem{Haemers} W. Haemers, On some problems of Lov\'asz concerning the Shannon capacity of a graph, \emph{IEEE Transactions on Information Theory} 25 (1979), 231--232. \href{https://doi.org/10.1109/TIT.1979.1056027}{doi:10.1109/TIT.1979.1056027}.
+\bibitem{Haemers81} W. H. Haemers, An upper bound for the Shannon capacity of a graph, in \emph{Algebraic Methods in Graph Theory} (Szeged, 1978), Colloquia Mathematica Societatis J\'anos Bolyai 25, North-Holland, 1981, 267--272.
+\bibitem{LZ} Y. Li and J. Zuiddam, Quantum asymptotic spectra of graphs and non-commutative graphs, and quantum Shannon capacities. \href{https://arxiv.org/abs/1810.00744}{arXiv:1810.00744}.
+\bibitem{Lovasz} L. Lov\'asz, On the Shannon capacity of a graph, \emph{IEEE Transactions on Information Theory} 25 (1979), 1--7. \href{https://doi.org/10.1109/TIT.1979.1055985}{doi:10.1109/TIT.1979.1055985}.
+\bibitem{MD} N. Mghirbi and S. Douglas, The Lov\'asz number is not alone: a continuum of R\'enyi points in the entanglement-assisted spectrum of graphs. \href{https://arxiv.org/abs/2610.20775}{arXiv:2610.20775}.
+\end{thebibliography}
+\end{document}
