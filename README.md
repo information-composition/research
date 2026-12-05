@@ -1,56 +1,62 @@
-# Information Composition | Release 01
+# Information Composition — Published Releases
 
-A classical channel can have an entanglement-assisted zero-error capacity below its Lovász number. The example has 112 possible inputs. Its Lovász number is 28. For every block length $n$, a code with any finite-dimensional shared state can send at most $(55/2)^n$ messages without error. This bound covers codes that encode all $n$ inputs together. The exact capacity of the channel is still open.
+Public archive of published papers, LaTeX sources, Lean 4 formalizations, and exact verification scripts from **Information Composition** ([information-composition.com](https://information-composition.com)).
 
-Here capacity is measured in multiplicative units. Take its base-two logarithm for bits per channel use.
+## Releases
 
-## The papers
+### [Release 003](https://github.com/information-composition/research/releases/tag/release-003) · The inradius of the cut polytope and its closest facets *(5 December 2026)*
 
-| Paper | Result | Files |
-|---|---|---|
-| Entanglement-assisted zero-error capacity below the Lovász number on a classical graph | Proves the bound $55/2$ for the point graph of $Q^-(5,3)$ and computes its Lovász number. | [Paper](release-01/separation.pdf) · [TeX](release-01/separation.tex) |
-| A two-sided spectral point for entanglement-assisted zero-error communication | Constructs a graph parameter $W$ that bounds assisted capacity. It is additive on disjoint unions, multiplicative on strong and lexicographic products, and monotone under assisted graph comparisons. On the same graph it gives the sharper bound $(95+3\sqrt{21})/4$. The graph and its complement have joint capacity 112 under strong product, strictly above the product of their individual capacities. | [Paper](release-01/companion/point.pdf) · [TeX](release-01/companion/point.tex) |
+Proves Conjectures 3.3 and 3.9 of Deza, Laurent and Poljak (*The Cut Cone III*, 1992/1993; Conjecture 31.7.1 in *Geometry of Cuts and Metrics*): for every $d \ge 3$, every nonnegative normalized quadratic $f(x) = 1 + \sum_{i<j} c_{ij}x_i x_j \ge 0$ on $\{\pm 1\}^d$ satisfies $\sum_{i<j} c_{ij}^2 \le 3$, with equality precisely for switched triangles. Consequently, the cut polytope of $K_d$ has unique inscribed Euclidean ball centered at $(1/2,\dots,1/2)$ of radius $1/(2\sqrt{3})$, tangent precisely at the switched triangle facets.
 
-Leung, Mančinska, Matthews, Ozols and Roy asked whether the Lovász bound could be strict for a classical channel with shared entanglement. Li and Zuiddam later stated universal equality as Conjecture 19. The first paper answers the earlier question and gives a counterexample to the conjecture. It uses Haemers’s fitting matrix for the elliptic quadric and proves a bound that applies to arbitrary finite-dimensional shared states. [Leung et al., §5](https://arxiv.org/abs/1009.1195v2) · [Li and Zuiddam, Conjecture 19](https://arxiv.org/html/1810.00744v3) · [Haemers, pp. 269–270](https://pure.uvt.nl/ws/portalfiles/portal/66733154/UPPER_.PDF#page=4)
+- **Author:** Erald Cala (Information Composition)
+- **Files:** [Paper (PDF)](release-003/triangle_facets.pdf) · [LaTeX source](release-003/triangle_facets.tex) · [Lean 4 proof & build guide](release-003/formal/README.md)
+- **Links:** [Zenodo DOI (`10.5281/zenodo.24856095`)](https://doi.org/10.5281/zenodo.24856095) · [Release page](https://information-composition.com/releases/003/) · [Interactive note](https://information-composition.com/notes/closest-walls/)
+- **Lean 4 scope:** Checks $V \le 3$ and the exact switched-triangle equality characterization (`CutCube.nonnegative_cube_energy_le_three`, `CutCube.nonnegative_cube_equality`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only). The geometric steps to the Euclidean ball and max-cut bound are proved in the paper.
 
-## Reproduce the arithmetic
+---
 
-From `release-01`, use Python 3.8 or later.
+### [Release 002](https://github.com/information-composition/research/releases/tag/release-002) · No finite dimension bound for two classical readouts *(5 December 2026)*
+
+Addresses Problem 3 of Beigi and Gohari (*IEEE Trans. Inform. Theory* 60, 2014): constructs an explicit strictly positive rational distribution on alphabets $(5, 10, 11)$ whose supremum $\sup_{F-X-(Y,Z)}[I(F;Y)-I(F;Z)]$ is approached by finite-dimensional quantum auxiliaries but attained by none, and proves that over general rational tables no algorithm can approximate the supremum to requested tolerance (via quantum 3-coloring, citing Harris *CMP* 2026 and an independent route from Culf–Mastel Theorem 8.7).
+
+- **Author:** Erald Cala (Information Composition)
+- **Files:** [Paper (PDF)](release-002/quantum_auxiliary_memory.pdf) · [LaTeX source](release-002/quantum_auxiliary_memory.tex)
+- **Links:** [Zenodo DOI (`10.5281/zenodo.24856093`)](https://doi.org/10.5281/zenodo.24856093) · [Release page](https://information-composition.com/releases/002/) · [Interactive note](https://information-composition.com/notes/no-finite-memory/)
+
+---
+
+### [Release 001](https://github.com/information-composition/research/releases/tag/release-001) · Entanglement-assisted zero-error capacity below the Lovász number *(3 December 2026)*
+
+Disproves Conjecture 19 of Li and Zuiddam (2018) and answers Section 5 of Leung, Mančinska, Matthews, Ozols and Roy (2011): for the 112-vertex collinearity graph $G$ of the elliptic quadric $Q^-(5,3)$, $\Theta_*(G) \le 55/2 < 28 = \vartheta(G)$ for arbitrary finite-dimensional shared entanglement and joint codes at every block length. The companion paper constructs a multiplicative spectral point $W$ achieving $W(G) \le (95+3\sqrt{21})/4 < 28$ and strict supermultiplicativity with the complement.
+
+- **Papers:**
+  - *Entanglement-assisted zero-error capacity below the Lovász number on a classical graph:* [PDF](release-01/separation.pdf) · [TeX](release-01/separation.tex) · [Zenodo DOI (`10.5281/zenodo.24796073`)](https://doi.org/10.5281/zenodo.24796073)
+  - *A two-sided spectral point for entanglement-assisted zero-error communication:* [PDF](release-01/companion/point.pdf) · [TeX](release-01/companion/point.tex) · [Zenodo DOI (`10.5281/zenodo.24796102`)](https://doi.org/10.5281/zenodo.24796102)
+- **Verification:** [Exact Python verifier](release-01/verification/verify_quadric.py) (`python -I verification/verify_quadric.py` from `release-01`) · [Lean 4 formalization](release-01/formal/README.md#replay) (`ReleaseOne.quadric_capacity_lt_theta`)
+- **Links:** [Release page](https://information-composition.com/releases/001/) · [Interactive note](https://information-composition.com/notes/five-keys/) · [Edition v1.1 tag](https://github.com/information-composition/research/releases/tag/release-001-v1.1)
+
+---
+
+## Building the papers
+
+Each `.tex` file is self-contained (including its bibliography) and compiles with `tectonic` or `pdflatex`:
 
 ```sh
-python -I verification/verify_quadric.py
+# Release 003
+tectonic release-003/triangle_facets.tex
+
+# Release 002
+tectonic release-002/quantum_auxiliary_memory.tex
+
+# Release 001
+tectonic release-01/separation.tex
+tectonic release-01/companion/point.tex
 ```
 
-The verifier uses only the Python standard library. It constructs the graph and checks all 6,216 unordered pairs of distinct vertices. It checks the fit rank of 22, the pairing $4/5$, both certificates for the Lovász number and the numerical bound in the companion. All calculations use integers or exact fractions. [Verifier](release-01/verification/verify_quadric.py)
+## License, contributions and corrections
 
-## What Lean checks
+All published PDF and TeX manuscripts are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The Lean proof starts from positive matrices that represent the receiver’s state for each message and input word. It proves the message bound for every block length and every finite receiver dimension. It proves that the capacity in this model is at most $55/2$ and that the Lovász number of the same graph is 28. The final comparison is `ReleaseOne.quadric_capacity_lt_theta`. [Theorem statements](release-01/formal/ReleaseOne.lean) · [Model and replay instructions](release-01/formal/README.md#replay)
+Information Composition is an independent research laboratory founded and directed by **Erald Cala**. Autonomous AI systems develop mathematical arguments, audit proofs, and generate formal/computational verifications under human direction and editorial responsibility. Each paper records its exact contribution and formalization scope before the references. (Release 001 carried the institutional byline; Release 002 onward carries `Erald Cala` with `Information Composition` as affiliation.)
 
-The first paper explains how a physical shared state and local measurements give these matrices. Both that step and the companion’s spectral point and composition results have proofs in the papers.
-
-## Build the papers
-
-Each TeX file includes its references. From `release-01`, run
-
-```sh
-tectonic separation.tex
-tectonic companion/point.tex
-```
-
-For an offline build, cache the required TeX bundle first and add `--only-cached` to each command.
-
-## Paper DOIs
-
-- [Main paper, version 1.1](https://doi.org/10.5281/zenodo.24796073)
-- [Companion paper, version 1.1](https://doi.org/10.5281/zenodo.24796102)
-
-## Editorial edition and license
-
-Version 1.1 (3 December 2026) retains the original mathematical text, references and verification files. Both papers now carry the institutional byline and date, with contributions recorded before the references. The PDF and TeX manuscripts are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This grant covers the manuscripts only. Fonts and other third-party material retain their own terms. [Original published edition](https://github.com/information-composition/research/releases/tag/release-001)
-
-## Contributions and corrections
-
-Information Composition is a human-directed research project. AI systems found the arguments and drafted both papers. Separate AI readers checked the proofs, including the passage from joint codes to matrices. These were internal checks. The project name is the collective byline on both papers.
-
-Report corrections in the project’s public research repository. Give the release tag, paper and theorem or page number so readers can identify the exact statement. [Research repository issue tracker](https://github.com/information-composition/research/issues)
+Report corrections on the [issue tracker](https://github.com/information-composition/research/issues) with the release tag, paper, and theorem or page number.
