@@ -1,0 +1,94 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The inradius of the cut polytope and its closest facets},pdfauthor={Erald Cala}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The inradius of the cut polytope\\[2pt] and its closest facets\par}
+\vspace{8pt}{\large Erald Cala\par}
+{\small Information Composition\par}
+\vspace{3pt}{\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+For every $d\ge3$, the cut polytope of the complete graph $K_d$ has Euclidean inradius $1/(2\sqrt3)$. Its closest facets to the barycenter are exactly the switched triangle facets. These conclusions answer Conjectures 3.3 and 3.9 of Deza, Laurent and Poljak. The proof bounds the squared coefficient norm of a nonnegative quadratic on the sign cube. Identifying a pair of signs in two ways lowers the dimension; summing the resulting inequalities at a single vertex gives the sharp bound and determines all cases of equality.
+\end{abstract}
+
+\section{The inequality on the cube}
+Let $x_1,\ldots,x_d$ be independent uniform signs. A cut records whether two signs differ, so its edge coordinate is $(1-x_ix_j)/2$. This makes the coefficient norm of a quadratic the natural quantity for finding the distance to a supporting hyperplane.
+
+\begin{theorem}\label{th:quad}
+Suppose $c_{ij}\in\mathbb R$ and $f(x)=1+\sum_{i<j}c_{ij}x_ix_j\ge0$ for every sign word. Then
+\[
+                     V:=\sum_{i<j}c_{ij}^2\le3.
+\]
+Equality holds precisely when, after permuting coordinates and changing individual signs, $f=1+x_1x_2+x_2x_3+x_3x_1$.
+\end{theorem}
+
+Fourier orthogonality gives $c_{ij}=\E(f x_ix_j)$ and $\E f=1$, so $|c_{ij}|\le1$. This proves the bound for $d\le3$. For the induction, let $C$ be the symmetric matrix of coefficients with zero diagonal. Fix $i\ne j$ and restrict to $x_j=\tau x_i$ for each $\tau=\pm1$. The new constant is $1+\tau c_{ij}$. Each edge from the merged vertex to $k$ has coefficient $c_{ik}+\tau c_{jk}$. Hence the new squared nonconstant coefficient norm is $V-c_{ij}^2+2\tau(C^2)_{ij}$. If the constant is positive, divide by it and apply the induction hypothesis; if zero, the nonnegative restriction has mean zero and vanishes identically. In either case we get
+\[
+ V-c_{ij}^2+2\tau(C^2)_{ij}\le3(1+\tau c_{ij})^2.
+\]
+Combining the signs yields
+\begin{equation}\label{eq:merge}
+  2|(C^2)_{ij}-3c_{ij}|\le 3+4c_{ij}^2-V .
+\end{equation}
+
+\newpage
+\begin{lemma}\label{lem:row}
+Let $C=(c_{ij})$ be real and symmetric with zero diagonal and $|c_{ij}|\le1$. If $V\ge3$ and \eqref{eq:merge} holds for every distinct pair, each row with squared norm $r$ satisfies
+\[
+                     (V+3)r/2\le r\sqrt{2V+2r}.
+\]
+\end{lemma}
+\noindent\textit{Proof.}
+Write $A=(a_{ij})$ with $a_{ij}=|c_{ij}|$. The triangle inequality in \eqref{eq:merge} gives
+\[
+    3a_{ij}+(V-3)/2\le(A^2)_{ij}+2a_{ij}^2 .
+\]
+Fix $i$ and write $b_j=a_{ij}$ for $j\ne i$. Multiply by $b_j$ and sum. Since $0\le b_j\le1$, the sum of the $b_j$ is at least $r=\sum b_j^2$. On the remaining vertices define the symmetric array $B$ by $B_{jk}=a_{jk}$ off the diagonal and $B_{jj}=2b_j$. We obtain
+\begin{equation}\label{eq:row}
+   (V+3)r/2\ \le\ \sum_{j,k\ne i} B_{jk} b_j b_k
+        \ \le\ \sqrt{2V+2r}\,r .
+\end{equation}
+The last inequality is Cauchy--Schwarz on two arrays. The squared norm of $B$ is $2(V-r)+4r$; the squared norm of $(b_jb_k)_{jk}$ is $r^2$.\hfill$\square$
+
+\medskip
+\noindent\textit{Proof of Theorem~\ref{th:quad}.}
+Suppose $d\ge4$ and $V>3$. Equation~\eqref{eq:merge} excludes a zero edge. Since the row norms squared sum to $2V$, the smallest is positive and at most $2V/d\le V/2$. Lemma~\ref{lem:row} at this row gives $(V+3)/2\le\sqrt{3V}$. Squaring gives $(V-3)^2\le0$, finishing the induction.
+
+At $V=3$, each nonzero row has $r\ge3/2$ by Lemma~\ref{lem:row} for $d\ge4$. The row masses sum to six, so at most four rows are nonzero. Four would force $r=3/2$ on each and equality in the Cauchy--Schwarz step of \eqref{eq:row}. The two arrays must then be proportional. Their norms are $3$ and $3/2$, and their entries are nonnegative, so $B_{jk}=2b_jb_k$. The diagonal gives $b_j=b_j^2$ for every $j\ne i$, making $r$ an integer. We are left with at most three active vertices, also covering the base cases. Three edges of unit magnitude are necessary for $V=3$. Their sign product must be positive: for a negative product one can choose the three vertex signs to make all three edge terms $-1$, violating nonnegativity. Positive product allows all coefficients to be switched to $+1$. The stated triangle takes only the values zero and four, so it attains the bound.\hfill$\square$
+
+\section{The Euclidean ball and the equality facets}
+Write $K=\operatorname{conv}\{(x_ix_j)_{i<j}:x\in\{\pm1\}^d\}$ in correlation coordinates. The origin is an interior point: every nonzero linear combination of the distinct edge characters has mean zero and positive variance, so takes both signs. Normalize any supporting halfspace as $1+c\cdot z\ge0$. Its boundary has distance $1/\|c\|_2$ from the origin.
+
+\begin{theorem}
+For $d\ge3$, the unique largest Euclidean ball in the usual cut polytope of $K_d$ is centered at $(1/2,\ldots,1/2)$ and has radius $1/(2\sqrt3)$. Its tangent facets are exactly the switched triangles.
+\end{theorem}
+\noindent\textit{Proof.}
+Theorem~\ref{th:quad} places every supporting hyperplane of $K$ at distance at least $1/\sqrt3$. Equality forces a switched triangle. These inequalities are facets. For the all-positive triangle, restrict to sign words where its polynomial is zero. Any affine relation on this set has zero outside--outside coefficients, by varying the outside signs. Its coefficients from one outside vertex to the triangle vanish as well: the three allowed triangle sign patterns up to global sign, $(1,1,-1),(1,-1,1),(-1,1,1)$, span $\mathbb R^3$. On the three internal edges the three resulting edge vectors are affinely independent. Hence only one affine relation survives, and the equality set spans a facet.
+
+Switching vertex signs acts by isometries preserving $K$. Averaging the switched centers of any inscribed ball gives an inscribed ball of the same radius at zero. Thus the centered radius is maximal. For any other center of this radius, its displacement must pair nonnegatively with every tangent triangle normal. On each triple the four switched normals sum to zero and span the three edge coordinates. The displacement is zero on every triple, hence everywhere. Returning to cut coordinates halves the radius and sends zero to the stated center.\nobreak\hfill\mbox{$\square$}\par\medskip
+
+In cut coordinates $y_{ij}=(1-z_{ij})/2$, the tangent inequalities on each triple are
+\[
+ y_{ij}+y_{ik}+y_{jk}\le2,\qquad y_{ij}-y_{ik}-y_{jk}\le0
+\]
+and the permutations of the second inequality. Deza, Laurent and Poljak proved the closest-facet result for a restricted coefficient class \cite[\S3]{DLP}. The general facet conjecture is also stated in \cite[\S31.7, Conjecture 31.7.1]{DL}. For any nonzero real edge weighting $w$, some cut has weight at least
+\[
+               \tfrac12\sum_{i<j}w_{ij}+\|w\|_2/(2\sqrt3).
+\]
+Apply Theorem~\ref{th:quad} after subtracting the minimum from $\sum_{i<j}w_{ij}x_ix_j$ and dividing by the resulting positive mean. Equality has precisely the switched-triangle weights up to positive scale.
+
+\section*{Contributions and edition}
+Erald Cala directed the research and takes responsibility for the manuscript. Autonomous AI researchers developed and audited the proof and verified the inequality and its equality cases in Lean~4. The formal sources and replay instructions accompany this edition in the \texttt{formal/} directory of the release archive. This is Information Composition Release 003. The manuscript is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}.
+\begin{thebibliography}{1}\small
+\bibitem{DLP} M. Deza, M. Laurent and S. Poljak, \emph{The cut cone III: On the role of triangle facets}, Graphs and Combinatorics 8 (1992), 125--142. \href{https://doi.org/10.1007/BF02350631}{doi:10.1007/BF02350631}. Updated version, Graphs and Combinatorics 9 (1993), 135--152. \href{https://doi.org/10.1007/BF02988300}{doi:10.1007/BF02988300}.
+\bibitem{DL} M. M. Deza and M. Laurent, \emph{Geometry of Cuts and Metrics}, Springer, 1997, \S31.7.
+\end{thebibliography}
+\end{document}
