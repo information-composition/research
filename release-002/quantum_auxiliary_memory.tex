@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={No finite dimension bound for two classical readouts},pdfauthor={Erald Cala}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries No finite dimension bound for two classical readouts\par}
+\vspace{8pt}{\large Erald Cala\par}
+{\small Information Composition\par}
+\vspace{3pt}{\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+Given a classical triple $(X,Y,Z)$, encode each value of $X$ in a quantum state $F$. Beigi and Gohari asked how large $F$ must be to maximize $I(F;Y)-I(F;Z)$. We give a rational distribution on alphabets of sizes $(5,10,11)$ whose supremum is approached by finite memories but attained by none. For general rational input tables, no algorithm approximates the supremum to requested accuracy. In the first construction, equality would force the sum of five projections to be an irrational multiple of the identity. In the second, an encoding close to an explicit ceiling yields a quantum three-coloring strategy with a controlled error on the edges.
+\end{abstract}
+
+\section{An information score that detects projections}
+Fix $q(x,y,z)$. A quantum encoding is a family of density matrices $\rho_x$ on a common finite-dimensional space: conditional on $X=x$, the memory state $\rho_x$ is independent of $(Y,Z)$. Write $J_q(F)=I(F;Y)-I(F;Z)$ and $C(q)=\sup_F J_q(F)$. Entropies use natural logarithms. Beigi and Gohari posed the dimension question and exhibited a separation from classical encodings \cite[Problem 3 and Theorem 3]{BG}. We prove two distinct statements.
+\begin{theorem}\label{th:five}
+For one strictly positive rational table $q$ on five inputs and outputs of sizes ten and eleven, $C(q)$ is an explicit computable real. Every finite memory has strictly smaller score.
+\end{theorem}
+\begin{theorem}\label{th:hard}
+There is no algorithm which takes a strictly positive rational table $q$ with uniform input and a positive rational tolerance and computes $C(q)$ to that tolerance. Even one fixed positive absolute tolerance is impossible uniformly over the growing alphabets.
+\end{theorem}
+
+The readouts in both proofs query a bounded real function $f(X)$ by reporting a sign of conditional mean $s f(X)$, where $0<s<1$. Put
+\[
+ \rho=\E\rho_X,\qquad D=\E[f(X)\rho_X],\qquad \mu=\tr D,\qquad
+ j(u)=\tfrac12[(1+u)\ln(1+u)+(1-u)\ln(1-u)] .
+\]
+Work on the support of $\rho$.
+\begin{lemma}\label{lem:bias}
+Suppose $|f|\le1$, so that $-\rho\le D\le\rho$. There is a real random variable $L$ with mean $\mu$, supported between the smallest and largest values of $f$, satisfying
+\[
+ \tr(D-u\rho)_+=\E(L-u)_+,\qquad I(F;\text{sign at strength }s)=\E j(sL)-j(s\mu).
+\]
+The same $L$ works for all strengths.
+\end{lemma}
+\begin{proof}
+The sign blocks are $(\rho\pm sD)/2$. At strength one write the positive-sign block as $A$ and $p=\tr A$. The cases $p=0,1$ are immediate. Schmitt's classical testing representation for the states $A/p,\rho$ gives two probability measures with the same binary testing region \cite[Cor.~3.5 and Prop.~6.2]{Schmitt}. Rescaling the first measure by $p$ gives measures $\alpha,\nu$ with $\int(c\,d\alpha+c'\,d\nu)_+=\tr(cA+c'\rho)_+$ for all real $c,c'$, by the support function of the region. Thus $0\le\alpha\le\nu$. Set $L=2\,d\alpha/d\nu-1$ under $\nu$. The first identity follows since $D=2A-\rho$. The operator bounds on $D$ give the claimed support. For each sign, the normalized block at strength $s$ and $\rho$ are again real linear combinations of $A,\rho$. All their positive-part tests agree with those of the corresponding classical pair. Frenkel's relative-entropy integral \cite{Frenkel} gives equal relative entropies. Summing with the sign probabilities gives the ordinary binary mutual information in the display.
+\end{proof}
+
+\section{One fixed table with no finite optimizer}
+Choose $X$ uniformly in $\{1,\ldots,5\}$. A query $W_s$ chooses a uniform independent name $i$ and reports $i$ and a sign of mean $s f_i(X)$, where $f_i(i)=1$ and $f_i(x)=-3/7$ otherwise. Use $Y=W_a$; independently given $X$, use $Z=W_b$ with an independent erasure, retaining the query with probability $\alpha$. Take
+\[
+ a=1/3,\quad b=19/20,\quad \alpha=a/(3b),\quad
+ \mu=-1/7,\quad \phi(u)=j(au)-\alpha j(bu).
+\]
+All transition probabilities are strictly positive on the declared alphabets. The score is the mean over $i$ of $\E\phi(L_i)-\phi(\mu)$. The even function $\phi$ peaks precisely at $\pm h$, where $h^2=27/151$. In fact the ratio $\operatorname{arctanh}(au)/\operatorname{arctanh}(bu)$ decreases strictly for $u>0$: its power series ratio is a weighted mean of $(a/b)^{2k+1}$ whose weights tilt to larger $k$ as $u$ grows. The stationary equation is $3\operatorname{arctanh}(ah)=\operatorname{arctanh}(bh)$, giving the stated value by the triple-angle identity. Thus the ceiling is $C=\phi(h)-\phi(\mu)>0$.
+
+At equality $|L_i|=h$ almost surely, so $-h\rho\le D_i\le h\rho$ and $\tr|D_i|=h$. On the positive spectral projection $P_i$ of $D_i$ and its complement, respectively, the compressions of $h\rho-D_i$ and $h\rho+D_i$ are positive and their traces sum to zero. Each full positive operator therefore kills the corresponding subspace. Consequently
+\[
+ D_i=h(2P_i-\id)\rho=h\rho(2P_i-\id).
+\]
+Since $\sum_iD_i=5\mu\rho$, faithfulness gives $\sum_iP_i=5t\id$, where $t=(1-1/(7h))/2$. The ordinary trace would express the irrational $5t$ as a ratio of integers.
+
+To see that $C$ is the supremum, use the five-projection construction of Kruglyak, Rabanovich and Samoilenko as applied by Dykema, Paulsen and Prakash \cite[proof of Thm.~4.2]{DPP}. For rational $t'$ with $|2t'-1|<1/\sqrt5$ there are finite projections summing to $5t'\id$. Five cyclic relabelings in direct sum make every normalized rank $t'$. Such rationals approach $t$, since $(2t-1)^2=151/1323<1/5$. With $d$ the resulting dimension, encode
+\[
+ \rho_i=\frac{(3/7)\id+h(2P_i-\id)}{d[3/7+h(2t'-1)]}.
+\]
+These are states since $h<3/7$; their mean is $\id/d$. Now $D_i=-3\rho/7+2\rho_i/7$. The two eigenvalues of $dD_i$ tend to $h,-h$, because the bracket in the denominator tends to $2/7$. The corresponding scores tend to $C$, proving Theorem~\ref{th:five}. Compactness at each fixed dimension gives a strict gap there.
+
+\section{Encoding the three-coloring equations}
+For a finite simple graph $G$ with an edge, use one name $(v,c)$ for every vertex and color $c\in\{1,2,3\}$, and a slack name $(e,c)$ for every edge and color. Set $N=3(|V|+|E|)$ and take a uniform input name. The $m=|V|+3|E|$ triples consist of the three names at each vertex and the triples $((v,c),(w,c),(e,c))$ for $e=\{v,w\}$. They express the two coloring rules: the vertex projections partition the identity, and endpoints cannot share a color.
+
+Put $h=1/N$, $f_i(x)=-h+(2/3)\id_{x=i}$, $\mu=-h/3$, and take
+\[
+ a=1/2,\qquad b=\frac{2a}{1+(ah)^2},\qquad \alpha=\frac{a}{2b}.
+\]
+Use the following independent readouts conditional on the input.
+\begin{itemize}
+\item $Y$ gives $W_a$ with probability $1/2$ and an erasure otherwise.
+\item $Z$ reports a fair branch choice. On the first branch it gives $W_b$ with retention probability $\alpha$ and an erasure otherwise. On the other branch it names an independent uniform triple $T$ and gives a bit of conditional probability $1/2+\id_{X\in T}/4$ for one.
+\end{itemize}
+Again the joint table is rational and strictly positive. Use $\phi(u)=j(au)-\alpha j(bu)$ with these new parameters. Write $I_T$ for the information between the penalty bit and memory at a specified triple. Lemma~\ref{lem:bias} gives
+\[
+ J_q(F)=\tfrac12\left[N^{-1}\sum_i\E\phi(L_i)-\phi(\mu)-m^{-1}\sum_T I_T\right],
+ \qquad U_N=\tfrac12[\phi(h)-\phi(\mu)] .
+\]
+Here $U_N$ is a ceiling. Indeed $B(z)=\phi(\sqrt z)$ has $B'(h^2)=0$ by the double-angle identity. Its coefficients from degree two onward are negative by the series for $j$; the constant term of $B''$ is $(a^4-\alpha b^4)/6<-1/100$ since $b\ge9/10$. Thus
+\begin{equation}\label{eq:loss}
+ \phi(h)-\phi(u)\ge (u^2-h^2)^2/200\ge h^2(|u|-h)^2/200 .
+\end{equation}
+
+Let $\omega(G)$ be the supremum success over finite synchronous quantum three-coloring strategies on uniform edges. These use projective partitions at vertices; the loss on edge $vw$ is $\sum_c \tau(P_{vc}P_{wc})$ for normalized matrix trace $\tau$. Finite tracial mixtures give the same supremum. If $\omega(G)=1$, choose partitions with every edge loss tending to zero. The three cyclic color relabelings of a $d_0$-dimensional partition give dimension $d=3d_0$ and each color has rank $d_0$. For each edge and color choose slack of rank $d_0$ perpendicular to both endpoint ranges: together they span at most $2d_0$. The sum of the three projections in that triple differs from identity in squared normalized Hilbert--Schmidt norm by exactly twice the endpoint trace overlap. Summing triples and using the vertex partitions gives $\sum_iP_i-(N/3)\id\to0$ in normalized Hilbert--Schmidt norm. Here and below the graph is fixed in this limiting argument.
+
+Encode $\rho_i=3P_i/d$. The mean tends to $\id/d$ in trace norm. The sign blocks for query $i$ tend in trace norm to those computed at $\rho=\id/d$ and $D_i=h(2P_i-\id)/d$; the triple bits approach product states with memory. Conditional entropy continuity for the finite classical outputs is independent of $d$ \cite{Winter}. Hence $C(q)=U_N$ even if no finite coloring attains value one.
+
+\section{Rounding an encoding back to a coloring}
+We prove the converse with a computable gap. Take $\Delta=U_N-J_q(F)$. Equation~\eqref{eq:loss} gives $\E(|L_i|-h)^2\le\eta^2$, with $\eta=20N^{3/2}\sqrt\Delta$. The following argument avoids a lower bound on any eigenvalue of $\rho$.
+
+Write $\Omega(A)=\int_0^1\rho^s A\rho^{1-s}ds$, let $T_i=\operatorname{sgn}(D_i)$ taking $+1$ on its kernel, and set $P_i=(\id+T_i)/2$. The bias identities give $\E|L_i|=\tr|D_i|$ and $\E L_i^2=\langle D_i,\Omega^{-1}D_i\rangle$ in the Hilbert--Schmidt inner product. For the second assertion, differentiate $\E j(sL_i)$ twice at zero: its matrix expression is half the symmetric second difference of $\tr(\rho+sD_i)\ln(\rho+sD_i)$, whose Hessian multiplies matrix entry $jk$ by the inverse logarithmic mean of the corresponding eigenvalues of $\rho$. Completing the square gives
+\[
+ \E(|L_i|-h)^2
+ =\|D_i-h\Omega(T_i)\|_{\Omega^{-1}}^2+
+    h^2(1-\langle T_i,\Omega(T_i)\rangle).
+\]
+The logarithmic mean $m_{jk}$ of $r_j,r_k$ is at most their arithmetic mean; in particular $\langle A,\Omega(A)\rangle\le1$ for Hermitian contractions $A$. The arithmetic mean exceeds $m_{jk}$ by at least $(\sqrt{r_j}-\sqrt{r_k})^2/3$, by the even power series of $\sinh(u)/u\le(\cosh(u)+2)/3$. Trace-norm duality and the square now give
+\[
+ \|D_i-h\Omega(T_i)\|_1\le\eta,\qquad
+ \|[T_i,\sqrt\rho]\|_2\le\sqrt3\,\eta/h .
+\]
+Also $0\le m_{jk}-\sqrt{r_jr_k}\le(\sqrt{r_j}-\sqrt{r_k})^2/2$. Testing against a contraction and applying Cauchy--Schwarz to its commutator with $\sqrt\rho$ gives $\|\Omega(T_i)-\sqrt\rho T_i\sqrt\rho\|_1\le\|[T_i,\sqrt\rho]\|_2$. Moving the other square root costs at most the same. Since $D_i=-h\rho+(2h/3)\rho_i$, we obtain $\|\rho_i/3-P_i\rho\|_1\le (1+2\sqrt3)\eta/(2h)$.
+
+For a triple $T$ the positive-bit block differs from the product block by $(\sum_{i\in T}\rho_i-3\rho)/(4N)$. Pinsker's inequality and $I_T\le2m\Delta$ bound the numerator in trace norm by $4N\sqrt{m\Delta}$. For $S_T=\sum_{i\in T}P_i-\id$ this yields $\|S_T\rho\|_1\le200 N^{5/2}\sqrt\Delta$ and $\tr(\rho S_T^2)\le400N^{5/2}\sqrt\Delta$ since the operator norm satisfies $\|S_T\|\le2$.
+
+Choose a spectral cut $\Pi_u=1_{\rho\ge u}$ with probability measure $k_u\,du$ on $u>0$, where $k_u=\rank\Pi_u$, and let $\tau_u$ be its normalized trace. For $B_i=\Pi_uP_i\Pi_u$ the mean of $\tau_u(B_i-B_i^2)$ is at most $\|[P_i,\sqrt\rho]\|_2$: integrating before normalization gives $\frac12\sum_{jk}|r_j-r_k|| (P_i)_{jk}|^2$, and Cauchy--Schwarz gives the bound. The mean squared cut norm of $\Pi_uS_T\Pi_u$ is at most $\tr(\rho S_T^2)$. Since $\|[P_i,\sqrt\rho]\|_2=\tfrac12\|[T_i,\sqrt\rho]\|_2$ and $m<N$, the sum of these errors over names and triples has mean at most $420N^{7/2}\sqrt\Delta$. Choose a cut with at most twice this total. Rounding each $B_i$ at $1/2$ costs squared cut norm at most $\tau_u(B_i-B_i^2)$. By the triangle inequality the resulting projections $Q_i$ satisfy
+\[
+ \left\|\sum_{i\in T}Q_i-\id\right\|_{2,\tau_u}\le z,\qquad
+ z=128 N^{7/4}\Delta^{1/4}
+\]
+for every triple. These estimates also apply at $\Delta=0$.
+
+For any two members $P,Q$ of a rounded triple, set $M=P+Q$ and let $T'$ be the complement of its third projection. Then $\|M-T'\|_{2,\tau_u}\le z$ and
+\[
+ PQ+QP=M(M-T')+(M-T')(T'-\id).
+\]
+Its squared norm is $2\tau_u(PQ)+2\tau_u((PQP)^2)$. Hence $\|PQ\|_{2,\tau_u}\le3z/\sqrt2=:v$. At each vertex keep the first projection and compress the second to its complement. The compression changes the second projection by at most $2v$ in cut norm and has trace defect from idempotence at most $v^2$. Round it at $1/2$, then take the remaining complement for the third color. Each repaired projection differs from the old one by at most $z+3v$. At each edge, the product of two repaired same-color projections has norm at most $2(z+3v)+v$. Summing the squares for three colors proves
+\begin{equation}\label{eq:gap}
+                 1-\omega(G)\le 2^{24} N^{7/2}\sqrt{\Delta}.
+\end{equation}
+
+\section{The computability consequence}
+Harris proves undecidability of the synchronous three-coloring promise with uniform edge questions and an effective, instance-dependent gap \cite{Harris}. There is also an independent route from the assignment-game version of Culf and Mastel's Theorem~8.7 \cite{CM}. In their ternary disequality game the referee samples a constraint and orders its two variables uniformly. Fix a rational $0<g<1-s$ for their fixed soundness $s<1$. Enumerate halting leaves of the constraint sampler until their total mass exceeds $1-g/2$. Combine repeated positive edges and omit unseen edges. A sampled loop predecides a promised no instance. In a yes instance a sequence of synchronous strategies makes every retained edge loss tend to zero. In a no instance even a strategy defined only on the retained vertices extends by arbitrary partitions elsewhere. Its retained weighted loss is at least $g/2$, so its uniform loss on the resulting simple edge set is at least $g/(2|E|)$. This yields the effective promise without any constant-gap assumption for uniform edges.
+
+Our table is effectively constructed and $U_N$ is computable. For a promised edge gap $\gamma>0$, a yes instance has value $U_N$, whereas \eqref{eq:gap} puts a no instance at most $U_N-\gamma^2/(2^{48}N^7)$. An algorithm approximating the information supremum to requested accuracy would decide the promise.
+
+Finally $C(q^{\otimes k})=kC(q)$. Telescope the information with $Y_{\le j}Z_{>j}$ and condition on the classical history $Y_{<j}Z_{>j}$. That history is independent of $(X_j,Y_j,Z_j)$; at each history the induced finite memory is an admissible one-slot encoding. This gives the upper bound, and independent encodings approach it. Dividing a fixed-error answer on the rational product table by $k$ proves Theorem~\ref{th:hard}. Each finite dimension permits effective optimization over a compact set of density matrices, using finite-register entropy continuity. Thus there is no computable dimension bound in the alphabet sizes and required accuracy that suffices in general.
+
+\section*{Contributions and edition}
+Erald Cala directed the research and takes responsibility for the manuscript. Autonomous AI researchers developed the proofs and independently audited and verified the arguments. This is Information Composition Release 002. The manuscript is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}.
+
+\begin{thebibliography}{9}\small
+\bibitem{BG} S. Beigi and A. Gohari, \emph{On dimension bounds for auxiliary quantum systems}, IEEE Trans. Inform. Theory 60 (2014), 368--387. \href{https://arxiv.org/abs/1207.3911}{arXiv:1207.3911}.
+\bibitem{DPP} K. Dykema, V. I. Paulsen and J. Prakash, \emph{Non-closure of the set of quantum correlations via graphs}, Commun. Math. Phys. 365 (2019), 1125--1142. See Thm.~4.2 and the projection theorem of S. Kruglyak, V. Rabanovich and Y. Samoilenko cited there. \href{https://arxiv.org/abs/1709.05032}{arXiv:1709.05032}.
+\bibitem{Schmitt} L. Schmitt, \emph{Relative entropy representations via tracial joint spectral measures}. \href{https://arxiv.org/abs/2609.12547}{arXiv:2609.12547}.
+\bibitem{Frenkel} P. E. Frenkel, \emph{Integral formula for quantum relative entropy implies data processing inequality}, Quantum 7 (2023), 1102. \href{https://arxiv.org/abs/2208.12194}{arXiv:2208.12194}.
+\bibitem{Winter} A. Winter, \emph{Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints}, Commun. Math. Phys. 347 (2016), 291--313. \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\bibitem{Harris} S. J. Harris, \emph{Approximate quantum 3-colorings of graphs and the quantum Max 3-Cut problem}, Commun. Math. Phys. 407 (2026), 91. \href{https://doi.org/10.1007/s00220-026-05585-6}{doi:10.1007/s00220-026-05585-6}.
+\bibitem{CM} E. Culf and K. Mastel, \emph{RE-completeness of entangled constraint satisfaction problems}, \S3.1 and Thm.~8.7. \href{https://arxiv.org/abs/2410.21223v2}{arXiv:2410.21223v2}.
+\end{thebibliography}
+\end{document}
