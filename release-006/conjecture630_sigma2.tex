@@ -1,0 +1,797 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Sigma-2-induction for Iarrobino-Kanev Conjecture 6.30: collapsing the half-plane n >= 5 to the fourfold ray},
+  pdfauthor={Erald Cala}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincorollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Cat}{Cat}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\inw}{in}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Syz}{Syz}
+\DeclareMathOperator{\TL}{TL}
+\DeclareMathOperator{\wt}{wt}
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\VV}{\mathcal{V}}
+\newcommand{\TNT}{\mathrm{TNT}}
+\newcommand{\EqA}{\mathrm{EqA}}
+\newcommand{\dpow}{\mathrm{dp}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\aux}{\mathrm{aux}}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries $\Sigma_2$-induction for Iarrobino--Kanev Conjecture 6.30:\\[3pt]
+collapsing the half-plane $n \ge 5$ to the fourfold ray\par}
+\vspace{8pt}{\large Erald Cala\par}
+{\small Information Composition\par}
+\vspace{3pt}{\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+Conjecture~6.30 of Iarrobino and Kanev \cite{IK99} (restated as Problem~XVIII in Jelisiejew \cite{Jel23}) predicts that a general odd-degree form $F \in R_{2k+1}(\C^n)$ defines a compressed Artinian Gorenstein algebra $A(F)$ with trivial negative tangents ($\TNT$)---and hence a smooth point of a unique generically Gorenstein elementary irreducible component $\overline{\LL_{n,2k+1}} \subset \Hilb_{d_{\comp}(n,2k+1)}(\A^n)$, where $d_{\comp}(n,2k+1)=2\binom{n+k}{k}$---whenever $(n=4,j\ge 15)$, $(n=5,j\ge 5)$, or $(n\ge 6,j\ge 3)$ with the mandatory exception $(n,j)\neq(7,3)$ \cite{BCR22}. Beyond the cubic row $j=3$ ($n\ge 6, n\neq 7$) settled by Szafarczyk \cite{Sza23}, only the two isolated cases $(4,15)$ and $(5,5)$ were previously known.
+
+We prove a general, computer-free \emph{$\Sigma_2$-Induction Theorem} (Theorem~\ref{thm:sigma2}) valid for every $n \ge 5$ and every $k \ge 2$:
+\[\TNT(n-1, 2k+1) \;\wedge\; \TNT(n, 2k-1) \;\Longrightarrow\; \TNT(n, 2k+1).\]
+The proof constructs the divided-power degeneration $F(t)=H+t\,\Sigma_2(K)$, computes the exact Grassmannian limit $I_{\lim}$, reduces the critical mixed obstruction via two exact Leibniz identities and a parabolic scaling family $K_s=\Sigma_1(E_s)+s P_0$, and eliminates all limiting parameters uniformly across $n\ge 5$: at $k=2$ via hand-proved all-degree linear-syzygy rigidity $V_d = S_d\cdot\id$ of an explicit $8$-term $\Z/4\Z$-cyclic quintic, and for all $k\ge 3$ via a rank-$2$ two-point degeneration $Q_0=y_1^{(2k-2)}+y_2^{(2k-2)}$ paired with a near-socle generation lemma proved from the Buchsbaum--Eisenbud structure theorem \cite{BE77}, harmonic saturation, and $\Sigma_2$-propagation (bypassing a genuine failure of all-degree $V_d$-rigidity in $4$ variables).
+
+Combining Theorem~\ref{thm:sigma2} with Szafarczyk's cubic theorem and bit-exact dual-prime base certificates over $\F_{10007}$ and $\F_{10009}$---including a direct witness at $(7,5)$ bypassing $(7,3)$, five bases on $n=5$ ($j=5,\dots,13$), and eleven bases on $n=4$ ($j=15,\dots,35$)---we establish \textbf{sixteen complete infinite families beyond cubics} ($n\ge 5, j\in\{5,7,9,11,13\}$ and $n\ge 4, j\in\{15,17,\dots,35\}$) and collapse the entire remaining two-dimensional conjecture across all dimensions $n\ge 4$ to the single one-dimensional boundary ray $(n=4, j=2k+1\ge 37)$. In the final section we map the exact structural obstructions on this fourfold ray: a sharp $\Z$-grading no-go theorem, a Krull-dimension and multiplicity law ($e\ge 5$) with a $g$-free $\Sigma_{P^2}$ Leibniz identity, a generic monomial initial-subspace obstruction, a computer-free all-$k$ compression proof for a minimal $(3k+2)$-monomial three-line Cauchy--Hankel family (certified $\TNT$ for $k=7,8,9$), and a sharp $d/8$ edge-wavelet threshold on products of Segre quadrics.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $S=\C[x_1,\dots,x_n]$ be the polynomial ring in $n$ variables, and let $R=\C_{\dpow}[y_1,\dots,y_n]$ be its graded dual divided-power ring with contraction action $\circ : S \times R \to R$, defined on monomials by $x^\alpha \circ y^{(\beta)} = y^{(\beta-\alpha)}$ if $\beta \ge \alpha$ componentwise and $0$ otherwise. In characteristic $0$, $R \cong \C[Y_1,\dots,Y_n]$ via $y^{(\alpha)} \mapsto Y^\alpha/\alpha!$, under which $x_i$ acts as $\partial/\partial Y_i$. By Macaulay's inverse-system duality, graded local Artinian Gorenstein quotients $A(F)=S/I(F)$ of socle degree $j$ correspond bijectively to projective classes $[F]\in\PP(R_j)$ via $I(F)=\Ann_S(F)=\{f\in S : f\circ F=0\}$.
+
+For odd socle degree $j=2k+1$, a form $F\in R_{2k+1}(\C^n)$ is \emph{compressed} if its middle catalecticant $\Cat_k(F): S_{k+1}\to R_k$, $f\mapsto f\circ F$, is surjective; then $I_{\le k}(F)=0$, $\dim I_{k+1}(F)=\binom{n+k-1}{k+1}$, and $A(F)$ has maximal Hilbert function $H(t)=\min\bigl(\binom{n+t-1}{t},\binom{n+2k-t}{2k+1-t}\bigr)$ ($0\le t\le 2k+1$) and length
+\[
+d_{\comp}(n,2k+1) \;=\; 2\binom{n+k}{k}.
+\]
+We say that a compressed form $F\in R_{2k+1}(\C^n)$ has \emph{trivial negative tangents} ($\TNT$)---and write $\TNT(n,2k+1)$ when this holds for a general $F\in R_{2k+1}(\C^n)$---if
+\[
+\dim_\C \Hom_S\bigl(I(F),A(F)\bigr)_{-1} \;=\; n
+\qquad\text{and}\qquad
+\Hom_S\bigl(I(F),A(F)\bigr)_{\le -2} \;=\; 0.
+\]
+By Iarrobino--Kanev \cite{IK99} and Jelisiejew \cite[Problem~XVIII]{Jel23}, whenever $F$ has $\TNT$, the point $[A(F)]$ is a smooth point of a unique generically Gorenstein \emph{elementary irreducible component} $\overline{\LL_{n,2k+1}}$ of $\Hilb_{d_{\comp}(n,2k+1)}(\A^n)$ (a component whose general point is supported at a single point of $\A^n$). This stands in sharp contrast to even socle degrees $j=2k\ge 4$, where every compressed algebra is universally cleavable and no elementary component arises; the even-degree dichotomy is treated in the companion paper of this release.
+
+\medskip
+\noindent\textbf{Conjecture 6.30 of Iarrobino--Kanev (\cite{IK99}; \cite[Problem~XVIII]{Jel23}).}
+\emph{$\TNT(n,j)$ holds for every odd integer $j=2k+1$ in the range: $n=4$ and $j\ge 15$ ($k\ge 7$); $n=5$ and $j\ge 5$ ($k\ge 2$); and $n\ge 6$ and $j\ge 3$ ($k\ge 1$), except $(n,j)=(7,3)$.}
+\medskip
+
+The exception $(n,j)=(7,3)$ is mandatory: by Bertone--Cioffi--Roggero \cite{BCR22}, a general cubic Gorenstein algebra in $\A^7$ (length $16$, Hilbert function $(1,7,7,1)$) is smoothable, and indeed $\codim_{S_4}(I_2(F)^2)=8>7$ for general $F\in R_3(\C^7)$. For the remaining cubic cases $j=3$, Szafarczyk \cite[Theorems~1--2]{Sza23} proved $\TNT(n,3)$ for all $n\ge 6$, $n\neq 7$, noting that for $j>3$ essentially nothing was known. Prior to this work, the only verified instances with $j\ge 5$ were the two isolated cases $(4,15)$ and $(5,5)$ computed by Jelisiejew \cite[Problem~XVIII]{Jel23}.
+
+\subsection{Main results}
+
+\begin{theorem}[$\Sigma_2$-induction for all $n\ge 5$ and all $k\ge 2$]\label{thm:sigma2}
+For every $n\ge 5$ and every $k\ge 2$,
+\[
+\TNT(n-1,\,2k+1) \;\wedge\; \TNT(n,\,2k-1) \;\Longrightarrow\; \TNT(n,\,2k+1).
+\]
+In particular, if Conjecture~6.30 holds at $(n-1,2k+1)$ and $(n,2k-1)$, then a general form $F\in R_{2k+1}(\C^n)$ has trivial negative tangents and defines a smooth point of the unique generically Gorenstein elementary irreducible component $\overline{\LL_{n,2k+1}}\subset \Hilb_{2\binom{n+k}{k}}(\A^n)$.
+\end{theorem}
+
+\begin{maincorollary}[Sixteen complete infinite families beyond cubics]\label{cor:sixteen}
+Iarrobino--Kanev Conjecture~6.30 (Jelisiejew Problem~XVIII) holds unconditionally for:
+\begin{enumerate}
+\item all $n\ge 5$ and all odd degrees $j\in\{5,7,9,11,13\}$ (five infinite families in $n\ge 5$, bypassing the $(7,3)$ exception via direct certification at $(7,5)$);
+\item all $n\ge 4$ and all odd degrees $j\in\{15,17,19,21,23,25,27,29,31,33,35\}$ (eleven infinite families in $n\ge 4$).
+\end{enumerate}
+In particular, beyond $(4,15)$ ($d=660$, independently re-certified), we establish ten new smooth generically Gorenstein elementary irreducible components of $\Hilb_d(\A^4)$ at lengths
+\[
+d \;\in\; \{990,\,1430,\,2002,\,2730,\,3640,\,4760,\,6120,\,7752,\,9690,\,11970\}
+\]
+(corresponding to $j=17,19,\dots,35$), each propagating via Theorem~\ref{thm:sigma2} across every dimension $n\ge 4$.
+\end{maincorollary}
+
+\begin{maincorollary}[Complete dimensional collapse to the fourfold ray]\label{cor:collapse}
+Combining Theorem~\ref{thm:sigma2}, Corollary~\ref{cor:sixteen}, Szafarczyk's cubic theorem \cite{Sza23} ($j=3$, $n\ge 6, n\neq 7$), and Bertone--Cioffi--Roggero \cite{BCR22} (smoothability at $(7,3)$), the entire remaining two-dimensional Conjecture~6.30 across all $n\ge 4$ and all odd $j\ge 3$ collapses to the single one-dimensional boundary ray
+\[
+(n = 4,\; j = 2k+1 \ge 37).
+\]
+Explicitly, if $\TNT(4,2r+1)$ holds for all $18\le r\le k$, then $\TNT(n,2k+1)$ holds for every $n\ge 4$.
+\end{maincorollary}
+
+\subsection{Overview of the paper}
+
+Section~\ref{sec:prelim} establishes automatic higher-degree saturation (Lemma~\ref{lem:sat}), the exact $\Sigma_2$-flat limit $I_{\lim}$ (Lemma~\ref{lem:flatlim}), and two exact mixed Leibniz identities reducing Theorem~\ref{thm:sigma2} to nonemptiness of an explicit Zariski-open locus $\UU_3(n,k)$ (Lemma~\ref{lem:leibniz}). Section~\ref{sec:rigidity} proves all-degree linear-syzygy rigidity $V_d = S_d\cdot\id$ by hand on the explicit $8$-term cyclic quintic $H_{\cyc}^{(4,5)}$ (Proposition~\ref{prop:hcyc45}) and on cyclic cubics $G_{\cyc}^{(n)}$ ($n\ge 5$, Lemma~\ref{lem:cyccubic}), proves linear generation in $4$ variables via a strictly positive Legendre-polynomial integral (Proposition~\ref{prop:lingen4}), deduces all-degree rigidity for $m\ge 5$ and for $k=2, m\ge 4$ (Corollary~\ref{cor:rigidity}), and documents the genuine failure of all-degree $V_d$-rigidity in $4$ variables at $k=4,5$ (Remark~\ref{rem:vd_fail}). Section~\ref{sec:proof} overcomes this obstruction for all $k\ge 3$ via the Harmonic Saturation Lemma (Lemma~\ref{lem:harm}), the Near-Socle Generation Lemma (Proposition~\ref{prop:nearsocle}), parabolic scaling along $\varepsilon=s$ (Lemma~\ref{lem:parabolic}), and a rank-$2$ two-point specialization completing the computer-free proof of Theorem~\ref{thm:sigma2}. Section~\ref{sec:certs} presents the dual-prime rank-sandwiched certificates for all $17$ bases and proves Corollaries~\ref{cor:sixteen} and~\ref{cor:collapse}. Finally, Section~\ref{sec:fourfold} analyzes the remaining one-dimensional fourfold ray $(n=4,j=2k+1)$, proving sharp no-go theorems for $\Z$-gradings, low-multiplicity quotients, and generic monomial initial subspaces (Theorems~\ref{thm:zgrading}--\ref{thm:monomial}), establishing computer-free all-$k$ compression for the minimal $(3k+2)$-monomial Cauchy--Hankel family $F_k^{\mathrm{tri3}}$ (Theorem~\ref{thm:tri3}), and deriving the sharp $d/8$ edge-wavelet threshold on products of Segre quadrics (Proposition~\ref{prop:wavelet}).
+
+\section{Preliminaries: Macaulay duality, automatic saturation, and the \texorpdfstring{$\Sigma_2$}{Sigma-2}-flat limit}\label{sec:prelim}
+
+Throughout Sections~\ref{sec:prelim}--\ref{sec:proof}, when splitting off the last variable from $S=\C[x_1,\dots,x_n]$ and $R=\C_{\dpow}[y_1,\dots,y_n]\cong\C[Y_1,\dots,Y_n]$, we write
+\[
+m:=n-1,\quad S':=\C[x_1,\dots,x_m],\quad S=S'[z],\quad R':=\C_{\dpow}[y_1,\dots,y_m],\quad R=R'[u]_{\dpow}
+\]
+with $z=x_n=\partial/\partial U$. When further splitting off a variable from $S'$ ($m\ge 4$), we set $S'':=\C[x_1,\dots,x_{m-1}]$ and $R'':=\C_{\dpow}[y_1,\dots,y_{m-1}]$. Define the divided-power shift operators $\Sigma_r : R_d \to R_{d+r}$ by $\Sigma_r(u^{(a)}y'^{(\alpha)})=u^{(a+r)}y'^{(\alpha)}$, satisfying $z^r \circ \Sigma_r(P)=P$ and $[u^{(a)}]\,\Sigma_r(P)=0$ for $a<r$. When shifting along another variable $y_i$, we write $\Sigma_{y_i}^r$ (or $\Sigma_{y_i}$ for $r=1$).
+
+In characteristic $0$, multiplication by a linear form $L=\sum_{i=1}^n c_i Y_i \in R_1$ obeys the Leibniz rule: for all $f\in S_d$ and $P\in R_e$,
+\[
+f \circ (L\cdot P) \;=\; L\cdot(f\circ P) + (\nabla_L f)\circ P,
+\qquad
+\nabla_L \;:=\; \sum_{i=1}^n c_i \frac{\partial}{\partial x_i}.
+\]
+
+\subsection{Gorenstein tangent duality and automatic higher-degree saturation}
+
+For a homogeneous Artinian Gorenstein algebra $A=S/I$ of socle degree $j$, the canonical module satisfies $\omega_A\cong A(j)$, yielding the graded Zariski tangent duality \cite{IK99,Jel23}:
+\[
+\Hom_S(I,A)_e \;\cong\; (I/I^2)_{j-e}^\vee \quad (e\in\Z),
+\qquad
+\Hom_S(I,A)_{-r} \;\cong\; \bigl(S_{j+r}/(I^2)_{j+r}\bigr)^\vee \quad (r\ge 1).
+\]
+In degree $e=-1$, $(I^2)_{j+1}^\perp \subset R_{j+1}$ always contains the $n$-dimensional space of infinitesimal translations $R_1\cdot F$, since for $f_1,f_2\in I$ and $L\in R_1$, $(f_1f_2)\circ(LF)=(\nabla_L f_1)\circ(f_2\circ F)+(\nabla_L f_2)\circ(f_1\circ F)=0$. For a compressed odd-degree form $F\in R_{2k+1}$, $I_{\le k}(F)=0$ implies $(I^2)_{2k+2}=I_{k+1}(F)^2$, so $\dim\Hom_S(I,A)_{-1}=n \iff \dim(S_{2k+2}/I_{k+1}(F)^2)=n$.
+
+\begin{lemma}[Automatic higher-degree saturation and $\TNT$ ideal bounds]\label{lem:sat}
+Let $n\ge 3$ and $k\ge 1$, and let $F\in R_{2k+1}(\C^n)$ be compressed.
+\begin{enumerate}
+\item If $\dim\bigl(S_{2k+2}/I_{k+1}(F)^2\bigr)=n$, then $S_1\cdot I_{k+1}(F)^2 = S_{2k+3}$. Consequently $(I(F)^2)_d = S_d$ for all $d\ge 2k+3$, so $\Hom_S(I(F),A(F))_{\le -2}=0$ and $F$ has $\TNT$.
+\item If $n\ge 4$, $k\ge 2$, and $F$ has $\TNT$, then:
+\begin{enumerate}
+\item $I_{k+1}(F)\cdot S_k = I_{2k+1}(F) = F^\perp \subset S_{2k+1}$;
+\item for every nonzero $L\in R_1$, $\dim \nabla_L(I_{k+1}(F)) \ge n$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The hypothesis forces $(I_{k+1}(F)^2)^\perp = R_1\cdot F$. Let $G\in (S_1\cdot I_{k+1}(F)^2)^\perp \subset R_{2k+3}$. For every $i=1,\dots,n$, $x_i\circ G \in (I_{k+1}(F)^2)^\perp = R_1\cdot F$, so $\partial_{Y_i}G = L_i F$ for some $L_i\in R_1$. By Euler's formula, $(2k+3)G = \sum_{i=1}^n Y_i(\partial_{Y_i}G) = Q\cdot F$ with $Q:=\sum_{i=1}^n Y_i L_i \in R_2$. Differentiating yields $Q(\partial_{Y_i}F)=((2k+3)L_i - \partial_{Y_i}Q)F$ for every $i$. If $G\neq 0$, then $Q\neq 0$. Writing $F = c\prod_r P_r^{e_r}$ in the UFD $\C[Y_1,\dots,Y_n]$, for each irreducible factor $P_r$ there exists $i$ with $P_r\nmid \partial_{Y_i}P_r$, so $v_{P_r}(\partial_{Y_i}F)=e_r-1$, forcing $P_r\mid Q$. Thus $\rad(F)\mid Q$, so $\deg(\rad(F))\le 2$. If $\rad(F)$ is a product of one or two linear forms, then $F$ depends on at most two linear variables, contradicting $I_1(F)=0$ for compressed $F$ in $n\ge 3$ variables; if $\rad(F)$ is an irreducible quadric $Q_0$, then $F=c Q_0^e$ has even degree $2e$, contradicting $\deg F=2k+1$ odd. Hence $G=0$, giving $S_1\cdot I_{k+1}(F)^2=S_{2k+3}$ and $(I(F)^2)_d=S_d$ for all $d\ge 2k+3$.
+
+(2a) Let $\Phi\in (I_{k+1}(F)\cdot S_k)^\perp \subset R_{2k+1}$. For every $i\in\{1,\dots,n\}$ and $f_1,f_2\in I_{k+1}(F)$, Leibniz's rule gives $(f_1 f_2)\circ(Y_i\Phi)=((\partial_{x_i}f_1)f_2+f_1(\partial_{x_i}f_2))\circ\Phi=0$, since $(\partial_{x_i}f_1)f_2, f_1(\partial_{x_i}f_2)\in I_{k+1}(F)\cdot S_k$. Thus $Y_i\Phi\in (I_{k+1}(F)^2)^\perp=R_1\cdot F$, so $Y_i\Phi=L_i F$. Since $n\ge 2$ and $\gcd(Y_1,Y_2)=1$, $Y_1 L_2=Y_2 L_1$ implies $L_1=c Y_1$ and $\Phi=c F$.
+
+(2b) After a linear change of coordinates, assume $L=Y_1$, so $\nabla_L=\partial_{x_1}$. Write $I_{k+1}(F)=K_0\oplus W$ where $K_0=I_{k+1}(F)\cap\C[x_2,\dots,x_n]_{k+1}=\ker(\partial_{x_1}|_{I_{k+1}(F)})$ and $d_1:=\dim W=\dim\partial_{x_1}(I_{k+1}(F))$. Every element of $K_0^2+K_0 W$ has $x_1$-degree $\le k+1$, so the projection of $I_{k+1}(F)^2$ onto $x_1^{k+2}S_k$ (dimension $\binom{n+k-1}{k}$) lies inside the projection of $W^2$ (dimension $\le\binom{d_1+1}{2}$). Since $\codim_{S_{2k+2}}(I_{k+1}(F)^2)=n$, we obtain $\binom{d_1+1}{2}\ge \binom{n+k-1}{k}-n$. If $d_1\le n-1$, then $\binom{d_1+1}{2}\le \binom{n}{2}$, so $\binom{n+k-1}{k}\le \binom{n}{2}+n=\binom{n+1}{2}$. For $k\ge 3$ and $n\ge 4$, $\binom{n+k-1}{k}-\binom{n+1}{2}\ge \binom{n+2}{3}-\binom{n+1}{2}=\binom{n+1}{3}\ge 10>0$, impossible. For $k=2$, equality $\binom{n+1}{2}-\binom{n}{2}=n$ forces the projection of $I_3(F)^2$ onto $x_1^4 S_2$ to account for all $n$ missing dimensions of $I_3(F)^2\subset S_6$, so $I_3(F)^2$ contains all monomials of $x_1$-degree $\le 3$; hence $(I_3(F)^2)^\perp = R_1\cdot F \subset Y_1^4 R_2$. Since $n\ge 2$, $Y_2 F\in Y_1^4 R_2$ forces $Y_1^4\mid F$, contradicting compression (every term of $S_3\circ F$ would be divisible by $Y_1$, missing $y_2^{(2)}$). Thus $d_1\ge n$.
+\end{proof}
+
+\subsection{The exact \texorpdfstring{$\Sigma_2$}{Sigma-2}-flat limit and mixed Leibniz identities}
+
+\begin{lemma}[Exact $\Sigma_2$-flat limit]\label{lem:flatlim}
+Let $n\ge 4$, $m=n-1$, $k\ge 2$, and let $H\in R'_{2k+1}(\C^m)$ and $K\in R_{2k-1}(\C^n)$ be compressed forms. Consider the $1$-parameter family
+\[
+F(t) \;:=\; H(y') + t\,\Sigma_2\bigl(K(y',u)\bigr) \;\in\; R_{2k+1}(\C^n).
+\]
+Then for all sufficiently small $t\neq 0$, $F(t)$ is compressed, and the Grassmannian limit $I_{\lim}:=\lim_{t\to 0}I_{k+1}(F(t))\subset S_{k+1}$ equals
+\[
+I_{\lim} \;=\; \bigl(z\cdot I_k(K)\bigr) \;\oplus\; \bigl\{\tilde{h} = h + z\,g(h) : h\in I_{k+1}(H)\bigr\},
+\]
+where for each $h\in I_{k+1}(H)$, $g(h)\in S_k$ solves $g(h)\circ K = -\Sigma_1(h\circ K)$ in $R_{k-1}$ (which exists by surjectivity of $\Cat_{k-1}(K)$ and is unique modulo $I_k(K)$).
+\end{lemma}
+
+\begin{proof}
+Write $f(t)=\sum_{r\ge 0} t^r(h^{(r)}+z g^{(r)})\in S_{k+1}[[t]]$ with $h^{(r)}\in S'_{k+1}$ and $g^{(r)}\in S_k$. The equation $f(t)\circ F(t)=0$ in $R_k[[t]]$ reads: at $t^0$, $h^{(0)}\circ H=0 \iff h^{(0)}\in I_{k+1}(H)$; at $t^r$ ($r\ge 1$), $h^{(r)}\circ H + (h^{(r-1)}+z g^{(r-1)})\circ \Sigma_2(K)=0$. Splitting $R_k=R'_k\oplus\Sigma_1(R_{k-1})$, the $u^{(\ge 1)}$-part is $g^{(r-1)}\circ K = -\Sigma_1(h^{(r-1)}\circ K)$ in $R_{k-1}$, and the $u^{(0)}$-part is $h^{(r)}\circ H = -[u^{(0)}]\bigl((h^{(r-1)}+z g^{(r-1)})\circ\Sigma_2(K)\bigr)$ in $R'_k$.
+
+At $r=1$, the $u^{(\ge 1)}$-part gives $f^{(0)}\in I_{\lim}$, so $\lim_{t\to 0}I_{k+1}(F(t))\subset I_{\lim}$. Conversely, starting from any $f^{(0)}\in I_{\lim}$, surjectivity of $\Cat_k(H):S'_{k+1}\to R'_k$ and $\Cat_{k-1}(K):S_k\to R_{k-1}$ recursively constructs $h^{(r)},g^{(r)}$ for all $r\ge 1$, lifting $f^{(0)}$ into $\ker\Cat_k(F(t))$. By Pascal's identity,
+\[
+\dim I_{\lim} \;=\; \binom{n+k-2}{k+1} + \binom{n+k-2}{k} \;=\; \binom{n+k-1}{k+1} \;=\; \dim S_{k+1} - \dim R_k,
+\]
+so $\rk\Cat_k(F(t))=\dim R_k$ (compressed) for small $t\neq 0$, and $\lim_{t\to 0}I_{k+1}(F(t))=I_{\lim}$.
+\end{proof}
+
+Now consider the nonempty Zariski-open subset $\VV\subset R'_{2k+1}(\C^m)\times R_{2k-1}(\C^n)$ of pairs $(H,K)$ such that $H$, $K$, and $z\circ K\in R_{2k-2}(\C^n)$ are all compressed. On $\VV$:
+\begin{itemize}
+\item Because $\Cat_{k-1}(z\circ K):S_{k-1}\xrightarrow{\sim} R_{k-1}$ is invertible, the restriction $I_k(K)\xrightarrow{z\mapsto 0} S'_k$ is an isomorphism (its kernel is $z I_{k-1}(z\circ K)=0$, and both sides have dimension $\binom{n+k-2}{k}$). Thus each $p\in S'_k$ has a unique lift $g_p=p+z\tau(p)\in I_k(K)$ ($\tau(p)\in S_{k-1}$), varying regularly on $\VV$.
+\item Similarly, each $h\in I_{k+1}(H)$ has a canonical lift $g(h):=z q(h)\in S_k$, where $q(h)\in S_{k-1}$ is the unique solution of $q(h)\circ(z\circ K)=-\Sigma_1(h\circ K)$ in $R_{k-1}$, varying regularly on $\VV$.
+\end{itemize}
+For $(H,K)\in\VV$, define the linear system $\EqA(H,K)$ on $(\Phi_1,L)\in R'_{2k+1}(\C^m)\times R_1(\C^n)$ by
+\[
+\langle h p,\,\Phi_1\rangle + \TL(h,p;L) \;=\; 0 \quad (\forall h\in I_{k+1}(H),\;\forall p\in S'_k),
+\qquad
+\TL(h,p;L) \;:=\; \langle h\tau(p)+g(h)g_p,\, L\cdot K\rangle.
+\]
+Since $(H,0)\in\ker\EqA(H,K)$ always, $\rk\EqA(H,K)\le \dim S'_{2k+1}-1+n$. Define the Zariski-open locus
+\[
+\UU_3(n,k) \;:=\; \bigl\{(H,K)\in\VV : \ker\EqA(H,K)=\C\cdot(H,0)\bigr\}.
+\]
+
+\begin{lemma}[Reduction to $\UU_3(n,k)\neq\emptyset$ and exact Leibniz identities]\label{lem:leibniz}
+Let $n\ge 5$, $m=n-1$, and $k\ge 2$.
+\begin{enumerate}
+\item If $\TNT(m,2k+1)$, $\TNT(n,2k-1)$, and $\UU_3(n,k)\neq\emptyset$, then $\TNT(n,2k+1)$ holds.
+\item For every $(H,K)\in\VV$, $h\in I_{k+1}(H)$, $p\in S'_k$, and $L=L'(Y')+cU\in R_1$,
+\[
+\TL(h,p;L') \;=\; \bigl\langle \nabla_{L'}h,\,[u^{(0)}](\tau(p)\circ K)\bigr\rangle,
+\qquad
+\TL(h,p;U) \;=\; -\bigl\langle p,\,[u^{(0)}](q(h)\circ K)\bigr\rangle.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\UU_1=\{H\text{ has }\TNT\}$, $\UU_2=\{K\text{ has }\TNT\}$, and $\UU_3(n,k)$ are nonempty Zariski-open subsets of the irreducible space $R'_{2k+1}\times R_{2k-1}$, there exists $(H,K)\in(\UU_1\times\UU_2)\cap\UU_3(n,k)$. Form $I_{\lim}=z I_k(K)\oplus\{\tilde{h}=h+z g(h):h\in I_{k+1}(H)\}$. Clearly $R_1\cdot H\subset (I_{\lim}^2)^\perp$. Take any $\Phi=\Phi_0(y')+u\Phi_1(y')+\Sigma_2(\Psi)\in (I_{\lim}^2)^\perp\subset R_{2k+2}$. From $z^2 I_k(K)^2\subset I_{\lim}^2$, we obtain $\Psi=z^2\circ\Phi\in(I_k(K)^2)^\perp=R_1\cdot K$, so $\Psi=L\cdot K$ for a unique $L\in R_1$. From $\tilde{h}\cdot(z g_p)\circ\Phi=0$ for all $h\in I_{k+1}(H)$ and $p\in S'_k$, expanding $\tilde{h}z g_p = z h p + z^2(h\tau(p)+g(h)g_p)$ shows $(\Phi_1,L)\in\ker\EqA(H,K)=\C\cdot(H,0)$. Hence $L=0$ ($\Psi=0$) and $\Phi_1=c_0 H$. Subtracting $c_0(u H)\in (I_{\lim}^2)^\perp$ leaves $\Phi=\Phi_0(y')\in(I_{k+1}(H)^2)^\perp=R'_1\cdot H$. Thus $\dim(I_{\lim}^2)^\perp=n$, so by upper semicontinuity and Lemma~\ref{lem:sat}(1), $H+t\,\Sigma_2(K)$ has $\TNT$ for all small $t\neq 0$.
+
+(2) Observe that $\tilde{h}\circ\Sigma_1(K)=0$ identically: $z\circ(\tilde{h}\circ\Sigma_1(K))=\tilde{h}\circ K=0$, and $[u^{(0)}](\tilde{h}\circ\Sigma_1(K))=[u^{(0)}](h\circ\Sigma_1(K))+[u^{(0)}](g(h)\circ K)=0+[u^{(0)}](-\Sigma_1(h\circ K))=0$. Similarly $z\circ(g_p\circ\Sigma_1(K))=g_p\circ K=0$, so $g_p\circ\Sigma_1(K)=[u^{(0)}](\tau(p)\circ K)\in R'_k$ has $u$-degree $0$.
+\begin{itemize}
+\item For $L'\in R'_1$: since $z\circ(L'\Sigma_1(K))=L'K$ and $\langle h p, L'\Sigma_1(K)\rangle=0$ (as $\Sigma_1(K)$ has $u$-degree $\ge 1$), $\TL(h,p;L')=\langle \tilde{h}g_p, L'\Sigma_1(K)\rangle$. By Leibniz's rule,
+\[
+\langle \tilde{h}g_p, L'\Sigma_1(K)\rangle \;=\; \langle g_p, L'(\tilde{h}\circ\Sigma_1(K))\rangle + \langle \nabla_{L'}\tilde{h}, g_p\circ\Sigma_1(K)\rangle \;=\; \langle \nabla_{L'}h, [u^{(0)}](\tau(p)\circ K)\rangle,
+\]
+because $\nabla_{L'}(z g(h))$ is divisible by $z$ while $g_p\circ\Sigma_1(K)\in R'_k$ has $u$-degree $0$.
+\item For $U$: we have the identity $\Sigma_1(U\cdot K)=U\cdot\Sigma_1(K)-\Sigma_2(K)$ (both sides vanish at $U=0$ and have $z$-derivative $U\cdot K$). Thus $\TL(h,p;U)=\langle \tilde{h}g_p, U\Sigma_1(K)-\Sigma_2(K)\rangle$. In the first term, Leibniz's rule and $\tilde{h}\circ\Sigma_1(K)=0$ give $\langle \partial_z \tilde{h}, g_p\circ\Sigma_1(K)\rangle = \langle g(h)|_{z=0}, g_p\circ\Sigma_1(K)\rangle = 0$ since $g(h)=z q(h)$ vanishes at $z=0$. In the second term, $z\circ(\tilde{h}\circ\Sigma_2(K))=\tilde{h}\circ\Sigma_1(K)=0$, so $\tilde{h}\circ\Sigma_2(K)=[u^{(0)}]((h+z^2 q(h))\circ\Sigma_2(K))=[u^{(0)}](q(h)\circ K)\in R'_k$; pairing with $g_p=p+z\tau(p)$ yields $-\langle p, [u^{(0)}](q(h)\circ K)\rangle$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Linear-syzygy rigidity at \texorpdfstring{$k=2$}{k=2}, linear generation in \texorpdfstring{$m=4$}{m=4}, and the \texorpdfstring{$m=4$}{m=4} rigidity threshold}\label{sec:rigidity}
+
+For any compressed form $F\in R_{2k+1}(\C^n)$ and any integer $d\in\Z$, define the vector space of degree-$d$ linear-syzygy-respecting maps
+\begin{multline*}
+V_d(F) \;:=\; \Bigl\{\Lambda : I_{k+1}(F)\longrightarrow S_{k+1+d} \;\Big|\;
+\sum_{i=1}^n x_i\Lambda(f_i)=0\text{ in }S_{k+2+d}\\
+\text{for every linear syzygy }\sum_{i=1}^n x_i f_i=0\text{ of }I_{k+1}(F)\Bigr\},
+\end{multline*}
+with the convention $S_d=0$ for $d<0$. Always $S_d\cdot\id\subset V_d(F)$.
+
+\subsection{Hand-proved rigidity of the explicit \texorpdfstring{$8$}{8}-term cyclic quintic \texorpdfstring{$H_{\cyc}^{(4,5)}$}{H\_cyc(4,5)}}
+
+\begin{proposition}[Explicit base $(m=4,k=2)$---all $d\in\Z$ by hand]\label{prop:hcyc45}
+In $4$ variables ($S'=\C[x_1,x_2,x_3,x_4]$, indices modulo $4$), consider the $8$-term $\Z/4\Z$-cyclic quintic
+\[
+H_{\cyc}^{(4,5)} \;:=\; \sum_{i\in\Z/4}\bigl(y_i^{(4)}y_{i+1} + y_i^{(3)}y_{i+1}y_{i+3}\bigr) \;\in\; R_5(\C^4).
+\]
+Then:
+\begin{enumerate}
+\item $H_{\cyc}^{(4,5)}$ is compressed ($\rk\Cat_2=10/10$), and an exact $\Z$-basis of $I_3(H_{\cyc}^{(4,5)})$ consists of the $4$ pure monomials $m_i:=x_i^2 x_{i+2}$ ($i\in\Z/4$), the $4$ trinomials $f_i:=x_i^2 x_{i+1}-x_i x_{i+1}x_{i-1}-x_{i-1}^2 x_{i+2}$ ($i\in\Z/4$), and the $2$ quadnomials
+\[
+g_1 := x_1^3 - x_1^2 x_4 - x_3^3 + x_3^2 x_2,
+\qquad
+g_2 := x_2^3 - x_2^2 x_1 - x_4^3 + x_4^2 x_3.
+\]
+\item Linear generation holds: $S'_1\cdot I_3(H_{\cyc}^{(4,5)}) = I_4(H_{\cyc}^{(4,5)})$ (dimension $31/31$).
+\item Linear-syzygy rigidity holds in every degree: $V_d(H_{\cyc}^{(4,5)}) = S'_d\cdot\id$ for every $d\in\Z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Contracting all $20$ monomials of $S'_3$ against $H:=H_{\cyc}^{(4,5)}$ yields, for $i\in\Z/4$,
+\begin{gather*}
+x_i^2 x_{i+2}\circ H = 0,\qquad x_i x_{i+1}x_{i-1}\circ H = y_i^{(2)},\qquad x_i^2 x_{i-1}\circ H = y_i y_{i+1},\\
+x_i^2 x_{i+1}\circ H = y_i^{(2)}+y_{i-1}y_i,\qquad x_i^3\circ H = y_i y_{i+1}+y_{i+1}y_{i-1}.
+\end{gather*}
+All $10$ basis monomials of $R'_2$ lie in $S'_3\circ H$ ($y_i^{(2)}$ via $x_i x_{i+1}x_{i-1}$, $y_i y_{i+1}$ via $x_i^2 x_{i-1}$, $y_2 y_4$ via $x_1^3-x_1^2 x_4$, and $y_1 y_3$ via $x_2^3-x_2^2 x_1$), so $H$ is compressed ($\dim I_3(H)=20-10=10$). Direct substitution verifies that $m_1,\dots,m_4,f_1,\dots,f_4,g_1,g_2$ annihilate $H$; they are linearly independent because each contains a distinguished monomial ($x_i^2 x_{i+2}$, $x_i^2 x_{i+1}$, $x_1^3$, $x_2^3$) absent from all others.
+
+(2) Write $\equiv$ for congruence modulo $S'_1\cdot I_3(H)\subset I_4(H)$ ($\dim I_4(H)=35-4=31$). Multiplying $m_i=x_i^2 x_{i+2}$ by $x_1,\dots,x_4$ kills $14$ of the $35$ monomials of $S'_4$ ($x_i^3 x_{i+2}, x_i^2 x_{i+2}^2, x_i^2 x_{i\pm 1}x_{i+2}$). Setting $e_i:=x_i^2 x_{i+1}x_{i-1}$ ($i\in\Z/4$) and $g_3:=-g_1$, $g_4:=-g_2$:
+\begin{itemize}
+\item $x_{i+1}f_i = x_i^2 x_{i+1}^2 - x_i m_{i+1} - x_{i+2}m_{i-1} \implies x_i^2 x_{i+1}^2 \equiv 0$;
+\item $x_{i+2}f_i = x_{i+1}m_i - x_1 x_2 x_3 x_4 - x_{i-1}^2 x_{i+2}^2 \implies x_1 x_2 x_3 x_4 \equiv 0$;
+\item $x_{i-1}f_i = e_i - x_i m_{i-1} - x_{i-1}^3 x_{i-2} \implies x_j^3 x_{j-1}\equiv e_{j+1}$ for all $j$;
+\item $x_i f_i = x_i^3 x_{i+1} - e_i - e_{i-1} \implies x_i^3 x_{i+1}\equiv e_i+e_{i-1}$;
+\item $x_i g_i = x_i^4 - x_i^3 x_{i-1} - x_{i+2}m_{i+2} + x_{i+1}m_{i+2} \implies x_i^4 \equiv x_i^3 x_{i-1}\equiv e_{i+1}$.
+\end{itemize}
+Hence every monomial of $S'_4$ reduces into $\Span\{e_1,e_2,e_3,e_4\}$ modulo $S'_1\cdot I_3(H)$, so $\codim_{S'_4}(S'_1 I_3(H))$ is at most $4=\codim_{S'_4}(I_4(H))$, forcing $S'_1\cdot I_3(H)=I_4(H)$.
+
+(3) Order the basis as $\mathbf{b}=(m_1,m_2,m_3,m_4,f_1,f_2,f_3,f_4,g_1,g_2)^T$. Direct expansion verifies the following $9$ linear syzygies $L(x)\mathbf{b}=0$ ($L(x)\in M_{9\times 10}(S'_1)$):
+\begin{align*}
+S_1:&\quad x_3 m_1 - x_1 m_3 = 0, \qquad S_2:\quad x_4 m_2 - x_2 m_4 = 0,\\
+R_{13}:&\quad -x_2 m_1 + x_4 m_3 + (x_3-x_2)f_1 + (x_4-x_1)f_3 = 0,\\
+R_{24}:&\quad -x_3 m_2 + x_1 m_4 + (x_4-x_3)f_2 + (x_1-x_2)f_4 = 0,\\
+T_1:&\quad -x_4 m_1 - (x_2+x_4)m_3 - x_1 f_1 - x_3 f_2 - x_3 f_4 + x_2 g_1 = 0,\\
+T_2:&\quad -x_1 m_2 - (x_3+x_1)m_4 - x_4 f_1 - x_2 f_2 - x_4 f_3 + x_3 g_2 = 0,\\
+T_3:&\quad (x_2+x_4)m_1 + x_2 m_3 + x_1 f_2 + x_3 f_3 + x_1 f_4 + x_4 g_1 = 0,\\
+T_4:&\quad (x_1+x_3)m_2 + x_3 m_4 + x_2 f_1 + x_2 f_3 + x_4 f_4 + x_1 g_2 = 0,\\
+Q:&\quad \sum_{i=1}^4 (-1)^i\bigl[(x_{i+1}+x_{i+2})f_i - (x_{i+1}+2x_{i-1})m_i\bigr] = 0.
+\end{align*}
+Evaluate $L(x)$ at $a=(0,0,1,-1)$ and solve $L(a)v=0$ for $v=(M_1,\dots,M_4,F_1,\dots,F_4,G_1,G_2)^T\in\C^{10}$:
+$S_1(a)$ gives $M_1=0$; $S_2(a)$ gives $M_2=0$; $R_{24}(a)$ gives $-M_2-2F_2=0\implies F_2=0$; $T_1(a)$ gives $M_1+M_3-F_2-F_4=0\implies F_4=M_3$; $T_4(a)$ gives $M_2+M_4-F_4=0\implies M_4=M_3$; $R_{13}(a)$ gives $-M_3+F_1-F_3=0\implies F_1-F_3=M_3$; $Q(a)$ gives $-2M_1-M_2-M_3-2M_4-F_1+F_3=0\implies -4M_3=0\implies M_3=M_4=F_4=0$ and $F_1=F_3$; finally $T_3(a)$ gives $G_1=F_1$ and $T_2(a)$ gives $G_2=-2F_1$.
+
+Hence $\dim_\C\ker L(0,0,1,-1)=1$, so $\rk_\C(L(0,0,1,-1))=9$ and therefore $\rk_\K(L(x))=9$ over $\K=\C(x_1,x_2,x_3,x_4)$. Since $L(x)\mathbf{b}=0$, $\ker_\K(L(x))=\K\cdot\mathbf{b}$. For any $d\in\Z$ and $\Lambda\in V_d(H)$, the vector $v:=(\Lambda(b_1),\dots,\Lambda(b_{10}))^T\in(S'_{3+d})^{10}$ satisfies $L(x)v=0$, so $\Lambda(b_j)=(P/Q)b_j$ for coprime homogeneous $P,Q\in S'$. In the UFD $S'$, $Q\cdot\Lambda(b_j)=P\cdot b_j$ forces $Q\mid b_j$ for all $j$, hence $Q\mid\gcd(m_1,m_2)=\gcd(x_1^2 x_3, x_2^2 x_4)=1$. Thus $Q\in\C^\times$, $P\in S'_d$ ($P=0$ for $d<0$), and $\Lambda=P\cdot\id$.
+\end{proof}
+
+\subsection{Cyclic cubics (\texorpdfstring{$m\ge 5, k=1$}{m >= 5, k = 1}), linear generation in \texorpdfstring{$m=4$}{m = 4}, and rigidity for \texorpdfstring{$m\ge 5$}{m >= 5}}
+
+\begin{lemma}[Cyclic cubic base case---all $n\ge 5$, all $d\in\Z$]\label{lem:cyccubic}
+For every $n\ge 5$, let $G_{\cyc}^{(n)}:=\sum_{i\in\Z/n} y_i^{(2)}y_{i+1}\in R_3(\C^n)$. Then $G_{\cyc}^{(n)}$ is compressed, satisfies $S_1\cdot I_2(G_{\cyc}^{(n)})=I_3(G_{\cyc}^{(n)})$, and satisfies $V_d(G_{\cyc}^{(n)})=S_d\cdot\id$ for every $d\in\Z$.
+\end{lemma}
+
+\begin{proof}
+Direct contraction gives $x_i^2\circ G_{\cyc}^{(n)}=y_{i+1}$, $x_i x_{i+1}\circ G_{\cyc}^{(n)}=y_i$, and $x_i x_j\circ G_{\cyc}^{(n)}=0$ for $d_{C_n}(i,j)\ge 2$. The non-adjacent monomials $M_{\mathrm{na}}=\{x_i x_j : d_{C_n}(i,j)\ge 2\}$ and binomials $b_i=x_{i-1}^2-x_i x_{i+1}$ ($i\in\Z/n$) have disjoint supports, annihilate $G_{\cyc}^{(n)}$, and total $\binom{n}{2}=\dim S_2-n$, proving compression. Since $n\ge 5$, $d_{C_n}(i-1,i+1)=2$, so $x_{i-1}x_i x_{i+1}, x_{i-1}^2 x_{i+1}\in S_1 M_{\mathrm{na}}$; multiplying $b_i$ by $x_{i-1},x_{i+1},x_i$ yields $x_j^3\equiv x_j x_{j+1}^2\equiv 0$ and $x_{i-1}^2 x_i\equiv x_i^2 x_{i+1}$ modulo $S_1 I_2$, reducing all remaining cubics to a single class and proving $S_1 I_2=I_3$.
+
+For $\Lambda\in V_d(G_{\cyc}^{(n)})$, any two edges $x_i x_j,x_i x_k\in M_{\mathrm{na}}$ satisfy $x_k\Lambda(x_i x_j)=x_j\Lambda(x_i x_k)$; because $n\ge 5$, the complement graph $\overline{C_n}$ is connected ($a\sim a+3\sim a+1$), so $\Lambda(x_i x_j)=(P/Q)x_i x_j$ on $M_{\mathrm{na}}$ with $Q\mid\gcd(x_1 x_3,x_2 x_4)=1$, hence $P\in S_d$. Setting $\widetilde{\Lambda}:=\Lambda-P\cdot\id$, we have $\widetilde{\Lambda}(M_{\mathrm{na}})=0$, and for every $i\in\Z/n$ both $x_{i-1}x_{i+2}$ and $x_i x_{i+2}$ lie in $M_{\mathrm{na}}$ ($n\ge 5$), so applying $\widetilde{\Lambda}$ to the linear syzygy $x_{i+2}b_i - x_{i-1}(x_{i-1}x_{i+2}) + x_{i+1}(x_i x_{i+2})=0$ yields $x_{i+2}\widetilde{\Lambda}(b_i)=0\implies \widetilde{\Lambda}(b_i)=0$.
+\end{proof}
+
+\begin{proposition}[Linear generation in $4$ variables via the Legendre-polynomial integral]\label{prop:lingen4}
+For every $k\ge 1$, a general form $H\in R_{2k+1}(\C^4)$ is compressed and satisfies $S'_1\cdot I_{k+1}(H)=I_{k+2}(H)$.
+\end{proposition}
+
+\begin{proof}
+Set $r_4^2:=Y_1^2+Y_2^2+Y_3^2+Y_4^2$, $Q_4:=x_1^2+x_2^2+x_3^2+x_4^2$, and $\Delta_\partial:=\partial_{x_1}^2+\partial_{x_2}^2+\partial_{x_3}^2+\partial_{x_4}^2$. By the harmonic decomposition $S'_d=\bigoplus_{j\ge 0} Q_4^j \HH_{d-2j}$, $\Cat_k(r_4^{2k})$ is invertible with $I_{k+1}(r_4^{2k})=\HH_{k+1}$. For $H_0:=\Sigma_{y_1}(r_4^{2k})$, $I_{k+1}(H_0)=\HH_{k+1}^{\mathrm{even}}(x_1;x_2,x_3,x_4)$ and $I_{k+2}(H_0)=x_1\HH_{k+1}^{\mathrm{even}}\oplus\HH_{k+2}^{\mathrm{even}}\oplus Q_4\HH_k^{\mathrm{even}}$.
+
+\emph{Case 1 (Odd $k\ge 1$).} Put $q':=x_2^2+x_3^2+x_4^2$, and for $\ell\equiv d\pmod 2$ ($0\le\ell\le d$) and $u\in\HH_\ell(\R^3)$, let $h_{d,\ell}(u)\in\HH_d^{\mathrm{even}}$ be the unique even-in-$x_1$ harmonic with $h_{d,\ell}(u)|_{x_1=0}=(q')^{(d-\ell)/2}u$. For odd $k$, $\HH_{k+1}^{\mathrm{even}}$ has $\mathrm{O}(3)$-isotypic components $\ell\in\{0,2,\dots,k+1\}$, while $\HH_{k+2}^{\mathrm{even}}\oplus Q_4\HH_k^{\mathrm{even}}$ has $\ell=k+2$ (multiplicity $1$) and $\ell\in\{1,3,\dots,k\}$ (multiplicity $2$). On the highest weight $u=(x_2+ix_3)^\ell$, $S''_1\cdot\HH_{k+1}^{\mathrm{even}}$ contains both $w_1=(x_2+ix_3)h_{k+1,\ell-1}((x_2+ix_3)^{\ell-1})$ and $w_2=\sum_{j=2}^4 x_j h_{k+1,\ell+1}(u_j)$, where $u_j=x_j u - \frac{q'}{2\ell+1}\partial_{x_j}u\in\HH_{\ell+1}(\R^3)$. Using $\Delta_\partial(x_j h)=2\partial_{x_j}h$ and evaluating at $x_1=0$, the ratios $q'\Delta_\partial(w)|_{x_1=0}/w|_{x_1=0}$ equal $2(k+2-\ell)$ for $w_1$ and $2(k+3+\ell)$ for $w_2$, whose difference $2(2\ell+1)$ is nonzero. Hence $w_1,w_2$ span the full multiplicity-$2$ space for every $\ell\in\{1,3,\dots,k\}$ (and $w_1$ hits $\ell=k+2$), proving $S'_1\cdot I_{k+1}(H_0)=I_{k+2}(H_0)$.
+
+\emph{Case 2 ($k=2$).} Proved by hand on $H_{\cyc}^{(4,5)}$ in Proposition~\ref{prop:hcyc45}(2).
+
+\emph{Case 3 (Even $k\ge 4$).} In $3$ variables, the analogous $\mathrm{O}(2)$-harmonic analysis on $H_3:=\Sigma_{y_1}((Y_1^2+Y_2^2+Y_3^2)^k)\in R''_{2k+1}(\C^3)$ (see Proposition~\ref{prop:nearsocle}(1) below) shows that $S''_1\cdot I_{k+1}(H_3)$ has codimension $1$ in $I_{k+2}(H_3)$, missing a unique $\mathrm{O}(2)$-invariant, even-in-$Y_1$ functional $\Phi_0\in R''_{k+2}/(S''_{k-1}\circ H_3)$. For each $i\in\{1,2,3\}$, $x_i\circ\Phi_0\in I_{k+1}(H_3)^\perp=S''_k\circ H_3$, giving unique $\alpha_1,\alpha_2,\alpha_3\in S''_k$ with $x_i\circ\Phi_0=\alpha_i\circ H_3$. By $\mathrm{O}(2)$-invariance and parity, $\alpha_1$ is a polynomial in $x_1^2$ and $x_2^2+x_3^2$, and $\alpha_1(0,0,1)\neq 0$: otherwise $x_1^2\mid\alpha_1$, say $\alpha_1=x_1^2\beta$, so $\Phi_0-(x_1\beta)\circ H_3=c(Y_2^2+Y_3^2)^{k/2+1}$ is independent of $Y_1$, whereas pairing with $\operatorname{Re}((x_2-ix_3)h_{k+1,1}(x_2+ix_3))\in S''_1 I_{k+1}(H_3)$ yields $c$ times a strictly positive norm, forcing $c=0$ and $\Phi_0\in S''_{k-1}\circ H_3$, contradiction.
+
+Now deform $H_3$ in $4$ variables via Lemma~\ref{lem:flatlim}: set $F(s):=H_3(y_1,y_2,y_3)+s\,\Sigma_2(K_\lambda(y_1,y_2,y_3,u))$, where $K_\lambda:=\Sigma_u((Y_1^2+Y_2^2+\lambda Y_3^2+U^2)^{k-1})$ ($\lambda>0$). Since $k-1\ge 3$ is odd, Case~1 (after rescaling) gives $S'_1\cdot I_k(K_\lambda)=I_{k+1}(K_\lambda)$, so at $s=0$, $S'_1\cdot I_{\lim}$ misses only the single functional $\Phi_0(y'')$. For any linear syzygy $\sum_{i=1}^3 x_i q_i=0$ of $I_k(K_\lambda)$, lifting $z q_i$ to $f_{q_i}(s)=z q_i+s(h_1(q_i)+z g_1(q_i))+O(s^2)\in I_{k+1}(F(s))$ (where $h_1(q_i)\circ H_3=-[u^{(0)}](q_i\circ\Sigma_1(K_\lambda))$) yields $\sum_{i=1}^3 x_i(h_1(q_i)+z g_1(q_i))\in\lim_{s\to 0}(S'_1\cdot I_{k+1}(F(s)))$ with pairing
+\[
+\Bigl\langle \sum_{i=1}^3 x_i h_1(q_i),\,\Phi_0\Bigr\rangle \;=\; -\sum_{i=1}^3 \bigl\langle \alpha_i,\,[u^{(0)}](q_i\circ\Sigma_1(K_\lambda))\bigr\rangle.
+\]
+The dual Laplacian of $(Y_1^2+Y_2^2+\lambda Y_3^2+U^2)^{k-1}$ is $\Delta_w+\partial_z^2$ ($\Delta_w=\partial_{x_1}^2+\partial_{x_2}^2+\lambda\partial_{x_3}^2$), so the even-in-$z$ harmonic lift of any $p\in S''_k$ is $q_p=\sum_{j=0}^{k/2}\frac{(-1)^j}{(2j)!}z^{2j}(\Delta_w^j p)\in I_k(K_\lambda)$. The weighted curl $(p_1,p_2,p_3)=(\lambda(k-1)x_2^2 x_3^{k-2}-x_3^k,\,-\lambda(k-1)x_1 x_2 x_3^{k-2},\,x_1 x_3^{k-1})$ satisfies $\sum_{i=1}^3 x_i p_i=0$ and $\sum_{i=1}^3 w_i\partial_{x_i}p_i=0$ ($w=(1,1,\lambda)$), so $\sum_{i=1}^3 x_i q_{p_i}=0$ is an exact linear syzygy of $I_k(K_\lambda)$. Expanding $\Sigma_1(K_\lambda)=\sum_{j=1}^k \binom{k-1}{j-1}\frac{(2j-2)!}{(2j)!}U^{2j}(Y_1^2+Y_2^2+\lambda Y_3^2)^{k-j}$, as $\lambda\to\infty$ the $i=2,3$ terms are $O(\lambda^{k-1})$, while in $i=1$ the $j$-th summand ($1\le j\le k/2$) contributes to $\lambda^k Y_3^k$ through $\Delta_w^j(p_1)(\partial_Y)(Y_1^2+Y_2^2+\lambda Y_3^2)^{k-j}$ with combined coefficient
+\[
+\frac{2j-k}{k}\frac{(2k-2j)!}{(k-2j)!} + \frac{2(k-j)}{k}\frac{(2k-2j-2)!}{(k-2j-2)!} \;=\; -2(k-j)\frac{(2k-2j-2)!}{(k-2j-1)!}
+\]
+(vanishing at $j=k/2$). Multiplying by $\frac{(-1)^j}{(2j)!}\binom{k-1}{j-1}(2j-2)!=\frac{(-1)^j}{2j(2j-1)}\binom{k-1}{j-1}$, using $\binom{k-1}{j-1}\frac{k-j}{j}=\binom{k-1}{j}$, and setting $\nu:=k-1\ge 3$ (odd), the coefficient of $\lambda^k Y_3^k$ in $[u^{(0)}](q_{p_1}\circ\Sigma_1(K_\lambda))$ is
+\[
+S(k) \;:=\; \sum_{j=1}^{(\nu-1)/2} (-1)^{j-1}\binom{\nu}{j}\frac{1}{2j-1}\frac{(2\nu-2j)!}{(\nu-2j)!}
+\;=\; \int_1^\infty \Bigl(\frac{(2\nu)!}{\nu!} - 2^\nu\nu!\,u^{-\nu}P_\nu(u)\Bigr)\,du,
+\]
+where $P_\nu(u)=\frac{1}{2^\nu\nu!}\sum_{j=0}^{(\nu-1)/2}(-1)^j\binom{\nu}{j}\frac{(2\nu-2j)!}{(\nu-2j)!}u^{\nu-2j}$ is the $\nu$-th Legendre polynomial. Since $P_\nu$ is odd of degree $\nu$ with leading coefficient $\frac{(2\nu)!}{2^\nu(\nu!)^2}$, root $0$, and $(\nu-1)/2$ pairs of distinct real roots $\pm\alpha_r\in(-1,1)\setminus\{0\}$,
+\[
+S(k) \;=\; \frac{(2\nu)!}{\nu!}\int_1^\infty \Biggl(1 - \prod_{r=1}^{(\nu-1)/2}\Bigl(1-\frac{\alpha_r^2}{u^2}\Bigr)\Biggr)\,du \;>\; 0 \qquad (\forall\text{ even }k\ge 4).
+\]
+Pairing with $\alpha_1$ yields $-k!\,\lambda^k S(k)\,\alpha_1(0,0,1)+O(\lambda^{k-1})\neq 0$, eliminating $\Phi_0$ at order $s^1$ and proving $S'_1\cdot I_{k+1}(F(s))=I_{k+2}(F(s))$ for small $s\neq 0$.
+\end{proof}
+
+\begin{corollary}[All-degree rigidity for $m\ge 5, k\ge 1$ and base $k=2$ for all $m\ge 4$]\label{cor:rigidity}
+\leavevmode
+\begin{enumerate}
+\item For every $n\ge 5$, every $k\ge 1$, and every fixed $d\in\Z$, a general form $F\in R_{2k+1}(\C^n)$ is compressed, satisfies $S_1\cdot I_{k+1}(F)=I_{k+2}(F)$, and obeys $V_d(F)=S_d\cdot\id$.
+\item At $k=2$ ($j=5$), for every $m\ge 4$ and every $d\in\Z$, a general form $H\in R'_5(\C^m)$ satisfies $S'_1\cdot I_3(H)=I_4(H)$ and $V_d(H)=S'_d\cdot\id$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (1), induct on $(n,k)$ ($n\ge 5, k\ge 1$). At $k=1$ and all $n\ge 5$, Lemma~\ref{lem:cyccubic} gives $S_1 I_2=I_3$ and $V_d=S_d\cdot\id$ for all $d\in\Z$. For $n\ge 5, k\ge 2$ and fixed $d\in\Z$, choose compressed $H\in R'_{2k+1}(\C^{n-1})$ with $S'_1\cdot I_{k+1}(H)=I_{k+2}(H)$ (Proposition~\ref{prop:lingen4} if $n=5$; induction on $n$ if $n\ge 6$) and compressed $K\in R_{2k-1}(\C^n)$ with $S_1\cdot I_k(K)=I_{k+1}(K)$ and $V_{d+1}(K)=S_{d+1}\cdot\id$ (induction on $k$). Form $F(t)=H+t\,\Sigma_2(K)$ with limit $I_{\lim}=z I_k(K)\oplus\{\tilde{h}=h+z g(h):h\in I_{k+1}(H)\}$ (Lemma~\ref{lem:flatlim}).
+
+In $S_{k+2}=S'_{k+2}\oplus z S_{k+1}$, $S_1(z I_k(K))=z I_{k+1}(K)$ has codimension $\binom{n+k-3}{k-2}$ in $z S_{k+1}$, and $S'_1\{\tilde{h}\}\bmod z S_{k+1}=S'_1 I_{k+1}(H)=I_{k+2}(H)$ has codimension $\binom{n+k-3}{k-1}$ in $S'_{k+2}$. By Pascal's identity and lower semicontinuity, $\dim(S_1 I_{\lim})=\dim I_{k+2}(F(t))$ for small $t\neq 0$, so $S_1 I_{k+1}(F(t))=I_{k+2}(F(t))$ and $\lim_{t\to 0}\Syz_1(I_{k+1}(F(t)))=\Syz_1(I_{\lim})$.
+
+Now let $\Lambda\in V_d(I_{\lim})$. Multiplying linear syzygies of $I_k(K)$ by $z$ shows $q\mapsto \Lambda(z q)$ lies in $V_{d+1}(K)=S_{d+1}\cdot\id$, so $\Lambda(z q)=P q$ for a unique $P\in S_{d+1}$ ($P=0$ if $d\le -2$). For every $h\in I_{k+1}(H)$, $\tilde{h}\circ K=h\circ K - z\circ\Sigma_1(h\circ K)=0$, so $\tilde{h}\in I_{k+1}(K)=S_1 I_k(K)$; writing $\tilde{h}=\sum_{i=1}^{n-1} x_i q_i + z q_z$ ($q_i,q_z\in I_k(K)$) yields the linear syzygy $z\tilde{h}-\sum x_i(z q_i)-z(z q_z)=0$ of $I_{\lim}$, whence $z\Lambda(\tilde{h})=P\tilde{h}$. Since $\tilde{h}|_{z=0}=h\neq 0$, $z\nmid\tilde{h}$ in the UFD $S$, forcing $z\mid P$. If $d\le -1$, $\deg P\le 0$ forces $P=0$ and $\Lambda=0$; if $d\ge 0$, $P=z Q$ ($Q\in S_d$) gives $\Lambda=Q\cdot\id$. Upper semicontinuity of $\dim V_d(I_{k+1}(F(t)))$ at fixed $d\in\Z$ yields $V_d(F(t))=S_d\cdot\id$ for small $t\neq 0$. Part~(2) combines Proposition~\ref{prop:hcyc45} ($m=4,k=2$) with Part~(1) ($m\ge 5, k=2$).
+\end{proof}
+
+\begin{remark}[Genuine failure of all-degree $V_d$-rigidity in $m=4$ variables]\label{rem:vd_fail}
+Two genuine obstructions prevent Corollary~\ref{cor:rigidity} from extending directly to $m=4$ for all $k\ge 3$:
+\begin{enumerate}
+\item In $m-1=3$ variables, $\dim I_{k+1}(H_3)=k+2$ is even whenever $k$ is even. By the Buchsbaum--Eisenbud structure theorem \cite[Theorem~2.1]{BE77}, every codimension-$3$ Gorenstein ideal has an odd number of minimal generators, forcing $\codim_{I_{k+2}(H_3)}(S''_1\cdot I_{k+1}(H_3))\ge 1$ for every even $k\ge 2$.
+\item More sharply, in $m=4$ variables all-degree rigidity $V_d(H)=S'_d\cdot\id$ actually \emph{fails} for positive $d$: exact finite-field computation (\texttt{verification/verify\_conjecture630.py}, Block~1) certifies that for general $H\in R_9(\C^4)$ ($k=4$, $\dim I_5=21$, $\dim\Syz_1=20$), the linear syzygy matrix $L(x)$ has generic rank $19<20$ over $\C(x_1,\dots,x_4)$ and $\dim V_1(H)=5>4=\dim S'_1$ (and similarly at $k=5$, $\rk L=26<27$ and $\dim V_3(H)=21>20$). Thus any $m=4$ induction walking $d$ upward via $V_{d+1}(K_4)\to V_d(F_4)$ cannot cross $k=4$.
+\end{enumerate}
+This motivates the rank-$2$ two-point proof in Section~\ref{sec:proof}, which bypasses $V_{-3}(H)$ completely for all $k\ge 3$.
+\end{remark}
+
+\section{Near-socle generation and proof of Theorem~\ref{thm:sigma2}}\label{sec:proof}
+
+\subsection{Harmonic saturation and near-socle generation}
+
+\begin{lemma}[Harmonic saturation]\label{lem:harm}
+For every $d\ge 3$ and every $k\ge 1$, let $\HH_k(\C^d)=\ker(\Delta_\partial:S''_k\to S''_{k-2})=I_k\bigl((Y_1^2+\dots+Y_d^2)^{k-1}\bigr)$ be the space of degree-$k$ harmonic polynomials in $d$ variables. Then
+\[
+S''_{k-1}(\C^d)\cdot \HH_k(\C^d) \;=\; S''_{2k-1}(\C^d).
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on $k\ge 1$. At $k=1$, $S''_0\cdot\HH_1=S''_1$. For $k\ge 2$, write $q_d:=x_1^2+\dots+x_d^2$ and decompose $S''_{2k-1}=\HH_{2k-1}\oplus q_d S''_{2k-3}$. First, $(x_1+ix_2)^{2k-1}=(x_1+ix_2)^{k-1}(x_1+ix_2)^k\in S''_{k-1}\cdot\HH_k$ is nonzero harmonic; by $\mathrm{O}(d)$-invariance and irreducibility of $\HH_{2k-1}(\C^d)$ ($d\ge 3$), $\HH_{2k-1}\subset S''_{k-1}\cdot\HH_k$. Second, for any $h\in\HH_{k-1}(\C^d)$ and $1\le j\le d$, put $g_j:=x_j h - \frac{q_d}{d+2k-4}\partial_{x_j}h\in S''_k$. Since $\Delta_\partial(x_j h)=2\partial_{x_j}h$ and $\Delta_\partial(q_d u)=(2d+4\deg u)u+q_d\Delta_\partial u$ (applied to $u=\partial_{x_j}h$ of degree $k-2$), we have $\Delta_\partial(g_j)=0$, so $g_j\in\HH_k(\C^d)$. By Euler's formula $\sum_{j=1}^d x_j\partial_{x_j}h=(k-1)h$,
+\[
+\sum_{j=1}^d x_j g_j \;=\; \frac{d+k-3}{d+2k-4}\,q_d h \;\in\; S''_1\cdot\HH_k(\C^d).
+\]
+Since $d\ge 3$ and $k\ge 2$, both $d+k-3\ge 2$ and $d+2k-4\ge 3$ are positive, so $q_d\HH_{k-1}\subset S''_1\cdot\HH_k$. Multiplying by $S''_{k-2}$ and applying the induction hypothesis $S''_{k-2}\cdot\HH_{k-1}=S''_{2k-3}$ gives $q_d S''_{2k-3}\subset S''_{k-1}\cdot\HH_k$.
+\end{proof}
+
+\begin{proposition}[Near-socle generation for all $m\ge 4$ and all $k\ge 2$]\label{prop:nearsocle}
+\begin{enumerate}
+\item In $3$ variables, for every $k\ge 3$, a general compressed form $H_3\in R''_{2k+1}(\C^3)$ satisfies $S''_{k-1}\cdot I_{k+1}(H_3)=I_{2k}(H_3)=(S''_1\circ H_3)^\perp$.
+\item For every $m\ge 4$ and every $k\ge 2$, a general compressed form $H\in R'_{2k+1}(\C^m)$ satisfies
+\[
+S'_{k-1}\cdot I_{k+1}(H) \;=\; I_{2k}(H) \;=\; (S'_1\circ H)^\perp \;\subset\; S'_{2k}(\C^m).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~(1) ($m=3, k\ge 3$).} Set $r_3^2:=Y_1^2+Y_2^2+Y_3^2$, $Q_3:=x_1^2+x_2^2+x_3^2$, $q':=x_2^2+x_3^2$, and $H_3(0):=\Sigma_{y_1}(r_3^{2k})\in R''_{2k+1}(\C^3)$, with $I_{k+1}(H_3(0))=\HH_{k+1}^{\mathrm{even}}(x_1;x_2,x_3)$ and $I_{k+2}(H_3(0))=x_1\HH_{k+1}^{\mathrm{even}}\oplus\HH_{k+2}^{\mathrm{even}}\oplus Q_3\HH_k^{\mathrm{even}}$. For $\ell\equiv d\pmod 2$ ($0\le\ell\le d$) and $u=(x_2+ix_3)^\ell\in\HH_\ell(\R^2)$, let $h_{d,\ell}(u)\in\HH_d^{\mathrm{even}}$ satisfy $h_{d,\ell}(u)|_{x_1=0}=(q')^{(d-\ell)/2}u$. For any $\ell\in\{1,\dots,k\}$ with $\ell\equiv k\pmod 2$, $S''_1\cdot\HH_{k+1}^{\mathrm{even}}$ contains $w_1:=(x_2+ix_3)h_{k+1,\ell-1}((x_2+ix_3)^{\ell-1})$ and $w_2:=(x_2-ix_3)h_{k+1,\ell+1}((x_2+ix_3)^{\ell+1})$, whose ratios $q'\Delta_\partial(w_1)|_{x_1=0}/w_1|_{x_1=0}=2(k+2-\ell)$ and $q'\Delta_\partial(w_2)|_{x_1=0}/w_2|_{x_1=0}=2(k+2+\ell)$ differ by $4\ell\neq 0$ (and $w_1$ covers $\ell=k+2$).
+\begin{itemize}
+\item \emph{Odd $k\ge 3$:} Every $\ell\in\{1,3,\dots,k\}$ has $\ell\ge 1$, so $S''_1\cdot I_{k+1}(H_3(0))=I_{k+2}(H_3(0))$. Since $\dim(S''_1\otimes I_{k+1})=3(k+2)=\dim I_{k+2}$, we have $\beta_{2,k+2}(S''/I(H_3(0)))=0$, hence $\beta_{2,\le k+2}=0$. By Gorenstein self-duality of the minimal free resolution (codimension $3$, shift $2k+4$), $\beta_{1,j}=\beta_{2,2k+4-j}=0$ for all $j\ge k+2$. Thus $I(H_3(0))=(I_{k+1}(H_3(0)))$, giving $S''_{k-1}\cdot I_{k+1}(H_3(0))=I_{2k}(H_3(0))$.
+\item \emph{Even $k\ge 4$:} Every $\ell\in\{2,4,\dots,k\}$ is covered, while at $\ell=0$ only $\operatorname{Re}(w_2)$ appears, so $\codim_{I_{k+2}}(S''_1\cdot I_{k+1}(H_3(0)))=1$. Perturb to $H_3(t):=H_3(0)+t\,y_1^{(k)}y_2^{(k+1)}$ for small $t\neq 0$. By lower semicontinuity, $\beta_{1,k+2}\le 1$; Gorenstein duality forces $\beta_{1,j}=0$ for all $j\ge k+3$. Since $k+2$ is even while the total number of minimal generators $k+2+\beta_{1,k+2}$ is odd by \cite[Theorem~2.1]{BE77}, we obtain $\beta_{1,k+2}=1$, so $I(H_3(t))=(f_1,\dots,f_{k+2},q)$ with $\deg f_i=k+1$ and $\deg q=k+2$.
+
+We next show $V(I_{k+1}(H_3(t)))=\emptyset\subset\PP^2(\C)$ for all small $t\neq 0$. At $t=0$, every element of $\HH_{k+1}^{\mathrm{even}}$ is even in $x_1$ of odd total degree $k+1$, hence vanishes at $[1:0:0]$; conversely, for $(a_2,a_3)\neq(0,0)$ at least one of $(x_2\pm ix_3)^{k+1}\in I_{k+1}(H_3(0))$ is nonzero, so $V(I_{k+1}(H_3(0)))=\{[1:0:0]\}$. Moreover, $h_{k+1,1}(x_2\pm ix_3)=\sum_{r=0}^{k/2} c_r x_1^{2r}(q')^{k/2-r}(x_2\pm ix_3)\in I_{k+1}(H_3(0))$ satisfies $2r(2r-1)c_r + 4(k/2-r+1)(k/2-r+2)c_{r-1}=0$ from $c_0=1$, giving $c_{k/2}\neq 0$. By properness of $\PP^2(\C)$, any Puiseux branch $p(t)=[1:a_2(t):a_3(t)]\in V(I_{k+1}(H_3(t)))$ converges to $[1:0:0]$, and vanishing of the lifts of $h_{k+1,1}(x_2\pm ix_3)$ yields $c_{k/2}(a_2(t)\pm i a_3(t))+O(t^{3v})+O(t)=0$ ($v=\min(v_t(a_2),v_t(a_3))>0$), forcing $a_2(t),a_3(t)=O(t)$. Lifting $h_0:=\frac{1}{2}((x_2+ix_3)^{k+1}+(x_2-ix_3)^{k+1})\in I_{k+1}(H_3(0))$ to $h(t)=h_0+t h_1+O(t^2)\in I_{k+1}(H_3(t))$, we have $h_0\circ(y_1^{(k)}y_2^{(k+1)})=y_1^{(k)}$ (even in $Y_1$) while $H_3(0)$ is odd in $Y_1$. Writing $h_1=x_1 q_k+h_{1,\mathrm{even}}$ ($q_k\in S''_k$, $h_{1,\mathrm{even}}\in S''_{k+1}$ both even in $x_1$) gives $q_k\circ r_3^{2k}=-y_1^{(k)}$ and $h_{1,\mathrm{even}}(1,0,0)=0$. Since $\Cat_k(r_3^{2k})$ is positive definite over $\R$, so is its inverse, whence
+\[
+h_1(1,0,0) \;=\; q_k(1,0,0) \;=\; \langle q_k,\,y_1^{(k)}\rangle \;=\; -\bigl\langle \Cat_k(r_3^{2k})^{-1}(y_1^{(k)}),\,y_1^{(k)}\bigr\rangle \;<\; 0.
+\]
+Evaluating at $p(t)=[1:O(t):O(t)]$ yields $h(t)(p(t))=O(t^{k+1})+t h_1(1,0,0)+O(t^2)\neq 0$ ($k+1\ge 5$), a contradiction. Thus $V(I_{k+1}(H_3(t)))=\emptyset$.
+
+By \cite[Theorem~2.1]{BE77}, $I(H_3(t))$ is generated by the $(k+2)\times(k+2)$ sub-Pfaffians of a $(k+3)\times(k+3)$ alternating matrix $\Phi$ whose upper-left $(k+2)\times(k+2)$ block consists of quadrics $Q_{ij}\in S''_2$ and whose last column is $(\ell_1,\dots,\ell_{k+2},0)^T$ ($\ell_i\in S''_1$), with $(f_1,\dots,f_{k+2},q)\cdot\Phi=0$. If $\Span\{\ell_1,\dots,\ell_{k+2}\}\subsetneq S''_1$, then at any common zero $p\in\PP^2(\C)$ of $\ell_1,\dots,\ell_{k+2}$ the last row and column of $\Phi(p)$ vanish, forcing $f_i(p)=\Pf(\Phi^{(i)}(p))=0$ for all $i$, contradicting $V(I_{k+1}(H_3(t)))=\emptyset$. Hence $\Span\{\ell_1,\dots,\ell_{k+2}\}=S''_1$. The first $k+2$ columns of $(f_1,\dots,f_{k+2},q)\cdot\Phi=0$ give $\ell_j q=\sum_{i=1}^{k+2}Q_{ij}f_i\in S''_2\cdot I_{k+1}(H_3(t))$, so $S''_1\cdot q\subset S''_2\cdot I_{k+1}(H_3(t))$ and $S''_d\cdot I_{k+1}(H_3(t))=I_{k+1+d}(H_3(t))$ for all $d\ge 2$. Since $k-1\ge 3\ge 2$, $S''_{k-1}\cdot I_{k+1}(H_3(t))=I_{2k}(H_3(t))$.
+\end{itemize}
+
+\emph{Part~(2) ($2$D $\Sigma_2$-induction on $m\ge 4, k\ge 2$).} The base $k=2$ ($m\ge 4$) is Corollary~\ref{cor:rigidity}(2). For $m\ge 4, k\ge 3$, let $\UU_{\aux}(m,k)\subset R'_{2k-1}(\C^m)$ be the Zariski-open locus of compressed forms $K$ (with $z\circ K$ compressed, so $I_k(K)=\{p+z\tau(p):p\in S''_k\}$) such that the linear system on $(\Psi_1,\ell)\in R''_{2k-1}(\C^{m-1})\times S''_1(\C^{m-1})$,
+\[
+p\circ\Psi_1 + \ell\circ[u^{(0)}](\tau(p)\circ K) \;=\; 0 \quad\text{in }R''_{k-1} \qquad (\forall p\in S''_k),
+\]
+has only the trivial solution $(\Psi_1,\ell)=(0,0)$.
+
+To prove $\UU_{\aux}(m,k)\neq\emptyset$, set $K_s:=\Sigma_1(E_s)$ with $E_s:=\sum_{r=0}^{k-1} s^{-r^2}u^{(2r)}E_{2(k-1-r)}(y'')$, where $E_{2k-2}:=(Y_1^2+\dots+Y_{m-1}^2)^{k-1}$ and $E_{2d}\in R''_{2d}(\C^{m-1})$ ($d\le k-2$) are arbitrary compressed forms. By the parabolic scaling of Lemma~\ref{lem:parabolic}(1) below (at $\varepsilon=0$), for small $s\neq 0$, $z\circ K_s=E_s$ is compressed (hence $K_s$ is compressed) and $[u^{(0)}](\tau(p)\circ K_s)=-s(T(p)\circ E_{2k-2})+O(s^3)$, where $T(p):=\Cat_{k-2}(E_{2k-4})^{-1}(p\circ E_{2k-2}):S''_k\twoheadrightarrow S''_{k-2}$ has kernel $I_k(E_{2k-2})=\HH_k(\C^{m-1})$. If a nonzero solution $(\Psi_1(s),\ell(s))$ existed for arbitrarily small $s\neq 0$, normalizing $(\Psi_1(s),s\ell(s))\to(\bar{\Psi}_1,\bar{\ell})\neq(0,0)$ would give $p\circ\bar{\Psi}_1 - \bar{\ell}\circ(T(p)\circ E_{2k-2})=0$ for all $p\in S''_k$. Restricting to $p\in\ker(T)=\HH_k(\C^{m-1})$ forces $\bar{\Psi}_1\in(S''_{k-1}\cdot\HH_k(\C^{m-1}))^\perp=0$ by Lemma~\ref{lem:harm} ($m-1\ge 3$). Surjectivity of $T$ then forces $\bar{\ell}\circ(S''_{k-2}\circ E_{2k-2})=0$; since $S''_{k-2}\circ E_{2k-2}=r_{m-1}^2 R''_{k-2}$ and $k-2\ge 1, m-1\ge 3$, picking a nonzero $L\in R''_1$ with $\bar{\ell}\circ L=0$ and applying Leibniz's rule to $r_{m-1}^2 L^{k-2}$ yields $(\bar{\ell}\circ r_{m-1}^2)L^{k-2}=0$, forcing $\bar{\ell}=0$, contradiction. Hence $K_s\in\UU_{\aux}(m,k)$.
+
+Now pick compressed $H'\in R''_{2k+1}(\C^{m-1})$ with $S''_{k-1}\cdot I_{k+1}(H')=(S''_1\circ H')^\perp$ (Part~(1) if $m=4$; induction on $m$ if $m\ge 5$) and compressed $K\in\UU_{\aux}(m,k)$ with $S'_{k-2}\cdot I_k(K)=(S'_1\circ K)^\perp$ (induction on $k$). Form $H(t)=H'+t\,\Sigma_2(K)$ with limit $I_{\lim}=z I_k(K)\oplus\{\tilde{h}:h\in I_{k+1}(H')\}$, and let $\Psi=\Psi_0(y'')+u\Psi_1(y'')+\Sigma_2(\Omega)\in(S'_{k-1}\cdot I_{\lim})^\perp\subset R'_{2k}(\C^m)$. From $(z S'_{k-2})(z I_k(K))\subset S'_{k-1}I_{\lim}$, $\Omega=z^2\circ\Psi\in(S'_{k-2}I_k(K))^\perp=S'_1\circ K$, so $\Omega=(\ell(x'')+cz)\circ K$. Since $I_{\lim}\circ\Sigma_1(K)=0$, replacing $\Psi$ by $\Psi-c\Sigma_1(K)$ sets $c=0$ and $\Omega=\ell\circ K$. From $S'_{k-1}(z I_k(K))\circ\Psi=0$, every $f=p+z\tau(p)\in I_k(K)$ satisfies $p\circ\Psi_1+\ell\circ[u^{(0)}](\tau(p)\circ K)=0$ in $R''_{k-1}$, forcing $\Psi_1=0$ and $\ell=0$ since $K\in\UU_{\aux}(m,k)$. Thus $\Psi=\Psi_0(y'')\in(S''_{k-1}I_{k+1}(H'))^\perp=S''_1\circ H'$, giving $\dim(S'_{k-1}\cdot I_{\lim})^\perp=m$. By upper semicontinuity, $S'_{k-1}\cdot I_{k+1}(H(t))=(S'_1\circ H(t))^\perp=I_{2k}(H(t))$ for small $t\neq 0$.
+\end{proof}
+
+\subsection{Parabolic scaling along \texorpdfstring{$\varepsilon=s$}{epsilon=s} and proof of Theorem~\ref{thm:sigma2}}
+
+\begin{lemma}[Parabolic scaling along $\varepsilon=s$ and limiting system $\LL$]\label{lem:parabolic}
+Let $n\ge 5$, $m=n-1\ge 4$, and $k\ge 2$. Let $H\in R'_{2k+1}(\C^m)$ be compressed, let $E_{2(k-1-r)}\in R'_{2(k-1-r)}(\C^m)$ ($r=0,\dots,k-1$) be compressed even-degree forms with invertible catalecticants $C_d:=\Cat_d(E_{2d}):S'_d\xrightarrow{\sim} R'_d$, let $P_0\in R'_{2k-1}(\C^m)$, and consider the $1$-parameter family ($\varepsilon=s$):
+\[
+K_s(y',u) \;:=\; \Sigma_1(E_s) + s\,P_0(y'),
+\qquad
+E_s(y',u) \;:=\; \sum_{r=0}^{k-1} s^{-r^2} u^{(2r)} E_{2(k-1-r)}(y').
+\]
+Set $T(p):=C_{k-2}^{-1}(p\circ E_{2k-2})\in S'_{k-2}$ for $p\in S'_k$. Then for all sufficiently small $s\neq 0$, $(H,K_s)\in\VV$ and:
+\begin{enumerate}
+\item For every $h\in I_{k+1}(H)$, $p\in S'_k$, and $L'\in R'_1$,
+\[
+\TL(h,p;L') = -s\bigl\langle (\nabla_{L'}h)\cdot T(p),\, E_{2k-2}\bigr\rangle + O(s^2),
+\qquad
+\TL(h,p;U) = +s^2\bigl\langle h\cdot T(p),\, P_0\bigr\rangle + O(s^4).
+\]
+\item Consider the finite-dimensional linear system $\LL(H;E,E_{2k-4},P_0)$ on $(\bar{\Phi}_1,\bar{L}',\bar{c})\in R'_{2k+1}(\C^m)\times R'_1(\C^m)\times\C$ (with $T_E(p):=C_{k-2}^{-1}(p\circ E)$):
+\[
+\langle h\cdot p,\,\bar{\Phi}_1\rangle - \bigl\langle (\nabla_{\bar{L}'}h)\cdot T_E(p),\,E\bigr\rangle + \bar{c}\,\bigl\langle h\cdot T_E(p),\,P_0\bigr\rangle \;=\; 0
+\qquad (\forall h\in I_{k+1}(H),\;\forall p\in S'_k).
+\]
+If there exists \emph{any} form $Q_0\in R'_{2k-2}(\C^m)$ (not necessarily compressed) with $\ker\LL(H;\allowbreak Q_0,\allowbreak E_{2k-4},\allowbreak P_0)=\C\cdot(H,0,0)$, then for a general compressed $E_{2k-2}\in R'_{2k-2}(\C^m)$ one has $\ker\EqA(H,K_s)=\C\cdot(H,0)$ for all small $s\neq 0$, whence $\UU_3(n,k)\neq\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $M(s):=\Cat_{k-1}(E_s):S_{k-1}\to R_{k-1}$ and $D(s):=\operatorname{diag}(s^{a^2/2})$ on the $z^a$-blocks ($0\le a\le k-1$). For $a+b=2r$ ($a\equiv b\pmod 2$), the $(a,b)$-block of $DM(s)D$ carries $s$-exponent $\frac{a^2+b^2}{2}-r^2=\frac{(a-b)^2}{4}$, which vanishes uniquely at $a=b$ (giving $C_{k-1-a}$) and is $\ge 1$ for $a\neq b$. Hence $DM(s)D$ is invertible for small $s\neq 0$, so $z\circ K_s=E_s$ and $K_s=\Sigma_1(E_s)+sP_0$ are compressed. In the Neumann series for $(DM(s)D)^{-1}$, any path $a=c_0\to\dots\to c_\ell=b$ with even nonzero steps $2d_i=|c_i-c_{i-1}|\ge 2$ carries exponent $\sum d_i^2\ge \sum d_i=|a-b|/2$ (and every nontrivial loop at $a=b$ has exponent $\ge 2$). Multiplying back by $D(s)$ gives the sharp block bounds
+\[
+(M(s)^{-1})_{a,a} = s^{a^2}C_{k-1-a}^{-1}+O(s^{a^2+2}),
+\qquad
+(M(s)^{-1})_{a,b} = O\bigl(s^{\frac{a^2+b^2}{2}+\frac{|a-b|}{2}}\bigr)\quad (a\neq b,\; a\equiv b\bmod 2).
+\]
+Now substitute into Lemma~\ref{lem:leibniz}(2), keeping $\varepsilon$ separate before setting $\varepsilon=s$:
+\begin{itemize}
+\item From $\tau(p)\circ E_s=-\Sigma_1(p\circ E_s)-\varepsilon(p\circ P_0)$ and evenness of $E_s$ in $u$, split $\tau(p)=\tau_{\mathrm{odd}}(p)+\tau_{\mathrm{even}}(p)$. In $[u^{(0)}](\tau_{\mathrm{odd}}\circ\Sigma_1(E_s))$, input block $b=2r+1$ ($s^{-r^2}$) and output block $a=2r'+1$ ($s^{-r'^2}$) yield exponent $r^2+r'^2+2r+2r'+1+|r'-r|$, equal to $1$ uniquely at $(r,r')=(0,0)$ (giving $-s(T(p)\circ E_{2k-2})+O(s^3)$) and $\ge 5$ otherwise. By $z$-parity, cross terms vanish, and $[u^{(0)}](\tau_{\mathrm{even}}\circ\varepsilon P_0)=O(\varepsilon^2)$. Setting $\varepsilon=s$ gives $\TL(h,p;L')=-s\langle(\nabla_{L'}h)\cdot T(p),E_{2k-2}\rangle+O(s^2)$.
+\item From $q(h)\circ E_s=-\Sigma_2(h\circ E_s)-\varepsilon\Sigma_1(h\circ P_0)$, split $q(h)=q_{\mathrm{even}}(h)+q_{\mathrm{odd}}(h)$. By $z$-parity, cross terms vanish; $[u^{(0)}](q_{\mathrm{even}}\circ\varepsilon P_0)$ has exponent $r^2+5r+3\ge 3$ ($O(\varepsilon s^3)$); and $[u^{(0)}](q_{\mathrm{odd}}\circ\Sigma_1(E_s))$ has exponent $r'^2+3r'+1$, equal to $1$ uniquely at $r'=0$ (giving $-\varepsilon s(C_{k-2}^{-1}(h\circ P_0)\circ E_{2k-2})+O(\varepsilon s^3)$) and $\ge 5$ for $r'\ge 1$. Setting $\varepsilon=s$ and using symmetry of $C_{k-2}^{-1}$ yields $\TL(h,p;U)=+s^2\langle h\cdot T(p),P_0\rangle+O(s^4)$.
+\end{itemize}
+
+(2) Since the entries of $\LL(H;E,E_{2k-4},P_0)$ depend polynomially on $E\in R'_{2k-2}(\C^m)$ and $\C\cdot(H,0,0)\subset\ker\LL$, the locus $\{E:\ker\LL(H;E,E_{2k-4},P_0)=\C\cdot(H,0,0)\}$ is Zariski-open. Containing $Q_0$, it meets the nonempty open set of compressed forms $E_{2k-2}\in R'_{2k-2}(\C^m)$. For such $E_{2k-2}$, if $\ker\EqA(H,K_s)\supsetneq\C\cdot(H,0)$ for arbitrarily small $s\neq 0$, choosing $(\Phi_1(s),L'(s),c(s))$ with $\Phi_1(s)$ in a fixed complement to $\C\cdot H$ and normalizing $(\Phi_1(s),s L'(s),s^2 c(s))\to(\bar{\Phi}_1,\bar{L}',\bar{c})\neq(0,0,0)$ gives a contradiction via Part~(1), since the error terms scale as $s^{-1}O(s^2)=O(s)\to 0$ and $s^{-2}O(s^4)=O(s^2)\to 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sigma2}]
+Let $n\ge 5$, $m=n-1\ge 4$, and $k\ge 2$, and assume $\TNT(m,2k+1)$ and $\TNT(n,2k-1)$. By Lemmas~\ref{lem:leibniz}(1) and~\ref{lem:parabolic}(2), it suffices to construct compressed $H\in R'_{2k+1}(\C^m)$ (having $\TNT$), compressed $E_{2k-4}\in R'_{2k-4}(\C^m)$, $P_0\in R'_{2k-1}(\C^m)$, and $Q_0\in R'_{2k-2}(\C^m)$ such that $\ker\LL(H;Q_0,E_{2k-4},P_0)=\C\cdot(H,0,0)$.
+
+\medskip
+\noindent\emph{Case A ($k=2$, all $n\ge 5, m\ge 4$).}
+Pick $H\in R'_5(\C^m)$ in the nonempty Zariski-open intersection of $\{H\text{ has }\TNT\}$ and $\{V_{-3}(H)=0\}$ (nonempty by Corollary~\ref{cor:rigidity}(2)). Take a compressed $Q_0=E_2\in R'_2(\C^m)$ (with $E_0=1$, $C_0=\id$, so $T(p)=p\circ E_2\in\C$) and let $(\bar{\Phi}_1,\bar{L}',\bar{c})\in\ker\LL(H;E_2,1,P_0)$.
+\begin{enumerate}
+\item Restricting to $p\in\ker(T)=I_2(E_2)$ gives $h\circ\bar{\Phi}_1\in I_2(E_2)^\perp=\C\cdot E_2$ for all $h\in I_3(H)$, so $h\circ\bar{\Phi}_1=\lambda(h)E_2$ for a unique $\lambda:I_3(H)\to\C=S'_0$. For every linear syzygy $\sum_{i=1}^m x_i h_i=0$ of $I_3(H)$, $(\sum x_i\lambda(h_i))\circ E_2=0$; invertibility of $\Cat_1(E_2)$ gives $\sum x_i\lambda(h_i)=0$, so $\lambda\in V_{-3}(H)=0$. Hence $I_3(H)\circ\bar{\Phi}_1=0$, which by Lemma~\ref{lem:sat}(2a) forces $\bar{\Phi}_1\in\C\cdot H$. Subtracting this multiple of $(H,0,0)$ sets $\bar{\Phi}_1=0$.
+\item With $\bar{\Phi}_1=0$ and surjectivity of $T:S'_2\twoheadrightarrow\C$, the remaining system reads $(\nabla_{\bar{L}'}h)\circ E_2=\bar{c}(h\circ P_0)$ for all $h\in I_3(H)$. By Lemma~\ref{lem:sat}(2b), $\dim\nabla_{\bar{L}'}(I_3(H))\ge m$ for every $[\bar{L}']\in\PP^{m-1}$, so the incidence variety $\{([\bar{L}'],[E])\in\PP^{m-1}\times\PP(R'_2):(\nabla_{\bar{L}'}I_3(H))\circ E=0\}$ has dimension at most $(m-1)+(\dim\PP(R'_2)-m)<\dim\PP(R'_2)$. Choosing general compressed $E_2$ makes $\mathcal{F}:=\{h\mapsto(\nabla_{L'}h)\circ E_2:L'\in R'_1\}\subset I_3(H)^\vee$ have dimension $m$. Since $P_0\mapsto(h\mapsto h\circ P_0)$ surjects $R'_3\twoheadrightarrow I_3(H)^\vee$ and $\dim I_3(H)=\binom{m+1}{3}\ge\binom{5}{3}=10>4=m$ (and $\binom{m+1}{3}>m$ for all $m\ge 4$), picking $P_0\in R'_3$ with $(h\mapsto h\circ P_0)\notin\mathcal{F}$ forces $\bar{c}=0$ and $\bar{L}'=0$.
+\end{enumerate}
+
+\medskip
+\noindent\emph{Case B ($k\ge 3$, all $n\ge 5, m\ge 4$: rank-$2$ two-point proof).}
+Let $e_1,e_2\in\C^m$ be the first two standard basis vectors (dual to $y_1,y_2\in R'_1$), and define
+\[
+W_{2m} \;:=\; \Span\bigl\{y_a y_1^{(k)},\; y_a y_2^{(k)} : 1\le a\le m\bigr\} \;\subset\; R'_{k+1}(\C^m).
+\]
+Since $k\ge 3$, these $2m$ monomials are distinct, so $\dim W_{2m}=2m$. Consider four Zariski-open conditions on $H\in R'_{2k+1}(\C^m)$:
+\begin{enumerate}
+\item[(i)] $H$ is compressed and has $\TNT$ (nonempty by $\TNT(m,2k+1)$);
+\item[(ii)] $S'_{k-1}\cdot I_{k+1}(H)=I_{2k}(H)=(S'_1\circ H)^\perp$ (nonempty by Proposition~\ref{prop:nearsocle}(2));
+\item[(iii)] the evaluation-and-gradient map $I_{k+1}(H)\to W_{2m}^\vee$, $h\mapsto(\partial_{x_a}h(e_1),\partial_{x_a}h(e_2))_{a=1}^m$, is surjective;
+\item[(iv)] the restriction map $I_{k+1}(H)\xrightarrow{x_3=\dots=x_m=0}\C[x_1,x_2]_{k+1}$ is surjective.
+\end{enumerate}
+To verify that (iii) and (iv) are nonempty, take $N:=\dim R'_k=\binom{m+k-1}{k}$ general points $p_1,\dots,p_N\in\C^m$ and set $H_{\mathrm{pow}}:=\sum_{j=1}^N p_j^{(2k+1)}$. Then $H_{\mathrm{pow}}$ is compressed with $S'_k\circ H_{\mathrm{pow}}=\Span\{p_1^{(k+1)},\dots,p_N^{(k+1)}\}$. Since $\nu_{k+1}(\PP^{m-1})$ is nondegenerate in $R'_{k+1}$, its projection modulo $W_{2m}$ spans $R'_{k+1}/W_{2m}$, so $N$ general points on $\nu_{k+1}(\PP^{m-1})$ are linearly independent modulo $W_{2m}$---giving $W_{2m}\cap(S'_k\circ H_{\mathrm{pow}})=0$, i.e., (iii)---whenever $\dim I_{k+1}(H)=\binom{m+k-1}{k+1}\ge 2m$. Indeed, for all $m\ge 4$ and $k\ge 3$, $\binom{m+k-1}{k+1}\ge\binom{m+2}{4}>2m$ ($15>8$ at $m=4$; $35>10$ at $m=5$; cubic in $m$). Likewise $\dim\C[x_1,x_2]_{k+1}=k+2<\binom{m+k-1}{k+1}$ gives (iv).
+
+Pick $H\in R'_{2k+1}(\C^m)$ satisfying (i)--(iv), set $E_{2k-4}:=(Y_1^2+\dots+Y_m^2)^{k-2}\in R'_{2k-4}(\C^m)$ (so $C_{k-2}=\Cat_{k-2}(E_{2k-4})$ is positive definite over $\R$), and set the rank-$2$ form
+\[
+Q_0 \;:=\; y_1^{(2k-2)} + y_2^{(2k-2)} \;\in\; R'_{2k-2}(\C^m).
+\]
+Put $f_i:=C_{k-2}^{-1}(y_i^{(k-2)})\in S'_{k-2}$ ($i=1,2$). Since $k-2\ge 1$, $y_1^{(k-2)}$ and $y_2^{(k-2)}$ are linearly independent, so the $2\times 2$ Gram matrix $A=(A_{ji})_{1\le i,j\le 2}$ with $A_{ji}:=f_j(e_i)=\langle C_{k-2}^{-1}(y_j^{(k-2)}), y_i^{(k-2)}\rangle$ is positive definite, hence invertible. Since $f_1\neq 0$, $h\mapsto h f_1$ is injective on $I_{k+1}(H)$, so $\phi_{P_0}(h):=\langle h f_1, P_0\rangle$ ranges over all of $I_{k+1}(H)^\vee$ as $P_0$ varies in $R'_{2k-1}(\C^m)$. Because $\dim I_{k+1}(H)>2m$, choose $P_0\in R'_{2k-1}(\C^m)$ so that $\phi_{P_0}\notin\mathcal{E}:=\Span\{\partial_{x_a}(\cdot)(e_1),\partial_{x_a}(\cdot)(e_2):1\le a\le m\}\subset I_{k+1}(H)^\vee$.
+
+Let $(\bar{\Phi}_1,\bar{L}',\bar{c})\in\ker\LL(H;Q_0,E_{2k-4},P_0)$. For every $p\in S'_k$, $p\circ Q_0 = p(e_1)y_1^{(k-2)}+p(e_2)y_2^{(k-2)}$, so $T_{Q_0}(p)=p(e_1)f_1+p(e_2)f_2$ and $\ker(T_{Q_0})=\{p\in S'_k : p(e_1)=p(e_2)=0\}$.
+\begin{enumerate}
+\item Restricting to $p\in\ker(T_{Q_0})$ gives $h\circ\bar{\Phi}_1\in\ker(T_{Q_0})^\perp=\Span\{y_1^{(k)},y_2^{(k)}\}$ for all $h\in I_{k+1}(H)$. Applying $x_j$ ($3\le j\le m$) yields $h\circ(x_j\circ\bar{\Phi}_1)=0$, so $x_j\circ\bar{\Phi}_1\in(S'_{k-1}\cdot I_{k+1}(H))^\perp=S'_1\circ H$ by (ii). Write $x_j\circ\bar{\Phi}_1=L_j\circ H$ ($L_j\in S'_1$). Since $m\ge 4$, there exist $3\le i<j\le m$; mixed-partial symmetry gives $(x_i L_j-x_j L_i)\circ H=0$, and compression ($I_2(H)=0$) forces $x_i L_j=x_j L_i$. By unique factorization in $S'$, $L_j=\lambda_0 x_j$ for a single $\lambda_0\in\C$ and all $3\le j\le m$. Thus $\widetilde{\Phi}:=\bar{\Phi}_1-\lambda_0 H$ satisfies $x_j\circ\widetilde{\Phi}=0$ for $3\le j\le m$, so $\widetilde{\Phi}\in\C[Y_1,Y_2]_{2k+1}$.
+\item Applying $x_1 x_2$ to $h\circ\widetilde{\Phi}\in\Span\{y_1^{(k)},y_2^{(k)}\}$ gives $h\circ(x_1 x_2\circ\widetilde{\Phi})=0$ for all $h\in I_{k+1}(H)$. Since $x_1 x_2\circ\widetilde{\Phi}\in\C[Y_1,Y_2]_{2k-1}$, condition~(iv) yields $\C[x_1,x_2]_{k+1}\circ(x_1 x_2\circ\widetilde{\Phi})=0$. Because $2k-1\ge k+1$, this forces $x_1 x_2\circ\widetilde{\Phi}=0$, so $\widetilde{\Phi}=\beta_1 y_1^{(2k+1)}+\beta_2 y_2^{(2k+1)}$ ($\beta_1,\beta_2\in\C$).
+\item Evaluating $\LL(H;Q_0,E_{2k-4},P_0)$ at $p_1=x_1^k$ and $p_2=x_2^k$ ($p_j(e_i)=\delta_{ij}$, $T_{Q_0}(p_j)=f_j$) yields, for every $h\in I_{k+1}(H)$ and $j\in\{1,2\}$,
+\[
+\beta_j h(e_j) - \bigl(A_{j1}(\nabla_{\bar{L}'}h)(e_1) + A_{j2}(\nabla_{\bar{L}'}h)(e_2)\bigr) + \bar{c}\,\langle h\cdot f_j,\,P_0\rangle \;=\; 0.
+\]
+By Euler's formula, $h(e_j)=\frac{1}{k+1}\partial_{x_j}h(e_j)\in\mathcal{E}$, so the first two terms lie in $\mathcal{E}$ while $\phi_{P_0}\notin\mathcal{E}$. Taking $j=1$ immediately forces $\bar{c}=0$. Multiplying the remaining $2$-vector of equations by $A^{-1}$ gives
+\[
+(\nabla_{\bar{L}'}h)(e_1)=\gamma_{11}h(e_1)+\gamma_{12}h(e_2),
+\qquad
+(\nabla_{\bar{L}'}h)(e_2)=\gamma_{21}h(e_1)+\gamma_{22}h(e_2)
+\]
+for all $h\in I_{k+1}(H)$, where $\gamma_{ij}=(A^{-1})_{ij}\beta_j$. Writing $\bar{L}'=\sum_{a=1}^m\bar{L}'_a Y_a$ and using $h(e_j)=\frac{1}{k+1}\partial_{x_j}h(e_j)$, condition~(iii) (linear independence of all $2m$ functionals on $I_{k+1}(H)$) forces $\bar{L}'_2=\dots=\bar{L}'_m=0$ from the first equation and $\bar{L}'_1=\bar{L}'_3=\dots=\bar{L}'_m=0$ from the second. Hence $\bar{L}'=0$, $\gamma_{11}=\gamma_{22}=0$, $\beta_1=\beta_2=0$ (as $A^{-1}$ is invertible), and $\bar{\Phi}_1=\lambda_0 H$.
+\end{enumerate}
+Thus $\ker\LL(H;Q_0,E_{2k-4},P_0)=\C\cdot(H,0,0)$, completing the proof of Theorem~\ref{thm:sigma2}.
+\end{proof}
+
+\section{Dual-prime base certificates and proofs of Corollaries~\ref{cor:sixteen} and~\ref{cor:collapse}}\label{sec:certs}
+
+\subsection{Weighted rank-sandwiched certification scheme}
+
+To certify $\TNT(n,2k+1)$ rigorously over $\Q$ and $\C$ from finite-field computations over $\F_p$, index the variables $0$-based as $S=\Q[x_0,\dots,x_{n-1}]$ with a cyclic grading $\wt(x_i)=w_i\pmod M$ whose $n$ weights $w_0,\dots,w_{n-1}$ are \emph{pairwise distinct modulo $M$}, and construct a deterministic integer weight-$0$ form $F\in R_{2k+1}(\Z^n)[0]$. Both $\Cat_k(F)$ and $I_{k+1}(F)^2\subset S_{2k+2}$ split into $M$ independent weight blocks:
+\begin{enumerate}
+\item \emph{Exact compression and smooth $\Z_{(p)}$-lift:} In every weight $w\in\Z/M\Z$, we verify bit-exactly over $\F_p$ that $\rk_{\F_p}(\Cat_k(F)[w])=\dim R_k[-w]$. Hence $\Cat_k(F)$ is surjective over $\Z_{(p)}$ and $\Q$, and $I_{k+1}(F)[w]$ lifts to a free $\Z_{(p)}$-module reducing modulo $p$ to $I_{k+1}(F_{\F_p})[w]$.
+\item \emph{Exact rank sandwich in degree $2k+2$:} Because $w_0,\dots,w_{n-1}$ are distinct modulo $M$, the $n$ nonzero translations $y_i\cdot F\in R_{2k+2}[w_i]$ ($0\le i<n$) occupy $n$ distinct weight blocks $W\in\{w_0,\dots,w_{n-1}\}$. Each $y_i\cdot F$ is orthogonal to $(I_{k+1}(F)^2)[w_i]$ over $\Q$, giving the exact algebraic upper bound
+\[
+\rk_\Q\bigl((I_{k+1}(F)^2)[W]\bigr) \;\le\; \dim S_{2k+2}[W] - \delta_W,
+\qquad
+\delta_W := \mathbf{1}_{W\in\{w_0,\dots,w_{n-1}\}}.
+\]
+Conversely, assembling an explicit matrix $P_{\mathrm{sub}}[W]$ of elements of $(I_{k+1}(F_{\F_p})^2)[W]$ (lifting to $(I_{k+1}(F_{\Z_{(p)}})^2)[W]$) and certifying $\rk_{\F_p}(P_{\mathrm{sub}}[W])=\dim S_{2k+2}[W]-\delta_W$ establishes
+\[
+\dim S_{2k+2}[W]-\delta_W \;=\; \rk_{\F_p}(P_{\mathrm{sub}}[W]) \;\le\; \rk_\Q\bigl((I_{k+1}(F)^2)[W]\bigr) \;\le\; \dim S_{2k+2}[W]-\delta_W.
+\]
+Summing over $W\in\Z/M\Z$ gives $\dim_\C(S_{2k+2}/I_{k+1}(F)^2)=\sum_W \delta_W=n$, proving $\TNT(n,2k+1)$ over $\C$ by Lemma~\ref{lem:sat}(1).
+\end{enumerate}
+
+\subsection{Certified dual-prime base table and proofs of Corollaries~\ref{cor:sixteen} and~\ref{cor:collapse}}
+
+Every base witness in Table~\ref{tab:bases} is certified bit-exactly at \emph{both} independent primes $p=10007$ and $p=10009$ with runtime float64 integer-exactness guards ($<2^{52}$), pure-\texttt{int64} nullspace residual checks, and independent pure-\texttt{int64} rank cross-checks by the scripts \texttt{verification/\allowbreak verify\_\allowbreak conjecture630.py} (first twelve bases through $j=25$, plus confirmation of $\codim=8>7$ at $(7,3)$) and \texttt{verification/\allowbreak verify\_\allowbreak fourfold\_\allowbreak ray.py} (five bases $(4,27)$--$(4,35)$).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{All $17$ dual-prime ($p=10007,10009$) bit-exact $\TNT$ base certificates.}\label{tab:bases}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Base $(n,j)$ & $k$ & $d_{\comp}$ & $\dim I_{k+1}$ & $\dim S_{2k+2}$ & Grading $(w_i)\bmod M$ & Codim ($10007,10009$) \\
+\midrule
+$(7,5)$  & $2$  & $72$    & $56$  & $924$  & $(0,1,2,3,4,5,6)\bmod 7$ & $7/7$ \\
+$(5,5)$  & $2$  & $42$    & $20$  & $210$  & $(0,1,2,3,4)\bmod 5$     & $5/5$ \\
+$(5,7)$  & $3$  & $112$   & $35$  & $495$  & $(0,1,2,3,4)\bmod 5$     & $5/5$ \\
+$(5,9)$  & $4$  & $252$   & $56$  & $1001$ & $(0,1,2,3,4)\bmod 5$     & $5/5$ \\
+$(5,11)$ & $5$  & $504$   & $84$  & $1820$ & $(0,1,2,3,4)\bmod 5$     & $5/5$ \\
+$(5,13)$ & $6$  & $924$   & $120$ & $3060$ & $(0,1,2,3,4)\bmod 5$     & $5/5$ \\
+\midrule
+$(4,15)$ & $7$  & $660$   & $45$  & $969$  & $(0,1,3,7)\bmod 11$      & $4/4$ \\
+$(4,17)$ & $8$  & $990$   & $55$  & $1330$ & $(0,1,3,7)\bmod 11$      & $4/4$ \\
+$(4,19)$ & $9$  & $1430$  & $66$  & $1771$ & $(0,1,3,7)\bmod 11$      & $4/4$ \\
+$(4,21)$ & $10$ & $2002$  & $78$  & $2300$ & $(0,1,3,7)\bmod 11$      & $4/4$ \\
+$(4,23)$ & $11$ & $2730$  & $91$  & $2925$ & $(0,1,3,7)\bmod 11$      & $4/4$ \\
+$(4,25)$ & $12$ & $3640$  & $105$ & $3654$ & $(0,1,3,7)\bmod 11$      & $4/4$ \\
+$(4,27)$ & $13$ & $4760$  & $120$ & $4495$ & $(0,1,4,11)\bmod 29$ ($140$ mons) & $4/4$ \\
+$(4,29)$ & $14$ & $6120$  & $136$ & $5456$ & $(0,1,4,13)\bmod 31$ ($160$ mons) & $4/4$ \\
+$(4,31)$ & $15$ & $7752$  & $153$ & $6545$ & $(0,1,4,15)\bmod 37$ ($162$ mons) & $4/4$ \\
+$(4,33)$ & $16$ & $9690$  & $171$ & $7770$ & $(0,1,4,15)\bmod 41$ ($174$ mons) & $4/4$ \\
+$(4,35)$ & $17$ & $11970$ & $190$ & $9139$ & $(0,1,5,16)\bmod 43$ ($195$ mons) & $4/4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sixteen}]
+(1) \emph{Row $j=5$ (bypassing $(7,3)$):} $\TNT(5,5)$ is certified in Table~\ref{tab:bases}; $\TNT(6,5)$ follows from $\TNT(5,5)$ and $\TNT(6,3)$ \cite{Sza23} via Theorem~\ref{thm:sigma2}; since $\TNT(7,3)$ is false \cite{BCR22}, $\TNT(7,5)$ is certified directly in Table~\ref{tab:bases}; and for all $n\ge 8$, $\TNT(n,5)$ follows inductively from $\TNT(n-1,5)$ and $\TNT(n,3)$ \cite{Sza23} via Theorem~\ref{thm:sigma2}. Thus $\TNT(n,5)$ holds for all $n\ge 5$.
+
+(2) \emph{Rows $j\in\{7,9,11,13\}$ ($k=3,4,5,6$):} Proceeding inductively on $k=3,4,5,6$, $\TNT(5,2k+1)$ is certified directly in Table~\ref{tab:bases}, and for every $n\ge 6$, $\TNT(n,2k+1)$ follows from $\TNT(n-1,2k+1)$ and $\TNT(n,2k-1)$ via Theorem~\ref{thm:sigma2} (never revisiting $j=3$).
+
+(3) \emph{Rows $j\in\{15,17,\dots,35\}$ ($k=7,\dots,17$):} Proceeding inductively on $k=7,\dots,17$, $\TNT(4,2k+1)$ is certified directly in Table~\ref{tab:bases}; $\TNT(5,2k+1)$ follows from $\TNT(4,2k+1)$ and $\TNT(5,2k-1)$ via Theorem~\ref{thm:sigma2} at $n=5$; and for every $n\ge 6$, $\TNT(n,2k+1)$ follows inductively from $\TNT(n-1,2k+1)$ and $\TNT(n,2k-1)$ via Theorem~\ref{thm:sigma2}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:collapse}]
+By \cite{Sza23} and \cite{BCR22}, row $j=3$ is completely settled ($\TNT$ for $n\ge 6, n\neq 7$; smoothable at $(7,3)$). By Corollary~\ref{cor:sixteen}, all rows $j\in\{5,\dots,35\}$ in the conjecture's range are settled. Given any $k\ge 18$, if $\TNT(4,2r+1)$ holds for all $18\le r\le k$, then starting from the established row $\TNT(n,35)$ ($n\ge 4$) and applying Theorem~\ref{thm:sigma2} inductively for $r=18,\dots,k$ and $n=5,6,\dots$ yields $\TNT(n,2k+1)$ for all $n\ge 4$.
+\end{proof}
+
+\section{Structural obstructions and sparse families on the fourfold ray}\label{sec:fourfold}
+
+By Corollary~\ref{cor:collapse}, Iarrobino--Kanev Conjecture~6.30 reduces completely to the one-dimensional fourfold ray $(n=4, j=2k+1\ge 37)$. Because every codimension-$3$ Artinian Gorenstein algebra is smoothable, no hyperplane degeneration restricting to $m=3$ can propagate $\TNT$ into $n=4$. Throughout this section we fix $n=4$ and index variables $0$-based as $S=\C[x_0,x_1,x_2,x_3]$ and $R=\C_{\dpow}[y_0,y_1,y_2,y_3]$. We prove three sharp obstructions ruling out $\Z$-gradings, low-multiplicity quotients, and generic monomial initial ideals, and then analyze the minimal sparse families and boundary-wavelet operators that evade them.
+
+\subsection{Sharp \texorpdfstring{$\Z$}{Z}-grading obstruction}
+
+\begin{theorem}[No $\Z$-graded compressed form satisfies $\TNT(4,2k+1)$]\label{thm:zgrading}
+For every integer $k\ge 1$, every nontrivial $\Z$-grading $w=(w_0,w_1,w_2,w_3)\in\Z^4\setminus\Z(1,1,1,1)$, and every $w$-homogeneous form $F\in R_{2k+1}(\C^4)$, it is impossible for $F$ to satisfy both compression ($\rk\Cat_k(F)=\binom{k+3}{3}$) and $\TNT(4,2k+1)$ ($\codim_{S_{2k+2}}(I_{k+1}(F)^2)=4$).
+\end{theorem}
+
+\begin{proof}
+For $1\le k\le 6$, $\TNT(4,2k+1)$ is impossible for any form because $\dim\Sym^2(I_{k+1})=\binom{\binom{k+3}{2}+1}{2}<\binom{2k+5}{3}-4=\dim S_{2k+2}-4$. Assume $k\ge 7$. Shifting $w_i\mapsto w_i-\min_j w_j$, permuting variables, and dividing by $\gcd$, normalize without loss of generality to
+\[
+0 = w_0 \le w_1 \le w_2 \le w_3, \qquad w_3\ge 1, \qquad \gcd(w_1,w_2,w_3)=1.
+\]
+Suppose for contradiction that a $w$-homogeneous form $F\in R_{2k+1}[W_0]$ is compressed and satisfies $\codim_{S_{2k+2}}(I_{k+1}^2)=4$. Compression forces $\dim S_{k+1}[v]\ge\dim R_k[W_0-v]$ for all $v\in\Z$, with $d_I(v):=\dim I_{k+1}[v]=\dim S_{k+1}[v]-\dim R_k[W_0-v]$. Taking $v=W_0$ (vs.\ $R_k[0]\neq 0$) and $v=W_0-k w_3$ (vs.\ $R_k[k w_3]\neq 0$) yields $k w_3\le W_0\le(k+1)w_3$, so $W_0=k w_3+r$ with $0\le r\le w_3$. Moreover, the $4$-dimensional translation space $R_1\cdot F\subset(I_{k+1}^2)^\perp$ is supported in $\{W_0+w_i:0\le i\le 3\}\subset[k w_3,(k+2)w_3]$, so $(I_{k+1}^2)[v]=S_{2k+2}[v]$ for every $v\notin[k w_3,(k+2)w_3]$. We check all weight-multiplicity patterns:
+\begin{itemize}
+\item \emph{Case 1 ($0=w_0=w_1=w_2<w_3=1$, or symmetrically $0=w_0<w_1=w_2=w_3=1$):} Here $W_0\in\{k,k+1\}$. If $W_0=k$, $\dim S_{k+1}[k]=3<\binom{k+2}{2}=\dim R_k[0]$; if $W_0=k+1$, $\dim S_{k+1}[k+1]=1<\binom{k+2}{2}=\dim R_k[0]$, contradicting compression.
+\item \emph{Case 2 ($0=w_0=w_1<w_2=w_3=1$):} By symmetry, assume $W_0=k$. Then $\dim S_{k+1}[0]=k+2$ and $\dim R_k[k]=k+1$, giving $d_I(0)=1$. Since weight $0<k=W_0$ contains no translations, $(I_{k+1}^2)[0]=I_{k+1}[0]^2$ has dimension at most $1<2k+3=\dim S_{2k+2}[0]$, contradiction.
+\item \emph{Case 3 ($0=w_0=w_1<w_2<w_3$, or symmetrically $0=w_0<w_1<w_2=w_3$):} Here $\dim R_k[0]=k+1$. Any $x_0^a x_1^b x_2^c x_3^d\in S_{k+1}[W_0]$ satisfies $c w_2+d w_3=k w_3+r$ with $a+b+c+d=k+1$. Setting $m:=k-d$ gives $c\le m+1$ and $c w_2-m w_3=r$. If $r=w_3$, $\dim S_{k+1}[(k+1)w_3]=1<k+1$. If $1\le r<w_3$, then $c\le m$ would give $c w_2-m w_3\le 0<r$, forcing $c=m+1$ and $m(w_3-w_2)=w_2-r$ (at most one solution $m$), so $\dim S_{k+1}[W_0]\le 1<k+1$. If $r=0$, $m=0$ gives $c=0,a+b=1$ ($2$ monomials) and $m\ge 1$ forces $c=m+1, m(w_3-w_2)=w_2$ (at most $1$ monomial), so $\dim S_{k+1}[W_0]\le 3<k+1$ ($k\ge 7$), contradicting compression.
+\item \emph{Case 4 ($0=w_0<w_1\le w_2<w_3$):} Set $u:=w_3-w_2\ge 1$. Weight reversal $w'_i:=w_3-w_{3-i}$ yields $w'=(0,u,w_3-w_1,w_3)$ and $W'_0=(2k+1)w_3-W_0=k w_3+(w_3-r)$, preserving all hypotheses.
+\begin{enumerate}
+\item Since $0<w_1\le w_2<w_3<k w_3\le W_0$ and $(2k+1)w_3+w_1>(k+2)w_3\ge W_0+w_3$, no translations lie in weights $0,w_1,w_2$ or their duals. Covering $x_0^{2k+2}\in S_{2k+2}[0]$ forces $d_I(0)=1\implies \dim R_k[W_0]=0\implies r\ge 1$; dually $r\le w_3-1$. Since $w_1$ is the smallest positive weight, $(I_{k+1}^2)[w_1]=x_0^{k+1}\cdot I_{k+1}[w_1]$; equality with $S_{2k+2}[w_1]$ forces $d_I(w_1)=\dim S_{k+1}[w_1]\implies\dim R_k[W_0-w_1]=0\implies r\neq w_1$, and dually $r\neq w_2$. Meanwhile, compression at $R_k[k w_3]$ gives $\dim S_{k+1}[r]\ge 1\implies r\ge w_1$, and at $R_k[0]$ gives $\dim S_{k+1}[W_0]\ge 1\implies w_3-r\ge u\implies r\le w_2$. Thus $0<w_1<r<w_2<w_3$.
+\item Since $0<r<w_2<w_3$, every monomial in $S_{k+1}[r]$ lies in $\C[x_0,x_1]$ and must be $x_0^{k+1-q}x_1^q$ with $r=q w_1$ and $2\le q\le k+1$. Dually, $w_3-r=q' u$ with $2\le q'\le k+1$.
+\item Since $y_2^{(q'-1)}y_3^{(k+1-q')}\in R_k[W_0-w_2]$, we have $\dim R_k[W_0-w_2]\ge 1$ and $d_I(w_2)\le\dim S_{k+1}[w_2]-1$. Every monomial in $S_{k+1}[v]$ for $0<v<w_2$ lies in $\C[x_0,x_1]$, so $x_0^{2k+1}x_2\in S_{2k+2}[w_2]$ can arise only from $I_{k+1}[0]\cdot I_{k+1}[w_2]$, forcing $d_I(w_2)\ge 1$ and $\dim S_{k+1}[w_2]\ge 2$. Since $w_2<w_3$, this holds iff $w_1\mid w_2$ (with $w_2/w_1\le k+1$, giving $\dim S_{k+1}[w_2]=2$ and $d_I(w_2)=1$). Since $I_{k+1}[0]\cdot I_{k+1}[w_2]$ is $1$-dimensional while $\dim S_{2k+2}[w_2]=2$, covering $S_{2k+2}[w_2]$ also requires a positive pair $v_1+v_2=w_2$ ($0<v_1\le v_2<w_2$) with $d_I(v_1),d_I(v_2)\ge 1$. Dually, $u\mid(w_3-w_1)$ and a positive pair sums to $w_3-w_1$ in the dual weights.
+\item If $q=2$ ($r=2w_1$), subtracting $u\mid(w_3-2w_1)$ from $u\mid(w_3-w_1)$ gives $u\mid w_1$; since $w_1\mid w_2$ and $w_3=w_2+u$, $\gcd(w_1,w_2,w_3)=1$ forces $u=1$. Then for every $v\in[2w_1,w_2-1]$, setting $j:=v-r\in[0,q'-2]\subset[0,k-1]$ gives $y_2^{(j)}y_3^{(k-j)}\in R_k[W_0-v]$, forcing $d_I(v)=0$ (as $\dim S_{k+1}[v]\le 1$ for $v<w_2$). The sole positive weight $v<w_2$ with $d_I(v)\ge 1$ is $v=w_1$, whose double is $2w_1=r<w_2$, contradiction. The case $q'=2$ reduces to $q=2$ by weight reversal. Finally, if $q,q'\ge 3$, compression at $R_k[w_1]$ gives $\dim S_{k+1}[W_0-w_1]\ge 1$; its gap from $(k+1)w_3$ is $(w_3-r)+w_1=w_3-(q-1)w_1<w_3-w_1<w_3$, forcing $a=b=0$ and hence $u\mid w_1$. Dually $w_1\mid u$, so $w_1=u=1$ by $\gcd=1$. As above, $d_I(v)=0$ for all $v\in[q,w_2-1]$, leaving only $v\in\{1,\dots,q-1\}$ with $d_I(v)\ge 1$. Covering $w_2=q+q'-1$ forces $q+q'-1\le 2(q-1)\iff q'+1\le q$; weight reversal yields $q+1\le q'$, a contradiction.\qedhere
+\end{enumerate}
+\end{itemize}
+\end{proof}
+
+\subsection{Krull-dimension and multiplicity thresholds, and general \texorpdfstring{$\Sigma_{P^2}$}{Sigma\_(P\^{}2)}-induction}
+
+\begin{theorem}[Quotient thresholds and general $\Sigma_{P^2}$ Leibniz identity]\label{thm:sigmap2}
+\begin{enumerate}
+\item \emph{(Krull-dimension and multiplicity law.)} Let $B=S/\mathfrak{a}$ be a standard graded quotient of Krull dimension $r\ge 2$ and multiplicity $e\ge 1$, so that $\dim B_d=\frac{e}{(r-1)!}d^{r-1}+O(d^{r-2})$. For a $B$-compressed form $H\in B_{2k+1}^\vee$, $\dim I^B_{k+1}(H)$ equals $\dim B_{k+1}-\dim B_k\sim \frac{e}{(r-2)!}k^{r-2}$, and the quadratic source-to-target ratio satisfies
+\begin{align*}
+\frac{\dim\Sym^2(I^B_{k+1}(H))}{\dim B_{2k+2}} &\;\sim\; \frac{(r-1)!}{2^r\,((r-2)!)^2}\,e\,k^{r-3}\\
+&\;=\;
+\begin{cases}
+O(k^{-1})\to 0 & (r=2,\;\text{impossible for all }e),\\
+e/4 & (r=3,\;\text{requires }e\ge 5\text{ for }>1),\\
+\Theta(k^{r-3})\to\infty & (r\ge 4).
+\end{cases}
+\end{align*}
+\item \emph{(General $\Sigma_{P^2}$ flat limit and $1$-line $g$-free Leibniz identity.)} Let $P\in S_d(\C^4)$ be any nonzero homogeneous form of degree $d\ge 1$, set $B:=S/(P)$ ($r=3, e=d$), and choose any linear right-inverse $\Sigma_P:R_m\to R_{m+d}$ to $P\circ(\cdot)$ (so $P\circ\Sigma_P=\id$). For $B$-compressed $H\in R_{2k+1}(\C^4)$ ($P\circ H=0$) and compressed $K\in R_{2(k-d)+1}(\C^4)$ ($k\ge d$), set $F(t):=H+t\,\Sigma_P^2(K)$. Then:
+\begin{enumerate}
+\item The Grassmannian flat limit $I_{\lim}:=\lim_{t\to 0}I_{k+1}(F(t))\subset S_{k+1}$ decomposes as
+\[
+I_{\lim} \;=\; P\cdot I_{k+1-d}(K) \;\oplus\; \bigl\{\tilde{h} = h + P\cdot g(h) : h\in I_{k+1}^B(H)\bigr\},
+\]
+where $I_{k+1}^B(H)$ is lifted to a complement of $P S_{k+1-d}$ and $g(h)\in S_{k+1-d}$ solves $g(h)\circ K=-h\circ\Sigma_P(K)$ in $R_{k-d}$ (unique modulo $I_{k+1-d}(K)$).
+\item Assume $\TNT(4,2(k-d)+1)$ holds for $K$ (so $(I_{k+1-d}(K)^2)^\perp=R_1\cdot K$). For any $\Phi\in(I_{\lim}^2)^\perp\subset R_{2k+2}$, setting $E:=P\circ\Phi\in R_{2k+2-d}$ yields $P\circ E=P^2\circ\Phi=L\cdot K$ for a unique $L\in R_1$, and the middle-layer mixed system $\EqA_P(H,K)$ obtained by pairing $(Pq)(h+Pg(h))$ with $\Phi$,
+\[
+\langle q h,\,E\rangle + \langle q\,g(h),\,L\cdot K\rangle \;=\; 0
+\qquad \bigl(\forall q\in I_{k+1-d}(K),\;\forall h\in I_{k+1}^B(H)\bigr),
+\]
+satisfies the exact $g$-free Leibniz identity
+\[
+\bigl\langle q\,g(h),\,L\cdot K\bigr\rangle \;=\; -\bigl\langle (\nabla_L q)\,h,\,\Sigma_P(K)\bigr\rangle
+\qquad \bigl(\forall q\in I_{k+1-d}(K),\;\forall h\in I_{k+1}^B(H),\;\forall L\in R_1\bigr).
+\]
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $d\gg 0$, $\dim B_d$ equals its Hilbert polynomial $\frac{e}{(r-1)!}d^{r-1}+O(d^{r-2})$, so $\dim B_{k+1}-\dim B_k=\frac{e}{(r-2)!}k^{r-2}+O(k^{r-3})$, giving the stated asymptotic ratio directly.
+
+(2a) Decompose $R_k=\ker(P\circ\cdot)\oplus\Sigma_P(R_{k-d})$, where $\ker(P\circ\cdot)\cong B_k^\vee$. For any $u_0\in S_{k+1}$ with $u_0\circ H=0$ and $P\circ(u_0\circ\Sigma_P^2(K))=0$ (i.e., $u_0\circ\Sigma_P^2(K)\in\ker(P\circ\cdot)$), we lift $u(t)=\sum_{r\ge 0}t^r u_r\in I_{k+1}(F(t))$ recursively as $u_r=h^{(r)}+P g^{(r)}$: surjectivity of $\Cat_k^B(H)$ yields $h^{(r)}$ with $h^{(r)}\circ H=-u_{r-1}\circ\Sigma_P^2(K)$, and surjectivity of $\Cat_{k-d}(K)$ yields $g^{(r)}\in S_{k+1-d}$ with $g^{(r)}\circ K=-h^{(r)}\circ\Sigma_P(K)$, restoring $P\circ(u_r\circ\Sigma_P^2(K))=0$. Taking $u_0=Pq$ ($q\in I_{k+1-d}(K)$) and $u_0=h+Pg(h)$ ($h\in I_{k+1}^B(H)$) produces subspaces whose dimensions sum to $\binom{k+3-d}{2}+\bigl(\binom{k+3}{2}-\binom{k+3-d}{2}\bigr)=\binom{k+3}{2}=\dim I_{\lim}$, exhausting $I_{\lim}$.
+
+(2b) Since $q\in I_{k+1-d}(K)=\Ann(K)_{k+1-d}$, the Leibniz rule gives $q\circ(L\cdot K)=L\cdot(q\circ K)+(\nabla_L q)\circ K=(\nabla_L q)\circ K$. Contracting with $g(h)$ and substituting $g(h)\circ K=-h\circ\Sigma_P(K)$ yields
+\[
+\langle q\,g(h),\,L\cdot K\rangle = \langle g(h),\,q\circ(L\cdot K)\rangle = \langle g(h),\,(\nabla_L q)\circ K\rangle = \langle \nabla_L q,\,g(h)\circ K\rangle = -\langle (\nabla_L q)\,h,\,\Sigma_P(K)\rangle.\qedhere
+\]
+\end{proof}
+
+As a sharp computational confirmation of Theorem~\ref{thm:sigmap2}(1) on the thick hyperplane $B=S/(x_3^d)$ ($r=3, e=d$), Block~3 of \texttt{verification/verify\_fourfold\_ray.py} certifies dual-prime ($p=10007,10009$) that $B=S/(x_3^4)$ ($e/4=1$) fails with growing codimensions $\codim_{B_{2k+2}}((I^B_{k+1})^2)=37,43$ at $k=5,6$, whereas $B=S/(x_3^5)$ ($e/4=5/4>1$) achieves codimension $10$ at $k=5$ and hits the exact minimal codimension $3$ (the three parallel translations $\Span\{y_0 H,y_1 H,y_2 H\}$) at $k=6,7$. Note also that taking a second hypersurface section inside $B=S/(P)$ drops the Krull dimension from $r=3$ to $r=2$, where Theorem~\ref{thm:sigmap2}(1) forces the source-to-target ratio to vanish as $O(k^{-1})$ for every multiplicity $e$.
+
+\subsection{Generic monomial initial-subspace obstruction}
+
+\begin{theorem}[Generic monomial initial-subspace obstruction]\label{thm:monomial}
+For any monomial order $\prec_w$ on $S=\C[x_0,x_1,x_2,x_3]$ and any Zariski-general form $F\in R_{2k+1}(\C^4)$, the initial subspace $M_k:=\inw_w(I_{k+1}(F))\subset S_{k+1}$ satisfies
+\[
+\codim_{S_{2k+2}}\!\bigl(M_k^2\bigr) \;\ge\; \binom{2k+5}{3} - 10\binom{k+3}{2} \;=\; \bigl(1 - O(k^{-1})\bigr)\dim S_{2k+2} \;=\; \Bigl(\frac{4}{3}-O(k^{-1})\Bigr)k^3.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $N:=\binom{k+3}{3}$, and let $A_{\mathrm{small}}\subset\Delta_{k+1}$ be the $N$ $\prec_w$-smallest monomials of $\Delta_{k+1}$ (the exponent simplex of degree $k+1$). Specializing $F=\sum_{i=1}^N \ell_i^{(2k+1)}$ for $N$ general linear forms $\ell_i\in R_1(\C^4)$, the $N\times N$ submatrix $\Cat_k(F)_{\Delta_k,A_{\mathrm{small}}}$ factors as $V_k\cdot V_{k+1,A_{\mathrm{small}}}^T$, where both $N\times N$ Vandermonde-type evaluation matrices are nonsingular by linear independence of distinct monomials on $\C^4$. Hence for Zariski-general $F\in R_{2k+1}(\C^4)$, $M_k=\inw_w(I_{k+1}(F))$ consists precisely of the $\binom{k+3}{2}$ $\prec_w$-largest monomials of $\Delta_{k+1}$.
+
+Represent $\prec_w$ on the finite set $\Delta_{2k+2}$ by a real linear functional $\ell:\R^4\to\R$ separating all points of $\Delta_{2k+2}$, and put $c_k:=\min_{\alpha\in M_k}\ell(\alpha)$. Every $\gamma\in M_k+M_k\subset\Delta_{2k+2}$ satisfies $\ell(\gamma)\ge 2 c_k$. Write each coordinate $\gamma_i=2 q_i+r_i$ with $r_i\in\{0,1\}$. Since $\sum_{i=0}^3 r_i\equiv 2k+2\equiv 0\pmod 2$, the set $R(\gamma):=\{i : r_i=1\}$ has even cardinality $\in\{0,2,4\}$; partition $R(\gamma)=S_+\sqcup S_-$ with $|S_+|=|S_-|$ and $\sum_{i\in S_+}\ell(e_i)\ge\sum_{i\in S_-}\ell(e_i)$. Setting $\alpha:=q+\mathbf{1}_{S_+}$ and $\beta:=q+\mathbf{1}_{S_-}$ yields $\alpha,\beta\in\Delta_{k+1}$, $\alpha+\beta=\gamma$, and $\ell(\alpha)\ge\frac{1}{2}\ell(\gamma)\ge c_k$, forcing $\alpha\in M_k$. Because $\gamma=2\alpha-\mathbf{1}_{S_+}+\mathbf{1}_{S_-}$ is uniquely recovered from $\alpha\in M_k$ and the ordered disjoint pair $(S_+,S_-)$ (at most $1+\binom{4}{2}+\frac{1}{2}\binom{4}{2}=10$ choices with $\ell(S_+)\ge\ell(S_-)$), we obtain $|M_k+M_k|\le 10|M_k|=10\binom{k+3}{2}$, giving the stated bound uniformly over all $\prec_w$ and all $k\ge 1$.
+\end{proof}
+
+\begin{remark}[Tropical and Puiseux matching diagnostics]\label{rem:tropical}
+In exploratory experiments replacing a linear monomial order by an arbitrary non-linear valuation $F(\varepsilon)=\sum_\alpha \varepsilon^{e(\alpha)} y^{(\alpha)}$ (yielding the complement $M=\Delta_{k+1}\setminus P$ of the minimum-weight matching $P$ of $\Cat_k$), random, convex, concave, and three-line-supported valuations at $k=7,10,14$ still missed $40\%$--$84\%$ of $\Delta_{2k+2}$.
+\end{remark}
+
+\subsection{The minimal three-line Cauchy--Hankel family and all-\texorpdfstring{$k$}{k} compression}
+
+Equip monomials $x_0^a x_1^b x_2^c x_3^d$ (and $y_0^{(a)}y_1^{(b)}y_2^{(c)}y_3^{(d)}$) with the Segre $\Z^2$-bidegree
+\[
+(X,Y) \;:=\; (b+c,\; a+b),
+\]
+equivalently $(x_0,x_1,x_2,x_3)\mapsto((0,1),(1,1),(1,0),(0,0))$ on $\PP^1\times\PP^1$ via the quadric pencil $Q_\lambda=x_0 x_2-\lambda x_1 x_3$. Any form supported on one or two constant-$(X,Y)$ lines lies on an affine line in $\Z^2$ and is therefore $\Z$-homogeneous, which Theorem~\ref{thm:zgrading} proves can never satisfy $\TNT(4,2k+1)$. The strict combinatorial minimum evading Theorem~\ref{thm:zgrading} is \emph{three non-collinear lines} $(X,Y)\in\{A=(k-1,k),\,B=(k+1,k),\,C=(k+1,k+1)\}$, totaling only $3k+2$ monomials out of $\binom{2k+4}{3}\sim\frac{4}{3}k^3$.
+
+\begin{theorem}[Segre block-triangular structure and computer-free all-$k$ compression]\label{thm:tri3}
+For any form $F=F_A+F_B+F_C\in R_{2k+1}(\C^4)$ supported on the three Segre lines $(X,Y)\in\{A=(k-1,k),\,B=(k+1,k),\,C=(k+1,k+1)\}$ with $1$D coefficient sequences $c_A(t)$ ($0\le t\le k-1$) and $c_B(t),c_C(t)$ ($0\le t\le k$):
+\begin{enumerate}
+\item For each cell $(X_0,Y_0)\in\{0,\dots,k\}^2$ of $R_k$, the corresponding row block of $\Cat_k(F)$ couples only to the three target cells in $S_{k+1}$:
+\[
+(X_1,Y_1) \;\in\; \bigl\{(\hat{X}_0-2,\hat{Y}_0-1),\;(\hat{X}_0,\hat{Y}_0-1),\;(\hat{X}_0,\hat{Y}_0)\bigr\},
+\qquad (\hat{X}_0,\hat{Y}_0):=(k+1-X_0,\;k+1-Y_0).
+\]
+\item Ordering cells by increasing $\hat{Y}=k+1-Y_0$ (i.e., increasing $Y_1=0,\dots,k+1$, and within each $\hat{Y}$ by increasing $\hat{X}$), $\Cat_k(F)$ is \emph{block lower-triangular} with diagonal block on each cell $(X_0,Y_0)\in\{0,\dots,k\}^2$ given by the $1$D Hankel matrix
+\[
+H_C(X_0,Y_0)_{a_0,a_1} \;=\; c_C(a_0+a_1)
+\qquad \bigl(a_0\in I_k(X_0,Y_0),\; a_1\in I_{k+1}(\hat{X}_0,\hat{Y}_0)\bigr),
+\]
+where $I_m(X,Y):=[\max(0,Y-X),\min(Y,m-X)]$ has length $L(X,Y;m)=\min(X,Y,m-X,m-Y)+1$, so $L_0:=L(X_0,Y_0;k)\le L_1:=L(\hat{X}_0,\hat{Y}_0;k+1)\le L_0+1$ and $L_0\le \lfloor k/2\rfloor+1$.
+\item Whenever every contiguous Hankel window of $c_C$ of height $\le\lfloor k/2\rfloor+1$ has full row rank, $\Cat_k(F)$ is surjective for \emph{every} $k\ge 1$. In particular, the deterministic $(3k+2)$-monomial Cauchy--Hankel family
+\begin{align*}
+F_k^{\mathrm{tri3}} \;:=\; &\sum_{t=0}^{k-1}\frac{1}{2t+1}\,y_0^{(t+1)}y_1^{(k-1-t)}y_2^{(t)}y_3^{(k+1-t)}\\
+&+\sum_{t=0}^{k}\frac{3}{3t+2}\,y_0^{(t)}y_1^{(k-t)}y_2^{(t+1)}y_3^{(k-t)}
++\sum_{t=0}^{k}\frac{5}{5t+3}\,y_0^{(t)}y_1^{(k+1-t)}y_2^{(t)}y_3^{(k-t)}
+\end{align*}
+---as well as its Hilbert variant ($c(t)=\frac{1}{t+1}$), its binomial variant ($c(t)=\binom{t+d}{d}$ with $d=\lfloor k/2\rfloor$), and any superposition of $r=\lfloor k/2\rfloor+1$ distinct positive-real geometric roots $\lambda_1,\dots,\lambda_r\in\R_{>0}$---is compressed for \emph{every} $k\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $x_0^{a_1}x_1^{b_1}x_2^{c_1}x_3^{d_1}\circ y_0^{(a)}y_1^{(b)}y_2^{(c)}y_3^{(d)}=y_0^{(a_0)}y_1^{(b_0)}y_2^{(c_0)}y_3^{(d_0)}$, the Segre bidegrees are additive: $(X_1+X_0,Y_1+Y_0)=(X,Y)\in\{A,B,C\}$, yielding (1). For any $(X_0,Y_0)\in\{0,\dots,k\}^2$ and $(a_0,a_1)\in I_k(X_0,Y_0)\times I_{k+1}(\hat{X}_0,\hat{Y}_0)$, summing interval endpoints gives $0\le |X_0-Y_0|\le a_0+a_1\le\min(X_0+Y_0,2k+1-X_0-Y_0)\le k$, so no entry of $H_C(X_0,Y_0)$ truncates outside $[0,k]$. Because $(\hat{X}_0-2,\hat{Y}_0-1)$ and $(\hat{X}_0,\hat{Y}_0-1)$ both have strictly smaller $Y_1$-coordinate ($\hat{Y}_0-1<\hat{Y}_0$) than the diagonal cell $(\hat{X}_0,\hat{Y}_0)$ (coupled solely by Line~$C$), ordering by increasing $\hat{Y}=Y_1$ makes $\Cat_k(F)$ block lower-triangular with diagonal blocks $H_C(X_0,Y_0)$. Setting $u=\min(X_0,Y_0)$ and $v=\min(k-X_0,k-Y_0)$ gives $L_0=\min(u,v)+1\le\lfloor k/2\rfloor+1$ and $L_1=\min(u,v+1)+1\in\{L_0,L_0+1\}$, proving (2).
+
+For (3), full row rank of every diagonal block $H_C(X_0,Y_0)$ implies surjectivity of the block lower-triangular matrix $\Cat_k(F)$. For Cauchy--Hilbert sequences $c_C(t)=1/(\alpha t+\beta)$ ($\alpha,\beta>0$), every square submatrix is a Cauchy matrix with strictly positive determinant; for $c_C(t)=\binom{t+d}{d}$ ($d=\lfloor k/2\rfloor$), the Jacobi--Trudi binomial-Hankel identity $(-1)^{\binom{m}{2}}\det\bigl(\binom{s+d+i+j}{d}\bigr)_{0\le i,j<m}=s_{m^{d-m+1}}(1^{s+d})>0$ holds for all $s\ge 0$ and $1\le m\le d+1$; and for $c_C(t)=\sum_{\ell=1}^r \lambda_\ell^t$ with $0<\lambda_1<\dots<\lambda_r$, each square Hankel submatrix factors as $V\operatorname{diag}(\lambda_\ell^s)V^T$ with $V$ a nonsingular Vandermonde matrix, hence is strictly positive definite.
+\end{proof}
+
+Notice that every monomial of $F_k^{\mathrm{tri3}}$ satisfies $X=b+c\equiv k+1\pmod 2$, so $\Cat_k$ and $I_{k+1}^2$ split cleanly by $\Z/2\Z$-parity, with the four translations splitting $(2,2)$ across the two parities.
+
+\begin{proposition}[Certified $\TNT$ for sparse and structured families on the fourfold ray]\label{prop:sparse}
+Block~2 of \texttt{verification/verify\_fourfold\_ray.py} certifies bit-exactly at both $p=10007$ and $p=10009$ (combined with Lemma~\ref{lem:sat}(1)) that:
+\begin{enumerate}
+\item $F_k^{\mathrm{tri3}}$ ($3k+2$ monomials, zero random parameters) satisfies exact $\TNT(4,2k+1)$ ($\codim=[2,2]=4$) for $k=7,8,9$ ($23/816$, $26/1140$, and $29/1540$ monomials), and its Hilbert, binomial, and positive-real $r$-quadric variants satisfy exact $\TNT(4,2k+1)$ for $k=7,8$.
+\item The $\Psi_2$ zero-factorial degree-doubling family, given by $F(G):=\sum_{i=0}^3 \Sigma_{y_i}(\Psi_2(G))$ (where $\Psi_2(w^{(\alpha)}):=y^{(2\alpha)}$ for compressed $G\in R_{2m+1}(\C^4)$, yielding the $(\Z/2\Z)^4$-parity splitting $I_{2m+2}(F(G))=I_{m+1}(G)(x^2)\oplus V(G)$), and the four-quadric family $\sum_{i=0}^3 c_i Y_i(r_4^2+2Y_i^2)^k$ with $c=(1,2,3,5)$ both satisfy exact $\TNT(4,15)$ at $k=7$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Barriers and exploratory observations on structured families]\label{rem:tri3_barrier}
+By Theorem~\ref{thm:tri3}, solving $\Cat_k(F_k^{\mathrm{tri3}})\cdot f=0$ proceeds by exact upward recursion in $Y_1=0,\dots,k+1$, propagating free parameters through Cauchy right-inverses $H_C^+$ coupled to $H_A,H_B$; however, composing $k$ successive right-inverses couples all $Y_1$-layers densely, preventing a direct triangular all-$k$ elimination of $(I_{k+1}^{\mathrm{tri3}})^2$. Exploratory runs observed $\TNT$ for $F_k^{\mathrm{tri3}}$ through $k=15$ ($47/8160$ monomials), for the bihomogeneous two-slice family $F_{(k+1,k)}+F_{(k,k+1)}$ (containing $F_k^{\mathrm{tri3}}$ as its $3$-line skeleton) at $k=7,8,9$, and for $\Psi_2$ at $k=9$ (though degenerating $G$ from $n=4$ to $n=3$ inside $I_{m+1}(G)\cdot V(G)$ hits the $3$-variable quadratic barrier $3m^2<14m^2$).
+\end{remark}
+
+\subsection{The sharp \texorpdfstring{$d/8$}{d/8} edge-wavelet threshold on \texorpdfstring{$P_r=(x_0 x_2)^r-(x_1 x_3)^r$}{P\_r = (x0 x2)\^{}r - (x1 x3)\^{}r}}
+
+To keep elements of $I_{k+1}^B(H)$ compactly supported inside a hypersurface quotient $B_r=S/(P_r)$ of Theorem~\ref{thm:sigmap2}(2), specialize to the degree-$2r$ product of Segre quadrics $P_r:=\prod_{\ell=0}^{r-1}(x_0 x_2-\omega^\ell x_1 x_3)=(x_0 x_2)^r-(x_1 x_3)^r$ ($\omega=e^{2\pi i/r}$), where each interior Segre cell of $B_{r,m}$ has fixed width $r$ independent of $k$.
+
+\begin{proposition}[Sharp $d/8$ edge-wavelet threshold on $P_r=(x_0 x_2)^r-(x_1 x_3)^r$]\label{prop:wavelet}
+On $B_r:=S/(P_r)$ ($r\ge 3$, $d=2r$), consider forms $H_k^{(r)}=\sum_{\ell=0}^{r-1} H_\ell$ supported on the $r$ quadrics $V(Q_{\omega^\ell})$ in the $2\times 2$ Segre corner shifts $(X,Y)\in\{k,k+1\}^2$.
+\begin{enumerate}
+\item \emph{(Asymptotic $d/8=r/4$ boundary-wavelet ratio.)} Each interior quadrant of $B_{r,2k+2}$ has target dimension $\sim r k^2$. Along a boundary strip $0\le X<r$, variables per unit $Y$-step total $\frac{r(r+1)}{2}$ while bulk constraints total $\frac{r(r-1)}{2}+\frac{r}{2}=\frac{r^2}{2}$, leaving $\frac{r}{2}$ compact boundary wavelets per unit along each edge and an asymptotic pairwise product-to-target ratio of $(\frac{r}{2}k)^2/(r k^2)=r/4=d/8$.
+\item \emph{(Sub-critical $r=3, d=6$: $d/8=3/4<1$.)} Block~4A of \texttt{verification/\allowbreak verify\_\allowbreak fourfold\_\allowbreak ray.py} certifies dual-prime ($p=10007,10009$) that the three-quadric form on $P_3$ (with $\lambda=(1,2,3)$ and shifts $\{(1,1),(1,0)\}$, $\{(1,1),(0,1)\}$, $\{(1,1),(0,0)\}$) is $B_3$-compressed and satisfies $\codim_{S_{2k+2}}(I_{k+1}^2)=4$ at $k=7,8$ (while $3/4<1$ shows boundary wavelets alone cannot cover the interior for large $k$).
+\item \emph{(Overdetermined $r=6, d=12$: $d/8=3/2>1$.)} Using the explicit $6$-quadric shift tuple $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$, $(0,0)$, $(1,1)$, Block~4B of \texttt{verification/\allowbreak verify\_\allowbreak fourfold\_\allowbreak ray.py} certifies bit-exactly that:
+\begin{enumerate}
+\item the compact width-$4$ boundary wavelet spaces have exact dimension $3$ on all $6$ residue classes ($18$ left $\times$ $18$ bottom $=324$ products vs.\ $6^3=216$ interior targets);
+\item the $324\times 216$ period-$6$ Fourier symbol $S_{324}(u_0^6,v_0^6)$ achieves full column rank $216/216$ at $p=10009$ and $p=10039$;
+\item exhaustive finite-torus scans find $0/144$ rank drops over $(\F_{13}^\times)^2$ and $0/324$ rank drops over $(\F_{19}^\times)^2$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows directly from counting cell fiber widths $\min(r,X+1)$ across $0\le X<r$: summing $1+2+\dots+r=\frac{r(r+1)}{2}$ gives the variable count per unit $Y$-step, while the bulk linear conditions imposed on the $r-1$ inner columns ($1\le X<r$, each contributing $\min(r,X)$ conditions) plus the half-step coupling at the corner total $\frac{r(r-1)}{2}+\frac{r}{2}=\frac{r^2}{2}$, leaving $\frac{r}{2}$ independent compactly supported wavelets per unit along each edge. Pairing the $\sim\frac{r}{2}k$ left-edge wavelets with the $\sim\frac{r}{2}k$ bottom-edge wavelets yields $(\frac{r}{2}k)^2$ products targeting the $\sim r k^2$ interior cells of width $r$, giving asymptotic ratio $r/4=d/8$. Parts~(2) and~(3) are certified bit-exactly in Block~4 of \texttt{verification/verify\_fourfold\_ray.py}.
+\end{proof}
+
+\begin{remark}[Exploratory observations and remaining open problems]\label{rem:open}
+Three natural open problems frame the remaining frontier:
+\begin{enumerate}
+\item \emph{Closing the fourfold boundary ray $(n=4, j=2k+1\ge 37)$:} In exploratory tests, the critical $r=4$ ($d=8, d/8=1$) period-$4$ symbol $S_{64}(U,V)$ was square with a non-monomial determinant of degree $64$ (blocking finite-support inversion), whereas the overdetermined $r=6$ ($d=12$) symbol $S_{324}$ exhibited $0/468$ finite-torus drops in Proposition~\ref{prop:wavelet}(3c). Proving global non-vanishing of $S_{324}$ on $(\C^*)^2$ (yielding a finite-degree polynomial left inverse via Quillen--Suslin), pairing it with the $g$-free $\Sigma_{P^2}$ Leibniz system of Theorem~\ref{thm:sigmap2}(2b) (where preliminary tests on $P_3$ indicated that $2$-point specializations eliminate $L$), and closing the finite base-case gap $k=18,\dots,k_0-1$ would settle Conjecture~6.30 completely across all $n\ge 4$ and all odd $j\ge 3$.
+\item \emph{All-$k$ $\TNT$ for $F_k^{\mathrm{tri3}}$:} Determine whether the deterministic $(3k+2)$-monomial Cauchy--Hankel family of Theorem~\ref{thm:tri3} satisfies $\TNT(4,2k+1)$ for all $k\ge 7$.
+\item \emph{Exact period-$4$ structure of $V_d$ in four variables:} Explain algebraically the observed period-$4$ rank drop $\rk_{\C(x)}(L(x))=D-2$ for general $H\in R_{2k+1}(\C^4)$ when $k\equiv 0,1\pmod 4$ versus full rank $D-1$ when $k\equiv 2,3\pmod 4$ (Remark~\ref{rem:vd_fail}).
+\end{enumerate}
+\end{remark}
+
+\subsection{Reproducible verification}
+
+Theorems~\ref{thm:sigma2}, \ref{thm:zgrading}, \ref{thm:sigmap2}, \ref{thm:monomial}, and~\ref{thm:tri3} (and all supporting lemmas in Sections~\ref{sec:prelim}--\ref{sec:proof}) are proved completely algebraically without computer assistance. All finite-field certificates and algebraic cross-checks are independently replayed bit-exactly in under $18$ seconds total by two self-contained scripts in \texttt{verification/}:
+\begin{itemize}
+\item \texttt{verification/verify\_conjecture630.py} ($\approx 8.5\text{s}$): replays Proposition~\ref{prop:hcyc45}, Remark~\ref{rem:vd_fail}, the Legendre values $S(4),S(6),S(8),S(10)$, Lemma~\ref{lem:harm}, Proposition~\ref{prop:nearsocle}, Case~B of Theorem~\ref{thm:sigma2} at $m=4, k=3,4$, the direct $\Sigma_2$-limit at $(6,5)$, the $(7,3)$ exception confirmation, and the $12$ dual-prime base certificates $(7,5)$, $(5,5)$--$(5,13)$, and $(4,15)$--$(4,25)$.
+\item \texttt{verification/verify\_fourfold\_ray.py} ($\approx 9.3\text{s}$): replays the $5$ dual-prime base certificates $(4,27)$--$(4,35)$, the sparse/structured families of Proposition~\ref{prop:sparse}, the $S/(x_3^4)$ vs.\ $S/(x_3^5)$ multiplicity threshold of Section~\ref{sec:fourfold}, and the $d=6$ and $d=12$ boundary-wavelet symbol certificates of Proposition~\ref{prop:wavelet}.
+\end{itemize}
+
+\section*{Contributions and edition}
+Erald Cala directed the research and takes responsibility for the manuscript. Autonomous AI researchers developed and audited the proofs and constructed the exact finite-field verification suite. The verification scripts and replay instructions accompany this edition in the \texttt{verification/} directory of the release archive, alongside the companion paper on even-degree compressed Gorenstein algebras in \texttt{companion/}. This is the main paper of Information Composition Release 006. The manuscript is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}.
+
+\begin{thebibliography}{9}\small
+\bibitem{BCR22} C. Bertone, F. Cioffi, and M. Roggero, \emph{Smoothable Gorenstein points via marked schemes and double-generic initial ideals}, Exp. Math. 31 (2022), no.~1, 120--137. \href{https://arxiv.org/abs/1712.06392}{arXiv:1712.06392}.
+\bibitem{BE77} D. A. Buchsbaum and D. Eisenbud, \emph{Algebra structures for finite free resolutions, and some structure theorems for ideals of codimension $3$}, Amer. J. Math. 99 (1977), no.~3, 447--485. \href{https://doi.org/10.2307/2373926}{doi:10.2307/2373926}.
+\bibitem{IK99} A. Iarrobino and V. Kanev, \emph{Power Sums, Gorenstein Algebras, and Determinantal Loci}, Lecture Notes in Math. 1721, Springer-Verlag, Berlin, 1999.
+\bibitem{Jel23} J. Jelisiejew, \emph{Open problems in deformations of Artinian algebras, Hilbert schemes and around}, in \emph{Deformation of Artinian Algebras and Jordan Type}, Contemp. Math. 805, Amer. Math. Soc., Providence, RI, 2024, pp.~3--25. \href{https://arxiv.org/abs/2307.08777}{arXiv:2307.08777}.
+\bibitem{Sza23} R. Szafarczyk, \emph{New elementary components of the Gorenstein locus of the Hilbert scheme of points}, Comm. Algebra 51 (2023), no.~6, 2688--2704. \href{https://arxiv.org/abs/2206.03732}{arXiv:2206.03732}.
+\end{thebibliography}
+
+\end{document}

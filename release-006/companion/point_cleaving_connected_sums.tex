@@ -1,0 +1,622 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Universal point-cleaving of even-degree compressed Gorenstein algebras, the quartic phase transition, and the positive-tangent boundary for connected sums},
+  pdfauthor={Erald Cala}
+}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Cat}{Cat}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Tr}{Tr}
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\II}{\mathcal{I}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\ZZ}{\mathcal{Z}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\dpow}{\mathrm{dp}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\Gor}{\mathrm{Gor}}
+\newcommand{\TNT}{\mathrm{TNT}}
+\newcommand{\Def}{\mathrm{Def}}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Universal point-cleaving of even-degree compressed Gorenstein\\[3pt]
+algebras, the quartic phase transition, and the\\[3pt]
+positive-tangent boundary for connected sums\par}
+\vspace{8pt}{\large Erald Cala\par}
+{\small Information Composition\par}
+\vspace{3pt}{\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+We resolve in the negative Problem~XIX (\emph{``Odd behaviour of even degrees''}) of Jelisiejew \cite{Jel23}, which asked whether a general even-degree form $F_0$ of degree $j=2k\ge 4$ in $n$ variables defines a unique everywhere-nonreduced elementary component of $\Hilb_d(\A^n)$ (noting an independent concurrent/prior resolution of the generic homogeneous case by \texttt{sntntHb}, Zenodo DOI \href{https://doi.org/10.5281/zenodo.24786351}{\texttt{10.5281/zenodo.24786351}}, 3~December~2026 \cite{snt26}). Although every compressed even-degree Gorenstein algebra $\Gamma=\Spec(S/\Ann_S(F_0))$ of length $d=d_{\comp}(n,2k)=\binom{n+k}{k}+\binom{n+k-1}{k-1}$ exhibits a strict pointwise tangent excess $\dim_\C T_{[\Gamma]}\Hilb_d(\A^n)\ge \dim\LL_{n,2k}+\binom{n+2k}{2k+1}-n$ throughout the compressed locus $\LL_{n,2k}$ (Theorem~\ref{thm:A}), we prove that its negative degree-$(-1)$ tangent directions carry an explicit, universal geometric meaning: \emph{every} Veronese ray $[(v\cdot y)^{(2k+1)}]\in\nu_{2k+1}(\PP^{n-1})\subset\PP(R_{2k+1})$ integrates to all orders via the unified dual generating series
+\[
+E(t,v) \;=\; F_0 + \sum_{m=2k+1}^\infty \alpha(v)^{m-2k-1}\,t^{m-2k}\,(v\cdot y)^{(m)},
+\]
+where $\alpha(v)=\langle \Cat_k(F_{2k})^{-1}((v\cdot y)^{(k)}),\,(v\cdot y)^{(k)}\rangle$. A one-line trace identity $\langle\alpha,F_{2k}\rangle=\binom{n-1+k}{k}\neq 0$ guarantees that $\alpha\not\equiv 0$ for \emph{every} compressed even-degree form $F_0$ (homogeneous or inhomogeneous, with no genericity hypothesis beyond $\det\Cat_k(F_{2k})\neq 0$). Off the degree-$2k$ isotropic hypersurface $X(F_{2k})=\{\alpha(v)=0\}\subset\PP^{n-1}$, $E(t,v)$ realizes a \emph{universal $1$-point cleaving} splitting off a free simple point at $t\alpha(v)v$ and leaving a length-$(d-1)$ Gorenstein scheme at the origin; on $X(F_{2k})$, $E(t,v)$ truncates to a linear punctual deformation $F_0+t(v\cdot y)^{(2k+1)}$, generalizing to an \emph{Isotropic-Catalecticant Flat Deformation Theorem} for arbitrary forms $G\in R_{2k+1}$ whose catalecticant image $S_{k+1}\circ G\subseteq R_k$ is totally isotropic for $\Cat_k(F_{2k})^{-1}$ (Theorem~\ref{thm:B}). Consequently, for every $n\ge 2$ and every even $j=2k\ge 4$, every $[\Gamma]\in\LL_{n,2k}$ is cleavable, $\overline{\LL_{n,2k}}$ lies inside an irreducible non-elementary locus $\CC^{(1)}_{n,2k}\subset\Hilb_d^{\Gor}(\A^n)$ of exact dimension $\dim\LL_{n,2k}+n$, and \emph{no} pair $(j,n)$ yields an elementary component.
+
+Extending this mechanism to simultaneous $r$-point orthogonal cleaving and all-$M$ power-sum cleaving ($d_{\comp}(n,2k)-M=d_{\comp}(n,2k-1)$ for $M=\binom{n-1+k}{k}$), together with a six-line Cauchy Residue Theorem smoothing of all diagonal power sums $A(y_1^{(j)}+\dots+y_n^{(j)})$, we map the sharp phase transition for compressed quartics ($j=4$) across all $n\ge 2$ (Theorem~\ref{thm:C}): $\overline{\LL_{n,4}}$ is unconditionally smoothable for $n\le 5$; at $n=6$ ($d=35$), all-$21$ cleaving places $\overline{\LL_{6,4}}$ inside the non-smoothable, non-elementary component $\EE_{6,3}\star\Sym^{21}(\A^6)$ of dimension $202$; and a computer-free Implicit Function Theorem witness ($w_i=e_i$, $w_{ij}=e_i+e_j$) proves $\dim\CC^{(n)}_{n,4}=\dim\LL_{n,4}+\binom{n+1}{2}$ for all $n\ge 3$, placing $\overline{\LL_{7,4}}$ ($d=44$, $\dim\LL_{7,4}=293<308=7d$) inside a non-smoothable locus $\CC^{(7)}_{7,4}$ of exact dimension $321>308$, and yielding $\dim\CC^{(n)}_{n,4}>\dim\LL_{n,4}>nd$ for all $n\ge 8$.
+
+Finally, motivated by Oszer's construction of non-reduced points on $\Hilb_{2n+2}^{\Gor}(\A^n)$ via connected sums \cite{Osz26}, we prove an exact canonical direct-sum decomposition for the positive-weight tangent space $(T^1_{X\# Y})_{>0}$ of any connected sum $X\# Y$ of standard-graded Artinian Gorenstein algebras of equal socle degree $j\ge 3$ ($n_1,n_2\ge 2$): for $1\le k\le j-3$,
+\[
+\begin{aligned}
+(T^1_{X\# Y})_k \;\cong\; (T^1_X)_k \;\oplus\; (T^1_Y)_k
+&\;\oplus\; \Bigl(\Tor_1^{S(x)}(\OO_X,\C)_{j-1-k}^\vee\otimes R_1(y)\Bigr) \\
+&\;\oplus\; \Bigl(R_1(x)\otimes\Tor_1^{S(y)}(\OO_Y,\C)_{j-1-k}^\vee\Bigr),
+\end{aligned}
+\]
+while $(T^1_{X\# Y})_{\ge j-2}=0$ (Theorem~\ref{thm:D}). Hence $(T^1_{X\# Y})_{>0}=0$ holds if and only if $j=3$, or $j=4$ with both factors compressed. This identifies an omitted hypothesis in Corollary~7.3 of \cite{Osz26} (leaving Oszer's main cubic Theorem~1.1 / Corollary~7.4 completely valid) and, combined with Theorem~\ref{thm:B}, proves that Oszer's connected-sum non-reducedness criterion applies exclusively to socle degree $j=3$. All finite-field certificates and exact checks ($73/73$ assertions) are replayed in under $4$ seconds by \texttt{verification/verify\_point\_cleaving.py}.
+\end{abstract}
+
+\noindent{\small\emph{MSC 2020:} 14C05 (Primary), 13H10, 13D10, 14B07, 15A69 (Secondary).\par}
+\noindent{\small\emph{Keywords:} Hilbert scheme of points, Gorenstein locus, Macaulay inverse systems, compressed Artinian Gorenstein algebras, cleavability, smoothability, connected sums, non-reducedness.\par}
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Context: even-degree compressed Gorenstein algebras and non-reducedness of \texorpdfstring{$\Hilb_d^{\Gor}(\A^n)$}{Hilb\_d\^{}Gor(A\^{}n)}}
+
+Let $S=\C[x_1,\dots,x_n]$ act by contraction on the divided-power dual ring $R=\C_{\dpow}[y_1,\dots,y_n]$ (see Section~\ref{sec:prelim} for conventions). To any nonzero dual polynomial $F\in R_{\le j}$ of degree $j$ corresponds an Artinian Gorenstein quotient $A(F):=S/\Ann_S(F)$ of socle degree $j$ and length $\ell(A(F))=\dim_\C(S\circ F)$, defining a punctual closed subscheme $\Gamma(F):=\Spec A(F)\subset\A^n$ supported at the origin. Following Iarrobino \cite{Iar84} and Iarrobino--Kanev \cite{IK99}, $A(F)$ is called \emph{compressed} if $\ell(A(F))$ achieves the maximum possible value $d_{\comp}(n,j)$ among all dual generators of degree $j$ in $n$ variables.
+
+The deformation theory of compressed Artinian Gorenstein algebras exhibits a sharp parity dichotomy between odd and even socle degrees:
+\begin{itemize}
+\item \emph{Odd socle degree $j=2k+1\ge 3$:} The length is $d_{\comp}(n,2k+1)=2\binom{n+k}{k}$, the apolar ideal satisfies $I_{\le k}=0$, and $I_{k+1}$ is large enough that $(I^2)_{2k+2}=S_{2k+2}$ (up to the $n$-dimensional translation space) generically for sufficiently large $(n,j)$. By Gorenstein cotangent duality, a general odd-degree form is conjectured to have \emph{trivial negative tangents} ($\TNT$), i.e., $\dim_\C(T_{[\Gamma]}\Hilb_d(\A^n))_{<0}=n$, and therefore to be a smooth point of a unique elementary component of $\Hilb_d(\A^n)$ \cite[Conjecture~6.30]{IK99}, \cite[Problem~XVIII]{Jel23}, \cite{Sza23}. For cubics ($j=3$), this is established for $n=6$ and all $n\ge 8$ \cite[Lemma~6.21]{IK99}, \cite{CN09,CJN15,Sza23}, and the main paper of this release extends it inductively across all $n\ge 5$.
+\item \emph{Even socle degree $j=2k\ge 4$:} The length is
+\[
+d_{\comp}(n,2k) \;=\; \binom{n+k}{k} + \binom{n+k-1}{k-1},
+\]
+the apolar ideal satisfies $I_{\le k}=0$, and consequently $(I^2)_{\le 2k+1}=0$ while $I_{2k+1}=S_{2k+1}$. By Gorenstein cotangent duality, the degree-$(-1)$ tangent space is $\Hom_S(I,A)_{-1}\cong R_{2k+1}$, of full dimension $\binom{n+2k}{2k+1}$, exceeding the $n$-dimensional translation space by $\binom{n+2k}{2k+1}-n>0$.
+\end{itemize}
+
+Motivated by this structural excess---and by the expectation that these degree-$(-1)$ tangent directions carry no geometric meaning and should be obstructed at higher order---Jelisiejew posed the following open problem \cite[Problem~XIX (\texttt{prob:evenDegree}), \emph{``Odd behaviour of even degrees''}]{Jel23}:
+
+\begin{quote}
+\textbf{Problem XIX (\cite{Jel23}).} \emph{Fix an even $j>2$. Let $F$ be a general form of degree $j$ in $n$ variables. Let $\Gamma=\Spec(S/\Ann(F))\subseteq\A^n$. Is it true that then $[\Gamma]\in\Hilb_d(\A^n)$ lies on a unique elementary component which is everywhere nonreduced for ``most'' pairs $(j,n)$? Can one at least find one such pair? (Here $n$ should probably be taken large with respect to $j$.)}
+\end{quote}
+
+\noindent\emph{Concurrent/prior work note.} Shortly before this manuscript was finalized, \texttt{sntntHb} \cite{snt26} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24786351}{\texttt{10.5281/zenodo.24786351}}, 3~December~2026) posted an independent, Lean~4-verified negative resolution of Problem~XIX for \emph{general homogeneous} forms $F\in R_{2k}$ via a $1$-point detachment along a coordinate axis. Beyond giving an independent proof of that case, the present paper develops the full universal and structural theory: pointwise inhomogeneous cleaving across \emph{all} $F_0\in U_{n,2k}$ with no extra genericity assumption (via the trace identity $\langle\alpha,F_{2k}\rangle=M$), the exact dimension $\dim\CC^{(1)}_{n,2k}=\dim\LL_{n,2k}+n$, the unified series $E(t,v)$ and Isotropic-Catalecticant Flat Deformation Theorem (Theorem~\ref{thm:B}), the pointwise tangent excess and Veronese Yoneda nullcone (Theorem~\ref{thm:A}), simultaneous $r$-point and all-$M$ cleaving with the sharp quartic phase transition across all $n\ge 2$ (Theorem~\ref{thm:C}), and the exact connected-sum positive-tangent theorem diagnosing the boundary of Oszer's criterion (Theorem~\ref{thm:D}).
+
+A closely related problem concerns the scheme-theoretic structure of the Gorenstein locus $\Hilb_d^{\Gor}(\A^n)$, which is open in $\Hilb_d(\A^n)$. While generically nonreduced elementary components of the full Hilbert scheme $\Hilb_d(\A^n)$ are known in $n\ge 4$ \cite{Jel24} (built from non-Gorenstein very compressed algebras via primary Yoneda obstructions), no generically nonreduced irreducible component of $\Hilb_d^{\Gor}(\A^n)$ was previously known in any dimension $n$. Recently, Oszer \cite[Theorem~1.1, Corollary~7.4]{Osz26} proved the first non-reducedness result for $\Hilb_d^{\Gor}(\A^n)$ by constructing embedded non-reduced points via connected sums $X\# Y$ of uncleavable cubics ($j=3$) in $n_1,n_2\ge 6$ ($n_i\neq 7$) variables, establishing non-reducedness of $\Hilb_{2n+2}^{\Gor}(\A^n)$ for $n=12$ and all $n\ge 14$ (on generically smooth components), while leaving $4\le n\le 11$ and $n=13$ open.
+
+\subsection{Summary of main theorems}
+
+Our investigation shows that the natural intuition behind Problem~XIX fails completely and uniformly: the negative degree-$(-1)$ tangent directions of compressed even-degree Gorenstein algebras are \emph{not} obstructed formal artifacts; rather, their Veronese cone integrates explicitly to all orders into a universal point-cleaving deformation (off an explicit degree-$2k$ hypersurface) and an isotropic punctual deformation (on that hypersurface).
+
+Throughout, fix integers $n\ge 2$ and even $j=2k\ge 4$ (several statements also hold for $j=2$, as noted in place). Write $M:=\dim_\C R_k=\binom{n-1+k}{k}$, $d:=d_{\comp}(n,2k)=\binom{n+k}{k}+\binom{n+k-1}{k-1}$, and let
+\[
+U_{n,2k} \;:=\; \bigl\{F=F_{2k}+F_{<2k}\in R_{\le 2k} \;:\; \det\Cat_k(F_{2k})\neq 0\bigr\}
+\]
+be the Zariski-open locus of compressed (possibly inhomogeneous) dual generators, with image $\LL_{n,2k}:=\A^n\cdot\{[\Spec A(F)]:F\in U_{n,2k}\}\subset\Hilb_d^{\Gor}(\A^n)$.
+
+\begin{maintheorem}[Pointwise tangent excess, exact quartic $T^1$, and universal Veronese nullcone]\label{thm:A}
+Let $n\ge 2$ and $j=2k\ge 4$ be even.
+\begin{enumerate}
+\item \emph{(Exact locus dimension and pointwise tangent excess.)} Every $F\in U_{n,2k}$ satisfies $\ell(A(F))=d$ and $\Ann_S(F)\subseteq\mm^{k+1}$. The locus $\LL_{n,2k}\subset\Hilb_d^{\Gor}(\A^n)$ is irreducible of exact dimension
+\[
+\dim\LL_{n,2k} \;=\; \binom{n+2k}{2k} - d + n,
+\]
+and at \emph{every} point $[Z]\in\LL_{n,2k}$ (homogeneous or inhomogeneous),
+\[
+\begin{aligned}
+\dim_\C T_{[Z]}\Hilb_d(\A^n) \;=\; \ell(S/I^2) - d
+&\;\ge\; \binom{n+2k+1}{2k+1} - d \\
+&\;=\; \dim\LL_{n,2k} + \binom{n+2k}{2k+1} - n \;>\; \dim\LL_{n,2k}.
+\end{aligned}
+\]
+\item \emph{(Complete graded $T^1$ and $I^2=\mm^6$ for quartics.)} For $j=4$ and every $n\ge 3$:
+\begin{enumerate}
+\item Every $F\in U_{n,4}$ is $\GG_0$-equivalent (under formal coordinate changes fixing $0$) to its homogeneous top part $F_4$, and satisfies $(T^1_{A(F_4)})_{>0}=0$.
+\item For a general $F_0\in R_4$ (explicitly witnessed for every $n\ge 3$, without computer assistance, by $F_0=2\sum_{i=1}^n y_i^{(4)}+\sum_{1\le i<l\le n} y_i^{(2)}y_l^{(2)}$), one has $(I_3)^2=S_6$, hence $I^2=\mm^6$, $(T^1_{A(F_0)})_{\le -2}=0$, and exact equality $\dim_\C T_{[Z]}\Hilb_d(\A^n)=\dim\LL_{n,4}+\binom{n+4}{5}-n$.
+\end{enumerate}
+\item \emph{(Universal Veronese nullcone of primary Yoneda obstructions.)} For every $n\ge 2$, every even $j=2k\ge 4$, and every homogeneous $F_0\in U_{n,2k}$, the entire $(2k+1)$-st Veronese variety $\nu_{2k+1}(\PP^{n-1})\subset\PP(\Ext^1_S(A,A)_{-1})=\PP(R_{2k+1})$ lies identically inside the vanishing locus of the quadratic Yoneda primary obstruction map $\mu_2:\Sym^2(\Ext^1_S(A,A)_{-1})\to\Ext^2_S(A,A)_{-2}$ of \cite[Theorem~3.9, Corollary~3.10]{Jel24}.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Universal point-cleaving, isotropic deformations, and resolution of Problem~XIX]\label{thm:B}
+Let $n\ge 2$, $j=2k\ge 4$ (Parts~1 and~3 also hold for $j=2$), and fix \emph{any} $F_0=F_{2k}+F_{<2k}\in U_{n,2k}$. Let $Q:=\Cat_k(F_{2k})^{-1}:R_k\xrightarrow{\sim} S_k$, and define the degree-$2k$ form
+\[
+\alpha(v) \;:=\; \bigl\langle Q\bigl((v\cdot y)^{(k)}\bigr),\;(v\cdot y)^{(k)}\bigr\rangle \qquad (v\in\C^n).
+\]
+Then $\langle\alpha,F_{2k}\rangle=\Tr(Q\cdot\Cat_k(F_{2k}))=M\neq 0$, so $\alpha\not\equiv 0$ and the isotropic locus $X(F_{2k}):=\{[v]\in\PP^{n-1}:\alpha(v)=0\}$ is a nonempty hypersurface of degree $2k$.
+\begin{enumerate}
+\item \emph{(Universal $1$-point cleaving.)} For every $v\in\C^n\setminus\{0\}$ with $\alpha:=\alpha(v)\neq 0$ ($\ell:=v\cdot y$) and every $t\in\C^*$, set
+\[
+F'_t \;:=\; F_0 - \sum_{m=0}^{2k} \frac{1}{\alpha^{2k+1-m} t^{2k-m}}\,\ell^{(m)} \;\in\; R_{\le 2k}.
+\]
+Then $\ell(A(F'_t))=d-1$ identically for all $t\in\C^*$, and the flat family of length-$d$ Gorenstein subschemes
+\[
+Z_v(t) \;:=\; \Spec A(F'_t) \;\sqcup\; \{t\alpha v\} \;\in\; \Hilb_d^{\Gor}(\A^n) \qquad (t\in\C^*)
+\]
+converges in $\Hilb_d^{\Gor}(\A^n)$ as $t\to 0$ to $\Gamma(F_0)=\Spec A(F_0)$, with first-order tangent vector $+[\ell^{(2k+1)}]\in\Hom_S(I,A)$.
+\item \emph{(Isotropic-Catalecticant Flat Deformation Theorem.)} For \emph{any} $G\in R_{2k+1}$ whose catalecticant image $W(G):=S_{k+1}\circ G\subseteq R_k$ is totally isotropic for $Q$ (equivalently, $Q(W(G))\subseteq\Ann_k(G)$), the linear pencil $F_t:=F_0+t G$ satisfies $\ell(A(F_t))\le d$ for all $t\in\C$, with constant length $d$ on a Zariski-open neighborhood of $0\in\A^1$ (and on all of $\A^1$ whenever $F_0$ is homogeneous), defining a flat punctual family in $\Hilb_d^{\Gor}(\A^n)$ through $[\Gamma(F_0)]$ with first-order tangent vector $+[G]$. In particular, for $[v]\in X(F_{2k})$, $F_t=F_0+t(v\cdot y)^{(2k+1)}$ is the exact $\alpha\to 0$ limit of the unified series $E(t,v)$.
+\item \emph{(Complete negative resolution of Jelisiejew's Problem~XIX.)} For \emph{every} $n\ge 2$ and \emph{every} even $j=2k\ge 4$, every compressed Gorenstein scheme $[\Gamma]\in\LL_{n,2k}$ is \emph{cleavable}. Moreover, $\overline{\LL_{n,2k}}$ is strictly contained in an irreducible \emph{non-elementary} locus $\CC^{(1)}_{n,2k}\subset\Hilb_d^{\Gor}(\A^n)$ of exact dimension
+\[
+\dim\CC^{(1)}_{n,2k} \;=\; \dim\LL_{n,2k} + n.
+\]
+Consequently, for \emph{no} pair $(j,n)$ ($j=2k\ge 4, n\ge 2$) does $[\Gamma]$ lie on a unique (and elementary) component of $\Hilb_d(\A^n)$, and $\overline{\LL_{n,2k}}$ is never an irreducible component of $\Hilb_d(\A^n)$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Simultaneous $r$-point cleaving, residue smoothing, and the quartic phase transition]\label{thm:C}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Simultaneous $r$-point and all-$M$ cleaving.)} Let $F_0=F_{2k}+F_{<2k}\in U_{n,2k}$, and let $q_1,\dots,q_r\in\C^n\setminus\{0\}$ be pairwise distinct vectors that are pairwise $Q$-orthogonal and non-isotropic, i.e., $\langle Q(q_a^{(k)}),q_b^{(k)}\rangle=\alpha_a\delta_{ab}$ with $\alpha_a\neq 0$.
+\begin{enumerate}
+\item If the residual top form $F'_{2k}:=F_{2k}-\sum_{a=1}^r \alpha_a^{-1}q_a^{(2k)}$ satisfies $\ker\Cat_{r'}(F'_{2k})=0$ for all $0\le r'\le k-1$, then $F'(t\mathbf{q}):=F_0-\sum_{a=1}^r \alpha_a^{-1}\sum_{m=0}^{2k}t^{-(2k-m)}q_a^{(m)}$ has constant length $d-r$ and $\Spec A(F'(t\mathbf{q}))\sqcup\{t q_1,\dots,t q_r\}\to\Gamma(F_0)$ as $t\to 0$.
+\item \emph{(All-$M$ power-sum cleaving.)} If $F_0=\sum_{j=1}^M w_j^{(2k)}$ with $B:=[w_1^{(k)},\dots,w_M^{(k)}]\in\GL_M(\C)$ and $c_1,\dots,c_M\in\C^*$ are chosen so that $c_1 w_1,\dots,c_M w_M$ are pairwise distinct and $G_{2k-1}:=-\sum_{j=1}^M c_j^{-1}w_j^{(2k-1)}$ is compressed (i.e., $\Cat_{k-1}(G_{2k-1}):S_{k-1}\to R_k$ is injective), then $F''_t:=-\sum_{j=1}^M\sum_{m=0}^{2k-1}(c_j t)^{-(2k-m)}w_j^{(m)}$ has constant length $d_{\comp}(n,2k-1)=d-M$, and $\Spec A(F''_t)\sqcup\{c_1 t w_1,\dots,c_M t w_M\}\to\Gamma(F_0)$ as $t\to 0$.
+\end{enumerate}
+\item \emph{(Six-line Residue-Theorem smoothing of diagonal power sums.)} For \emph{every} $n\ge 1$ and $j\ge 1$, the Gorenstein algebra $A(y_1^{(j)}+\dots+y_n^{(j)})$ of length $n(j-1)+2$ is unconditionally smoothable, realized explicitly as the flat limit as $t\to 0$ of $d=n(j-1)+2$ distinct points on a rational curve in $\A^n$ via Cauchy's Residue Theorem on $\PP^1$.
+\item \emph{(Sharp quartic phase transition at $j=4$.)} Let $\RR_d(\A^n)$ denote the smoothable component of $\Hilb_d(\A^n)$ ($\dim\RR_d(\A^n)=nd$).
+\begin{itemize}
+\item \emph{$n\in\{2,3,4,5\}$ ($d\in\{9,14,20,27\}$):} Every compressed quartic in $\A^n$ is unconditionally smoothable: $\overline{\LL_{n,4}}\subset\RR_d(\A^n)$.
+\item \emph{$n=6$ ($d=35$, $\dim\LL_{6,4}=181<210=6d$):} Every compressed quartic in $\A^6$ lies on the non-smoothable, non-elementary irreducible component $\EE_{6,3}\star\Sym^{21}(\A^6)\subset\Hilb_{35}^{\Gor}(\A^6)$ of exact dimension $76+126=202$, where $\EE_{6,3}\subset\Hilb_{14}^{\Gor}(\A^6)$ is the elementary component of cubics in $\A^6$.
+\item \emph{$n=7$ ($d=44$, $\dim\LL_{7,4}=293<308=7d$):} Every compressed quartic in $\A^7$ lies on an irreducible non-elementary locus $\CC^{(7)}_{7,4}\subset\Hilb_{44}^{\Gor}(\A^7)$ of exact dimension $\dim\LL_{7,4}+7\cdot 7-\binom{7}{2}=321>308=7d$ (already $\dim\CC^{(3)}_{7,4}=311>308$), hence lies on a non-smoothable, non-elementary component of $\Hilb_{44}^{\Gor}(\A^7)$ of dimension $\ge 321$.
+\item \emph{$n\ge 8$ ($d\ge 54$):} $\dim\LL_{n,4}>nd$ (every general compressed quartic is unconditionally non-smoothable), and $\CC^{(n)}_{n,4}$ provides a non-elementary locus of dimension $\dim\LL_{n,4}+\binom{n+1}{2}>\dim\LL_{n,4}>nd$.
+\end{itemize}
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Exact positive-tangent decomposition for connected sums and Oszer's boundary]\label{thm:D}
+Let $X=\Spec A(F)\subset\A^{n_1}$ and $Y=\Spec A(G)\subset\A^{n_2}$ be standard-graded Artinian Gorenstein schemes of embedding dimensions $n_1,n_2\ge 2$ ($I_{X,1}=I_{Y,1}=0$) and equal socle degree $j\ge 3$, and let $X\# Y=\Spec A(F(x)+G(y))\subset\A^{n_1+n_2}$ be their connected sum.
+\begin{enumerate}
+\item \emph{(Exact canonical decomposition.)} One has $(T^1_{X\# Y})_{\ge j-2}=0$, and for every integer $k$ with $1\le k\le j-3$ there is a canonical isomorphism of $\C$-vector spaces:
+\[
+\begin{aligned}
+(T^1_{X\# Y})_k \;\cong\; (T^1_X)_k \;\oplus\; (T^1_Y)_k
+&\;\oplus\; \Bigl(\Tor_1^{S(x)}(\OO_X,\C)_{j-1-k}^\vee\otimes R_1(y)\Bigr) \\
+&\;\oplus\; \Bigl(R_1(x)\otimes\Tor_1^{S(y)}(\OO_Y,\C)_{j-1-k}^\vee\Bigr).
+\end{aligned}
+\]
+\item \emph{(Complete classification of vanishing.)} The vanishing $(T^1_{X\# Y})_{>0}=0$ holds \emph{if and only if} either $j=3$, or $j=4$ with $I_{X,2}=I_{Y,2}=0$ (both factors compressed quartics).
+\item \emph{(Exact boundary of Oszer's connected-sum criterion.)} For every $j\ge 5$, and for $j=4$ whenever either factor is non-compressed, $(T^1_{X\# Y})_{>0}\neq 0$ \emph{even when $(T^1_X)_{>0}=(T^1_Y)_{>0}=0$ and both factors are uncleavable with $\TNT$} (e.g., general quintics $X_5\subset\A^5$ satisfy all hypotheses of \cite[Theorem~7.1]{Osz26} and $(T^1_{X_5})_{>0}=0$, yet $\dim_\C(T^1_{X_5\# X_5})_{+1}=200$). Thus \cite[Corollary~7.3]{Osz26} requires the stronger hypothesis $(T^1_{X\# Y})_{>0}=0$ (leaving Oszer's main cubic Theorem~1.1 and Corollary~7.4 completely valid). Combined with Theorem~\ref{thm:B} (every compressed quartic at $j=4$ is cleavable), Oszer's connected-sum non-reducedness criterion applies \emph{exclusively to socle degree $j=3$}.
+\end{enumerate}
+\end{maintheorem}
+
+\subsection{Summary table for compressed quartics (\texorpdfstring{$j=4$}{j=4}) and scope calibration}
+
+Table~\ref{tab:quartics} summarizes the sharp phase transition of Theorem~\ref{thm:C}(3) for compressed quartics across $n=2,\dots,8$.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Sharp quartic phase transition ($j=4$) for compressed Gorenstein algebras in $\A^n$.}\label{tab:quartics}
+\begin{tabular}{@{}cccccccl@{}}
+\toprule
+$n$ & $d$ & $M$ & $\dim\LL_{n,4}$ & $nd$ & $\dim T$ & Best cleaving locus & Component status of $\overline{\LL_{n,4}}$ \\
+\midrule
+$2$ & $9$  & $3$  & $8$   & $18$  & $18$   & All-$3$ cleaving ($d'=6$)                  & Smoothable ($\subset\RR_9(\A^2)$) \\
+$3$ & $14$ & $6$  & $24$  & $42$  & $42$   & All-$6$ cleaving ($d'=8$)                  & Smoothable ($\subset\RR_{14}(\A^3)$) \\
+$4$ & $20$ & $10$ & $54$  & $80$  & $106$  & All-$10$ cleaving ($d'=10$); iso.\ $r=3$   & Smoothable ($\subset\RR_{20}(\A^4)$) \\
+$5$ & $27$ & $15$ & $104$ & $135$ & $225$  & All-$15$ cleaving ($d'=12$)                & Smoothable ($\subset\RR_{27}(\A^5)$) \\
+$6$ & $35$ & $21$ & $181$ & $210$ & $427$  & $\EE_{6,3}\star\Sym^{21}(\A^6)$ (dim $202$)& Non-smoothable comp.\ dim $202$ \\
+$7$ & $44$ & $28$ & $293$ & $308$ & $748$  & $\CC^{(7)}_{7,4}$ (dim $321>308$)          & Non-smoothable comp.\ dim $\ge 321$ \\
+$8$ & $54$ & $36$ & $449$ & $432$ & $1233$ & $\CC^{(8)}_{8,4}$ (dim $485>432$)          & Uncond.\ non-smoothable ($\ge 485$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\emph{Calibration of open questions.} We note explicitly what Theorems~\ref{thm:A}--\ref{thm:D} do \emph{not} settle:
+\begin{enumerate}
+\item At $n=6$ ($d=35$) and $n=7$ ($d=44$), Theorem~\ref{thm:C} proves that $\overline{\LL_{n,4}}$ lies in a non-smoothable, non-elementary irreducible component of $\Hilb_d^{\Gor}(\A^n)$, but since $\dim\LL_{n,4}<nd$, it does not decide whether $\overline{\LL_{n,4}}$ also intersects $\RR_d(\A^n)$.
+\item For non-smoothable even-degree compressed loci (e.g., $j=4, n\ge 7$ or $j=6, n\ge 5$), Theorem~\ref{thm:B} shows that components containing $\LL_{n,2k}$ are non-elementary, without deciding whether those non-elementary components are generically smooth or generically nonreduced.
+\item Theorems~\ref{thm:B} and~\ref{thm:D} explain rigorously why neither even-degree compressed algebras nor higher-degree connected sums yield generically nonreduced components of $\Hilb_d^{\Gor}(\A^n)$ or non-reduced points for $4\le n\le 11$ and $n=13$.
+\end{enumerate}
+
+\section{Preliminaries: divided-power apolarity, cotangent duality, and flatness}\label{sec:prelim}
+
+We work over $\C$ (every purely algebraic statement holds over any algebraically closed field of characteristic $0$, and our finite-field rank certificates lift to $\Q$ and $\C$ by standard reduction modulo a prime).
+
+\subsection{Divided-power apolarity}
+
+Let $S=\C[x_1,\dots,x_n]$ have maximal ideal $\mm=(x_1,\dots,x_n)$, and let $R=\C_{\dpow}[y_1,\dots,y_n]=\bigoplus_{m\ge 0} R_m$ be the divided-power algebra with basis $\{y^{(\beta)}:\beta\in\Z_{\ge 0}^n\}$ of degree $|\beta|=\sum_i\beta_i$, multiplication $y^{(\alpha)}\cdot y^{(\beta)}=\binom{\alpha+\beta}{\alpha}y^{(\alpha+\beta)}$, and canonical perfect pairing $\langle x^\alpha,y^{(\beta)}\rangle=\delta_{\alpha,\beta}$ between $S_m$ and $R_m$. Contraction $\circ:S\times R\to R$ is defined on monomials by $x^\alpha\circ y^{(\beta)}=y^{(\beta-\alpha)}$ if $\beta_i\ge\alpha_i$ for all $i$, and $0$ otherwise. It satisfies $\langle ab,F\rangle=\langle a,b\circ F\rangle$ and $\langle\partial_{x_i}h,G\rangle=\langle h,y_i\cdot G\rangle$ for all $h\in S_m$ and $G\in R_{m-1}$.
+
+For any vector $v=(v_1,\dots,v_n)\in\C^n$, write $\ell:=v\cdot y=\sum_{i=1}^n v_i y_i\in R_1$, and define its $m$-th divided power and exponential series by
+\[
+\ell^{(m)} \;:=\; \sum_{|\beta|=m} v^\beta y^{(\beta)} \;\in\; R_m,
+\qquad
+\exp(v\cdot y) \;:=\; \sum_{m=0}^\infty \ell^{(m)} \;\in\; \widehat{R}:=\C[[y_1,\dots,y_n]]_{\dpow}.
+\]
+Direct inspection yields the identities
+\[
+x^\gamma\circ\ell^{(m)} = v^\gamma\ell^{(m-|\gamma|)}\quad (m\ge|\gamma|),
+\qquad
+u\circ\ell^{(m)} = \langle u,\ell^{(r)}\rangle\,\ell^{(m-r)}\quad (u\in S_r,\; m\ge r),
+\]
+and for every $g(x)\in S$, $g(x)\circ\exp(v\cdot y)=g(v)\exp(v\cdot y)$.
+
+For any nonzero $F\in R_{\le j}$, $I=\Ann_S(F):=\{h\in S:h\circ F=0\}$ is an $\mm$-primary Gorenstein ideal with quotient $A(F):=S/I$ of length $\dim_\C(S\circ F)$, and by Macaulay's inverse-system correspondence \cite[Lemma~2.12]{IK99}, $\Ann_S(F)=\Ann_S(\widetilde{F})$ iff $S\circ F=S\circ\widetilde{F}$. For homogeneous $F\in R_j$ and $0\le r\le j$, the $r$-th \emph{catalecticant map} is $\Cat_r(F):S_r\to R_{j-r}$, $h\mapsto h\circ F$; its transpose is $\Cat_{j-r}(F)$, and for $j=2k$, $\Cat_k(F)$ is a symmetric $M\times M$ matrix ($M=\binom{n-1+k}{k}$).
+
+\subsection{Gorenstein cotangent duality and constant-rank flatness}
+
+We recall two foundational tools in the form needed below (compare \cite[Ch.~2]{IK99}, \cite{Jel19,Sza23}).
+
+\begin{proposition}[Unfiltered and graded Gorenstein cotangent duality]\label{prop:duality}
+Let $F\in R_{\le j}$ be a nonzero dual polynomial, $I=\Ann_S(F)$, $A=S/I$ of length $d=\dim_\C(S\circ F)$, and $Z=\Spec A\subset\A^n$.
+\begin{enumerate}
+\item \emph{(Unfiltered.)} There is a canonical $\C$-linear isomorphism $T_{[Z]}\Hilb_d(\A^n)\cong\Hom_S(I,A)\cong(I/I^2)^\vee$, and hence $\dim_\C T_{[Z]}\Hilb_d(\A^n)=\ell(S/I^2)-d$.
+\item \emph{(Graded.)} Suppose $F\in R_j$ is homogeneous of degree $j$. Then $A$ is standard-graded with $I_r^\perp=S_{j-r}\circ F\cong A_{j-r}$, and for every integer $m\ge 1$ (writing $k:=j-m\le j-1$), one has $I_m^\perp\subseteq R_1\cdot I_{m-1}^\perp\subseteq (I^2)_m^\perp$ and canonical isomorphisms
+\[
+\Hom_S(I,A)_{j-m} \;\cong\; \frac{(I^2)_m^\perp}{I_m^\perp},
+\qquad
+(T^1_A)_{j-m} \;=\; \frac{\Hom_S(I,A)_{j-m}}{\im(\Der_\C(S,A)_{j-m})} \;\cong\; \frac{(I^2)_m^\perp}{R_1\cdot I_{m-1}^\perp},
+\]
+while $(T^1_A)_{\ge j}=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $A$ is Artinian Gorenstein, the pairing $(a,b)\mapsto\langle ab,F\rangle$ identifies $A\xrightarrow{\sim}\Hom_\C(A,\C)$ as $A$-modules. By Hom-tensor adjunction,
+\[
+T_{[Z]}\Hilb_d(\A^n) \;\cong\; \Hom_S(I,A) \;\cong\; \Hom_A\bigl(I/I^2,\Hom_\C(A,\C)\bigr) \;\cong\; \Hom_\C(I/I^2,\C),
+\]
+which has dimension $\ell(S/I^2)-d$.
+
+(2) Under $A\xrightarrow{\sim}\Hom_\C(A,\C)[-j]$, $\varphi\in\Hom_S(I,A)_{j-m}$ corresponds to $\lambda\in(I_m/(I^2)_m)^\vee\cong (I^2)_m^\perp/I_m^\perp$ via $\lambda(s h)=\langle s\cdot\varphi(h),F\rangle$. A derivation $D=\sum_{i=1}^n a_i\partial_{x_i}$ of degree $j-m$ has $a_i\in A_{j-m+1}\cong I_{m-1}^\perp$; letting $G_i\in I_{m-1}^\perp$ correspond to $a_i$, we obtain for $h\in I_m$
+\[
+\langle D(h),F\rangle \;=\; \sum_{i=1}^n\langle (\partial_{x_i}h)a_i,F\rangle \;=\; \sum_{i=1}^n\langle\partial_{x_i}h,G_i\rangle \;=\; \Bigl\langle h,\,\sum_{i=1}^n y_i\cdot G_i\Bigr\rangle.
+\]
+Hence the image of $\Der_\C(S,A)_{j-m}$ is $(R_1\cdot I_{m-1}^\perp+I_m^\perp)/I_m^\perp$. By Euler's identity in characteristic $0$, $h\in(R_1\cdot I_{m-1}^\perp)^\perp$ implies $\partial_{x_i}h\in I_{m-1}$ for all $i$, so $mh=\sum x_i\partial_{x_i}h\in I_m$, proving $I_m^\perp\subseteq R_1\cdot I_{m-1}^\perp$; Leibniz's rule on $I^2$ gives $R_1\cdot I_{m-1}^\perp\subseteq (I^2)_m^\perp$. For $k\ge j$, $I_{\ge 1}$ maps into $A_{\ge j+1}=0$, so $(T^1_A)_k=0$.
+\end{proof}
+
+\begin{proposition}[Constant-rank flatness for dual families]\label{prop:flatness}
+Let $B$ be a reduced algebraic variety over $\C$ and let $F_b\in R_{\le D}$ ($b\in B$) be a regular family of dual polynomials. If $\dim_\C(S\circ F_b)=d$ is constant for all $b\in B$, then the fiberwise ideals $\Ann_S(F_b)$ glue to a flat family $\ZZ\subset\A^n\times B\to B$ of Artinian Gorenstein subschemes of length $d$, inducing a morphism $B\to\Hilb_d^{\Gor}(\A^n)$.
+\end{proposition}
+
+\begin{proof}
+Since $\mm^{D+1}\subseteq\Ann_S(F_b)$ for all $b\in B$, contraction defines a morphism of trivial bundles $\MM:S_{\le D}\otimes_\C\OO_B\to R_{\le D}\otimes_\C\OO_B$ of constant fiberwise rank $d$. As $B$ is reduced, $\im(\MM)$ and $\II_{\le D}:=\ker(\MM)$ are locally free $\OO_B$-subbundles of ranks $d$ and $\dim S_{\le D}-d$. Setting $\II:=\II_{\le D}\oplus(\mm^{D+1}\otimes\OO_B)$, the quotient $(S\otimes_\C\OO_B)/\II\cong\im(\MM)$ is locally free of rank $d$ over $\OO_B$, hence flat over $B$, with fiber $S/\Ann_S(F_b)$ at every $b\in B$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}: pointwise tangent excess, quartic \texorpdfstring{$T^1$}{T\^{}1}, and the Veronese nullcone}\label{sec:thmA}
+
+\subsection{Constant length, exact dimension of \texorpdfstring{$\LL_{n,2k}$}{L\_(n,2k)}, and pointwise tangent excess}
+
+Fix $n\ge 2$, even $j=2k\ge 4$, and any $F=F_{2k}+F_{<2k}\in U_{n,2k}$ (so $\det\Cat_k(F_{2k})\neq 0$).
+
+\emph{Step 1 (Catalecticant non-degeneracy across all degrees).} For every $0\le r\le k$, $\Cat_r(F_{2k}):S_r\to R_{2k-r}$ is injective: if $h\circ F_{2k}=0$, then $S_{k-r}h\subseteq\ker\Cat_k(F_{2k})=0$, so $h=0$. Dualizing, $\Cat_{2k-r}(F_{2k}):S_{2k-r}\to R_r$ is surjective for all $0\le r\le k$.
+
+\emph{Step 2 (Exact length and order bound $\Ann_S(F)\subseteq\mm^{k+1}$).} Put $V_m:=S_{\ge 2k-m}\circ F\subseteq R_{\le m}$ ($0\le m\le k-1$). By induction on $m$: $V_0=S_{2k}\circ F_{2k}=R_0$; for $1\le m\le k-1$, $h\circ F\equiv h\circ F_{2k}\pmod{R_{\le m-1}}$ for $h\in S_{2k-m}$, so surjectivity of $\Cat_{2k-m}(F_{2k})$ and $R_{\le m-1}=V_{m-1}\subseteq V_m$ give $V_m=R_{\le m}$. Setting $m=k-1$ yields $S_{>k}\circ F=R_{\le k-1}$. For any nonzero $h=\sum_{r\ge r_0}h_r\in S$ ($h_{r_0}\neq 0$), if $r_0\le k$ then the top homogeneous component of $h\circ F$ is $h_{r_0}\circ F_{2k}\in R_{2k-r_0}$ (degree $\ge k>k-1$), which is nonzero by Step~1. Hence $I=\Ann_S(F)\subseteq\mm^{k+1}$, and $S_{\le k}\to(S\circ F)/R_{\le k-1}$ is an isomorphism, giving $\ell(A(F))=\binom{n+k}{k}+\binom{n+k-1}{k-1}=d_{\comp}(n,2k)$.
+
+\emph{Step 3 (Exact dimension of $\LL_{n,2k}$ and universal tangent excess).} By Proposition~\ref{prop:flatness}, $U_{n,2k}\to\Hilb_d^{\Gor}(\A^n)$ is a morphism from an irreducible Zariski-open subset of $R_{\le 2k}$ of dimension $\binom{n+2k}{2k}$. Two forms $F,\widetilde{F}\in U_{n,2k}$ have the same annihilator iff $\widetilde{F}\in(S\circ F)\setminus(\mm\circ F)$, so every fiber has exact dimension $d$. Since $\A^n$-translation acts freely on punctual schemes, $\LL_{n,2k}$ is irreducible of exact dimension $\binom{n+2k}{2k}-d+n$. Finally, at every $[Z]\in\LL_{n,2k}$ (translated to $0$), $I\subseteq\mm^{k+1}$ implies $I^2\subseteq\mm^{2k+2}$, so Proposition~\ref{prop:duality}(1) and Pascal's identity give
+\[
+\begin{aligned}
+\dim_\C T_{[Z]}\Hilb_d(\A^n) \;=\; \ell(S/I^2)-d
+&\;\ge\; \ell(S/\mm^{2k+2})-d \\
+&\;=\; \binom{n+2k+1}{2k+1}-d \;=\; \dim\LL_{n,2k}+\binom{n+2k}{2k+1}-n.
+\end{aligned}
+\]
+This proves Theorem~\ref{thm:A}(1).
+
+\subsection{Exact graded \texorpdfstring{$T^1$}{T\^{}1} and \texorpdfstring{$I^2=\mm^6$}{I\^{}2 = m\^{}6} for compressed quartics (\texorpdfstring{$j=4, n\ge 3$}{j=4, n>=3})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(2)]
+Fix $j=4$ ($k=2$) and $n\ge 3$.
+
+\emph{Claim 1 (Every $F\in U_{n,4}$ is $\GG_0$-equivalent to $F_4$, and $(T^1_{A(F_4)})_{>0}=0$).}
+For homogeneous $F_4\in U_{n,4}$, $I_{\le 2}=0$, so $I_2^\perp=R_2$, $I_1^\perp=R_1$, and Proposition~\ref{prop:duality}(2) yields $(T^1_{A(F_4)})_1\cong R_3/R_3=0$, $(T^1_{A(F_4)})_2\cong R_2/(R_1\cdot R_1)=0$, and $(T^1_{A(F_4)})_{\ge 3}=0$. For arbitrary $F=F_4+F_3+F_2+F_{\le 1}\in U_{n,4}$ (compare \cite[Theorem~3.3]{ER12}), a local automorphism $\varphi_q(x_i)=x_i+q_i(x)$ ($q\in S_2^{\oplus n}$) preserves $F_4$ and maps $F_3\mapsto F_3+\Psi_2(q)$, where $\langle h,\Psi_2(q)\rangle=\sum_{i=1}^n\langle q_i\partial_{x_i}h,F_4\rangle$ ($h\in S_3$). If $h\in(\im\Psi_2)^\perp\subseteq S_3$, then $\partial_{x_i}h\in\ker\Cat_2(F_4)=0$ for all $i$, forcing $3h=\sum x_i\partial_{x_i}h=0$. Thus $\Psi_2$ is surjective and eliminates $F_3$, leaving $F'=F_4+F'_2+F'_{\le 1}$. Similarly, $\psi_c(x_i)=x_i+c_i(x)$ ($c\in S_3^{\oplus n}$) shifts $F'_2$ by a surjective map $\Psi_3:S_3^{\oplus n}\to R_2$ (as $\ker\Cat_1(F_4)=0$), leaving $F''=F_4+F''_{\le 1}$. Since $F''_{\le 1}\in R_{\le 1}=S_{\ge 3}\circ F_4$, we have $S\circ F''=S\circ F_4$, proving $A(F)\cong A(F_4)$.
+
+\emph{Claim 2 (Computer-free proof that $(I_3)^2=S_6$ and $I^2=\mm^6$ generically for all $n\ge 3$).}
+By semicontinuity on $U_{n,4}\cap R_4$, it suffices to exhibit one $F_0\in U_{n,4}\cap R_4$ with $(I_3)^2=S_6$. Set
+\[
+F_0 \;:=\; 2\sum_{i=1}^n y_i^{(4)} \;+\; \sum_{1\le i<l\le n} y_i^{(2)}y_l^{(2)} \;\in\; R_4.
+\]
+On the monomial basis of $S_2$, $\Cat_2(F_0)$ is block-diagonal: $I_n+J_n$ on $\{x_1^2,\dots,x_n^2\}$ ($\det(I_n+J_n)=n+1\neq 0$) and the identity on $\{x_i x_l:i<l\}$. Hence $\det\Cat_2(F_0)=n+1\neq 0$ and $F_0\in U_{n,4}$. Contraction gives $x_i^3\circ F_0=2y_i$, $x_i x_l^2\circ F_0=y_i$ ($i\neq l$), and $x_i x_l x_r\circ F_0=0$ ($i,l,r$ distinct), so $I_3=\Ann_3(F_0)$ contains
+\[
+\begin{aligned}
+A_{i,l} &:= x_i^3-2x_i x_l^2\quad (i\neq l), \\
+B_{i;l,r} &:= x_i x_l^2-x_i x_r^2,\qquad C_{i,l,r} := x_i x_l x_r\quad (i,l,r\text{ distinct}).
+\end{aligned}
+\]
+Every degree-$6$ monomial lies in $(I_3)^2$:
+\begin{itemize}
+\item \emph{$4,5,$ or $6$ distinct variables:} Up to permutation, $x_1 x_2 x_3 x_4 x_5 x_6=C_{1,2,3}C_{4,5,6}$, $x_1^2 x_2 x_3 x_4 x_5=C_{1,2,3}C_{1,4,5}$, $x_1^2 x_2^2 x_3 x_4=C_{1,2,3}C_{1,2,4}$, and $A_{1,2}C_{2,3,4}+2A_{2,1}C_{1,3,4}=-3 x_1^3 x_2 x_3 x_4\in(I_3)^2$.
+\item \emph{At most $3$ variables $\{x,y,z\}$ ($n\ge 3$):} The $28$ monomials split by parity modulo $2$ into $(\mathrm{even},\mathrm{even},\mathrm{even})$ and the three permutations of $(\mathrm{odd},\mathrm{odd},\mathrm{even})$.
+\begin{itemize}
+\item \emph{Parity $(\mathrm{even},\mathrm{even},\mathrm{even})$ ($10$ monomials):} $x^2 y^2 z^2=C^2\in(I_3)^2$. Modulo $(I_3)^2$, put $u_{ab}:=a^4 b^2$. The squares $B_{x;y,z}^2,B_{y;x,z}^2,B_{z;x,y}^2$ give $u_{yx}+u_{zx}\equiv u_{xy}+u_{zy}\equiv u_{xz}+u_{yz}\equiv 0$. Substituting into $A_{x,y}B_{x;y,z}$, $A_{y,x}B_{y;x,z}$, $A_{z,x}B_{z;x,y}$ yields
+\[
+u_{xy}-u_{xz}-2u_{yx}\equiv 0,\qquad u_{yx}+u_{xz}-2u_{xy}\equiv 0,\qquad -u_{yx}+u_{xy}-2u_{xz}\equiv 0.
+\]
+Summing gives $-2u_{yx}-2u_{xz}\equiv 0\implies u_{yx}\equiv -u_{xz}$; the first gives $u_{xy}\equiv -u_{xz}$; the second gives $2u_{xz}\equiv 0$, so all six $u_{ab}\equiv 0$. Then $A_{x,y}A_{x,z}=x^6-2u_{xy}-2u_{xz}+4C^2\in(I_3)^2$ yields $x^6\equiv y^6\equiv z^6\equiv 0$.
+\item \emph{Parity $(\mathrm{odd},\mathrm{odd},\mathrm{even})$ ($6$ monomials):} Modulo $(I_3)^2$, $C A_{z,x}$ and $C A_{z,y}$ give $x^3 y z^2\equiv x y^3 z^2\equiv\frac{1}{2}x y z^4$. Substituting into $B_{x;y,z}B_{y;x,z}=x^3 y^3-x^3 y z^2-x y^3 z^2+x y z^4\equiv 0$ and $A_{x,z}A_{y,z}=x^3 y^3-2x^3 y z^2-2x y^3 z^2+4x y z^4\equiv 0$ yields $x^3 y^3\equiv 0$ and $x^3 y^3+2x y z^4\equiv 0$, forcing $x y z^4\equiv x^3 y z^2\equiv x y^3 z^2\equiv x^3 y^3\equiv 0$. Finally $A_{x,z}B_{y;x,z}$ and $A_{y,z}B_{x;y,z}$ give $x^5 y\equiv x y^5\equiv 0$.
+\end{itemize}
+\end{itemize}
+Thus $(I_3)^2=S_6$, whence $\mm^6=S\cdot(I_3)^2\subseteq I^2\subseteq\mm^6$, i.e., $I^2=\mm^6$. By Proposition~\ref{prop:duality}, $(T^1_{A(F_0)})_{\le -2}=0$ and $\dim_\C T_{[Z]}\Hilb_d(\A^n)=\binom{n+5}{5}-d=\dim\LL_{n,4}+\binom{n+4}{5}-n$.
+\end{proof}
+
+\subsection{Universal Veronese nullcone of primary Yoneda obstructions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(3)]
+Fix any homogeneous $F_0\in U_{n,2k}$ ($n\ge 2, 2k\ge 4$) and any $v\in\C^n\setminus\{0\}$. By Theorem~\ref{thm:B} (proved independently in Section~\ref{sec:thmB}), the ray $\phi_v=+[(v\cdot y)^{(2k+1)}]\in\Hom_S(I,A)_{-1}=\Ext^1_S(A,A)_{-1}$ is the first-order tangent vector to an algebraic $1$-parameter flat family in $\Hilb_d(\A^n)$ through $[\Gamma(F_0)]$ (the $1$-point cleaving curve $Z_v(t)$ if $\alpha(v)\neq 0$, and the isotropic punctual line $F_0+t(v\cdot y)^{(2k+1)}$ if $\alpha(v)=0$). In particular, $\phi_v$ lifts over $\C[t]/(t^3)$, so its quadratic Yoneda obstruction $\mu_2(\phi_v,\phi_v)\in\Ext^2_S(A,A)_{-2}$ vanishes identically \cite[Theorem~3.9, Corollary~3.10]{Jel24}. Thus $\nu_{2k+1}(\PP^{n-1})\subseteq V(\im\mu_2^\vee)$.
+\end{proof}
+
+\begin{remark}\label{rem:yoneda}
+This explains directly why the primary-obstruction criterion of \cite[Theorem~3.9, Corollary~3.10, Proposition~3.11]{Jel24} can never apply to compressed even-degree Gorenstein algebras: the projective zero locus $V(\im\mu_2^\vee)\subset\PP(\Ext^1_S(A,A)_{-1})$ always contains at least the $(n-1)$-dimensional Veronese variety $\nu_{2k+1}(\PP^{n-1})$. For compressed quartics ($j=4$), exact computation (\texttt{verification/\allowbreak verify\_\allowbreak point\_\allowbreak cleaving.py}, Block~1b) confirms $\mu_2((v\cdot y)^{(5)},(v\cdot y)^{(5)})=0$ and shows that $d\mu_2|_{y_1^{(5)}}$ has exact ranks $0,12,25$ at $n=3,4,5$, matching the tangent-space drops $\dim T_{[F_0]}-\dim T_{[F_0+y_1^{(5)}]}$ ($42\to 42$, $106\to 94$, $225\to 200$).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:B}: universal point-cleaving, isotropic deformations, and resolution of Problem~XIX}\label{sec:thmB}
+
+\noindent\emph{(As noted in Section~\ref{sec:intro}, an independent point-detaching construction for generic homogeneous forms $F\in R_{2k}$ along a coordinate axis was posted concurrently in \cite{snt26}; the proof below applies uniformly to every homogeneous or inhomogeneous $F_0\in U_{n,2k}$ via the trace identity of Section~\ref{sec:trace} and yields the exact dimension of $\CC^{(1)}_{n,2k}$ together with the isotropic-catalecticant theorem of Section~\ref{sec:iso}.)}
+
+\medskip
+Fix $n\ge 2$, even $j=2k\ge 4$ (Parts~1 and~3 hold verbatim for $j=2$), and \emph{any} $F_0=F_{2k}+F_{<2k}\in U_{n,2k}$. Write $C:=\Cat_k(F_{2k}):S_k\xrightarrow{\sim} R_k$ and $Q:=C^{-1}:R_k\xrightarrow{\sim} S_k$, with entries $Q_{\gamma,\delta}$ ($|\gamma|=|\delta|=k$) in the dual monomial bases.
+
+\subsection{Non-vanishing of the isotropic form \texorpdfstring{$\alpha(v)$}{alpha(v)} for every \texorpdfstring{$F_0\in U_{n,2k}$}{F0 in U\_(n,2k)}}\label{sec:trace}
+
+Write $\alpha(v):=\langle Q((v\cdot y)^{(k)}),(v\cdot y)^{(k)}\rangle$ explicitly in coordinates:
+\[
+\alpha(v) \;=\; \sum_{|\gamma|=|\delta|=k} Q_{\gamma,\delta} v^{\gamma+\delta} \;=\; \sum_{|\mu|=2k} a_\mu v^\mu,
+\qquad
+a_\mu \;:=\; \sum_{\substack{|\gamma|=|\delta|=k \\ \gamma+\delta=\mu}} Q_{\gamma,\delta}.
+\]
+Pairing $\alpha(x)=\sum_{|\mu|=2k}a_\mu x^\mu\in S_{2k}$ against $F_{2k}=\sum_{|\mu|=2k} F_\mu y^{(\mu)}\in R_{2k}$ gives the exact trace identity
+\[
+\begin{aligned}
+\langle \alpha(x),\,F_{2k}\rangle \;=\; \sum_{|\mu|=2k} a_\mu F_\mu
+&\;=\; \sum_{|\gamma|=|\delta|=k} Q_{\gamma,\delta} C_{\delta,\gamma} \\
+&\;=\; \Tr(Q\cdot C) \;=\; \Tr(I_M) \;=\; M \;=\; \binom{n-1+k}{k} \;\neq\; 0.
+\end{aligned}
+\]
+(Note that an arbitrary invertible symmetric matrix $Q\in\Sym^2(R_k^\vee)$ can vanish identically on $\nu_k(\PP^{n-1})$---e.g., $z_0 z_2-z_1^2$ for $n=2, k=2$---but its inverse can never be a catalecticant matrix precisely because of this trace identity.) Consequently, for \emph{every} $F_0\in U_{n,2k}$ without exception, $\alpha(v)$ is a nonzero homogeneous polynomial of degree $2k\ge 2$ in $n\ge 2$ variables, so both $\{\alpha(v)\neq 0\}$ and $X(F_{2k})=\{[v]\in\PP^{n-1}:\alpha(v)=0\}$ are nonempty.
+
+\subsection{Proof of Part 1: universal \texorpdfstring{$1$}{1}-point cleaving}
+
+Fix $v\in\C^n\setminus\{0\}$ with $\alpha:=\alpha(v)\neq 0$, write $\ell:=v\cdot y\in R_1$, and define $u_*:=Q(\ell^{(k)})\in S_k\setminus\{0\}$. For every $t\in\C^*$, set
+\[
+F'_t \;:=\; F_0 - \sum_{m=0}^{2k} \frac{1}{\alpha^{2k+1-m} t^{2k-m}}\,\ell^{(m)} \;\in\; R_{\le 2k}.
+\]
+Its top degree-$2k$ homogeneous part is $F'_{2k}=F_{2k}-\alpha^{-1}\ell^{(2k)}$, independent of $t$.
+
+\emph{Step 1 (Catalecticant ranks of $F'_{2k}$).} Since $u_*\circ\ell^{(m)}=\langle u_*,\ell^{(k)}\rangle\ell^{(m-k)}=\alpha\ell^{(m-k)}$ for $m\ge k$, we have $u_*\circ F'_{2k}=u_*\circ F_{2k}-\alpha^{-1}(\alpha\ell^{(k)})=\ell^{(k)}-\ell^{(k)}=0$. Because $\Cat_k(F'_{2k})=C-\alpha^{-1}\ell^{(k)}(\ell^{(k)})^T$ differs from the invertible matrix $C$ by a rank-$1$ matrix, its kernel is precisely $\C u_*$ and $\rank\Cat_k(F'_{2k})=M-1$. For any $0\le r\le k-1$, if $h\in S_r\setminus\{0\}$ satisfied $h\circ F'_{2k}=0$, then $S_{k-r}\cdot h\subseteq\ker\Cat_k(F'_{2k})=\C u_*$, impossible since $\dim_\C(S_{k-r}\cdot h)=\binom{n-1+k-r}{k-r}\ge n\ge 2>1$. Thus $\ker\Cat_r(F'_{2k})=0$, and dually $\Cat_{2k-r}(F'_{2k}):S_{2k-r}\to R_r$ is surjective, for all $0\le r\le k-1$.
+
+\emph{Step 2 (Exact length $\ell(A(F'_t))=d-1$ for every $t\in\C^*$).} The same upward induction as in Section~\ref{sec:thmA} gives $S_{>k}\circ F'_t=R_{\le k-1}$. Consider the surjection $\pi:S_{\le k}\to(S\circ F'_t)/R_{\le k-1}$. Since $u_*\circ F'_{2k}=0$, we have $\C u_*\subseteq\ker(\pi)$. Conversely, if $h=\sum_{r=0}^k h_r\in\ker(\pi)$ has minimal nonzero part $h_{r_0}$ with $r_0\le k-1$, the top part of $h\circ F'_t$ is $h_{r_0}\circ F'_{2k}\in R_{2k-r_0}$ (degree $\ge k+1>k-1$), contradicting Step~1. Hence $h=h_k\in\ker\Cat_k(F'_{2k})=\C u_*$, so $\ker(\pi)=\C u_*$ and $\ell(A(F'_t))=(\dim S_{\le k}-1)+\dim R_{\le k-1}=d-1$ for all $t\in\C^*$.
+
+\emph{Step 3 (Flat family, limit at $t=0$, and first-order tangent vector).} For every $t\in\C^*$, $t\alpha v\in\A^n\setminus\{0\}$ is disjoint from $0$. By Proposition~\ref{prop:flatness}, $Z_v(t):=\Spec A(F'_t)\sqcup\{t\alpha v\}$ forms a flat family over $\C^*$, inducing $\gamma_v:\C^*\to\Hilb_d^{\Gor}(\A^n)\hookrightarrow\Hilb_d(\PP^n)$, which extends uniquely to $\bar{\gamma}_v:\A^1\to\Hilb_d(\PP^n)$. Under the Hilbert--Chow morphism, $(d-1)[0]+[t\alpha v]\to d[0]$, so $Z_0:=\bar{\gamma}_v(0)$ is supported at $\{0\}\subset\A^n$ and lies in $\Hilb_d(\A^n)$.
+
+Let $\II\subset\C[t][x_1,\dots,x_n]$ be the ideal of the flat closure $\overline{\ZZ}_v\subset\A^n\times\A^1$, so $I(Z_0)=\{g(0,x):g(t,x)\in\II\}$. Form the unified dual generating series in $\C[t][[y_1,\dots,y_n]]_{\dpow}$:
+\[
+E(t,v) \;:=\; F'_t + \frac{1}{\alpha^{2k+1}t^{2k}}\exp(t\alpha\ell) \;=\; F_0 + \sum_{m=2k+1}^\infty \alpha^{m-2k-1}\,t^{m-2k}\,\ell^{(m)},
+\]
+where all terms of degree $0\le m\le 2k$ cancel identically. For any $g(t,x)\in\II$ and $t\in\C^*$, we have $g(t,x)\in\Ann_S(F'_t)\cap\mm_{t\alpha v}$, so $g(t,x)\circ F'_t=0$ and $g(t,t\alpha v)=0$. Hence in $\C[t,t^{-1}][[y]]_{\dpow}$---and therefore in $\C[t][[y]]_{\dpow}$---we have
+\[
+g(t,x)\circ E(t,v) \;=\; g(t,x)\circ F'_t + \frac{1}{\alpha^{2k+1}t^{2k}}\,g(t,t\alpha v)\exp(t\alpha\ell) \;=\; 0.
+\]
+Evaluating at $t=0$ gives $g(0,x)\circ F_0=0$, so $I(Z_0)\subseteq\Ann_S(F_0)$; equal colength $d$ forces $Z_0=\Gamma(F_0)$. Lifting $g_0\in I=\Ann_S(F_0)$ to $g(t,x)=g_0(x)+t g_1(x)+O(t^2)\in\II$ and differentiating $g(t,x)\circ E(t,v)=0$ at $t=0$ yields $(-g_1)\circ F_0=g_0\circ\ell^{(2k+1)}$, identifying $\dot{\gamma}_v(0)=+[\ell^{(2k+1)}]$ under Proposition~\ref{prop:duality}.
+
+\subsection{Proof of Part 2: Isotropic-Catalecticant Flat Deformation Theorem}\label{sec:iso}
+
+Let $G\in R_{2k+1}$ have catalecticant image $W:=S_{k+1}\circ G\subseteq R_k$ totally isotropic for $Q$, and set $U:=Q(W)\subseteq S_k$ and $r:=\dim_\C W=\dim_\C U$. Observe that
+\[
+\begin{aligned}
+W\text{ is }Q\text{-isotropic} &\;\Longleftrightarrow\; \langle U,W\rangle=0 \\
+&\;\Longleftrightarrow\; \forall u\in U,\,\forall h\in S_{k+1},\;\langle h,u\circ G\rangle=\langle u,h\circ G\rangle=0 \\
+&\;\Longleftrightarrow\; U\subseteq\Ann_k(G).
+\end{aligned}
+\]
+Set $F_t:=F_0+t G\in R_{\le 2k+1}$. At $t=0$, $\dim_\C(S\circ F_0)=d$. For any fixed $t\in\C^*$:
+\begin{enumerate}
+\item $S_{\ge k+2}\circ F_t\subseteq R_{\le k-1}$, and $S_{k+1}\circ F_t\subseteq W+R_{\le k-1}$, so $S_{>k}\circ F_t\subseteq W\oplus R_{\le k-1}$.
+\item For each $u\in U=Q(W)$, we have $u\circ G=0$ and $u\circ F_{2k}\in W=S_{k+1}\circ G$. Choosing $h_u\in S_{k+1}$ with $t(h_u\circ G)=-(u\circ F_{2k})$ gives $(u+h_u)\circ F_t = u\circ F_{<2k}+h_u\circ F_0\in R_{\le k-1}$, so $u\circ F_t\in (S_{k+1}\circ F_t)+R_{\le k-1}\subseteq W\oplus R_{\le k-1}$.
+\item Choosing a complement $S_{\le k}=U\oplus E$ ($\dim E=\binom{n+k}{k}-r$) yields $S\circ F_t\subseteq (E\circ F_t)+(W\oplus R_{\le k-1})$, so $\dim_\C(S\circ F_t)\le(\binom{n+k}{k}-r)+r+\binom{n+k-1}{k-1}=d$.
+\end{enumerate}
+By lower semicontinuity of matrix rank, $\ell(A(F_t))\ge d$ on a Zariski-open neighborhood $0\in\Omega\subseteq\A^1$, forcing constant length $d$ on $\Omega$. By Proposition~\ref{prop:flatness}, $t\mapsto[\Gamma(F_t)]$ is a flat punctual family through $[\Gamma(F_0)]$ with tangent vector $+[G]$. When $F_0\in R_{2k}$ is homogeneous, $\G_m$-scaling $y_i\mapsto\lambda y_i$ sends $F_0+t G\mapsto\lambda^{2k}(F_0+\lambda t G)$, so $\Omega=\A^1$. When $G=(v\cdot y)^{(2k+1)}$, $W(G)=\C(v\cdot y)^{(k)}$ is $Q$-isotropic iff $\alpha(v)=0$, matching the $\alpha\to 0$ truncation of $E(t,v)$.
+
+\subsection{Proof of Part 3: exact dimension \texorpdfstring{$\dim\CC^{(1)}_{n,2k}=\dim\LL_{n,2k}+n$}{dim C(1) = dim L + n} and resolution of Problem~XIX}
+
+Consider the nonempty Zariski-open irreducible parameter variety
+\[
+\UU_1 \;:=\; \bigl\{(F_0,q,p_0)\in U_{n,2k}\times(\C^n\setminus\{0\})\times\A^n \;:\; \alpha_{F_0}(q)\neq 0\bigr\},
+\]
+of dimension $\binom{n+2k}{2k}+2n$. Substituting $q:=t\alpha v$ in Part~1 simplifies $\alpha_{F_0}(q)=\alpha^{2k+1}t^{2k}$ and yields an algebraic morphism $\Psi_1:\UU_1\to\Hilb_d^{\Gor}(\A^n)$, $(F_0,q,p_0)\mapsto T_{p_0}(\Spec A(F'(F_0,q))\sqcup\{q\})$, where $T_{p_0}$ is translation by $p_0$ and $F'(F_0,q):=F_0-\alpha_{F_0}(q)^{-1}\sum_{m=0}^{2k} q^{(m)}$. Its image closure $\CC^{(1)}_{n,2k}:=\overline{\im(\Psi_1)}\subset\Hilb_d^{\Gor}(\A^n)$ is irreducible, non-elementary (its general member has support type $(d-1,1)$), and contains $\overline{\LL_{n,2k}}$ via $q\mapsto t q$, $t\to 0$.
+
+For any $[Z]=\Psi_1(F_0,q,p_0)\in\im(\Psi_1)$, since $d-1\ge n+1\ge 3>1$, both $p_0$ and $q$ are uniquely determined by $[Z]$. A tuple $(F_0^{(1)},q,p_0)$ lies in $\Psi_1^{-1}([Z])$ iff $F'^{(1)}:=F'(F_0^{(1)},q)\in(S\circ F')\setminus(\mm\circ F')$ (dimension $d-1$) and $F_0^{(1)}=F'^{(1)}+c\sum_{m=0}^{2k}q^{(m)}$ with $c=\alpha_{F_0^{(1)}}(q)^{-1}\in\C^*$. Conversely, for \emph{every} $F'^{(1)}\in(S\circ F')\setminus(\mm\circ F')$ (top part $\lambda F'_{2k}$, $\lambda\in\C^*$) and \emph{every} $c\in\C^*$, setting $F_0^{(1)}:=F'^{(1)}+c\sum_{m=0}^{2k}q^{(m)}$ and $C'=\Cat_k(F'_{2k})$ gives $\Cat_k(F_{0,2k}^{(1)})u_*=c\,\alpha_{F_0}(q)\,q^{(k)}\neq 0$. Since $\rank(\lambda C')=M-1$ and $q^{(k)}\notin\im(\lambda C')=u_*^\perp$, $\Cat_k(F_{0,2k}^{(1)})$ is invertible with $Q^{(1)}(q^{(k)})=(c\,\alpha_{F_0}(q))^{-1}u_*$, whence $\alpha_{F_0^{(1)}}(q)=c^{-1}$ and $F'(F_0^{(1)},q)=F'^{(1)}$. Thus every fiber of $\Psi_1$ has exact dimension $(d-1)+1=d$, yielding
+\[
+\dim\CC^{(1)}_{n,2k} \;=\; \dim\UU_1 - d \;=\; \binom{n+2k}{2k} + 2n - d \;=\; \dim\LL_{n,2k} + n.
+\]
+Hence every $[\Gamma]\in\LL_{n,2k}$ is cleavable and lies in a strictly larger non-elementary irreducible subvariety, completing the proof of Theorem~\ref{thm:B}. \hfill$\square$
+
+\section{Proof of Theorem~\ref{thm:C}: simultaneous cleaving, residue smoothing, and the quartic phase transition}\label{sec:thmC}
+
+\subsection{Proof of Part 1: simultaneous \texorpdfstring{$r$}{r}-point and all-\texorpdfstring{$M$}{M} power-sum cleaving}
+
+\emph{Simultaneous $r$-point cleaving.} Given $F_0=F_{2k}+F_{<2k}\in U_{n,2k}$ and distinct $q_1,\dots,q_r\in\C^n\setminus\{0\}$ with $\langle Q(q_a^{(k)}),q_b^{(k)}\rangle=\alpha_a\delta_{ab}$ ($\alpha_a\neq 0$), set $u_a:=Q(q_a^{(k)})\in S_k$ and $F'(t\mathbf{q}):=F_0-\sum_{a=1}^r\alpha_a^{-1}\sum_{m=0}^{2k} t^{-(2k-m)}q_a^{(m)}$. Then $u_1,\dots,u_r$ are linearly independent and satisfy $u_a\circ F'_{2k}=0$, while $\Cat_k(F'_{2k})=C-\sum_{a=1}^r\alpha_a^{-1}q_a^{(k)}(q_a^{(k)})^T$ has rank $\ge M-r$, so $\ker\Cat_k(F'_{2k})=\Span\{u_1,\dots,u_r\}$ of dimension $r$. Under $\ker\Cat_{r'}(F'_{2k})=0$ for all $0\le r'\le k-1$, Steps~2--3 of Section~\ref{sec:thmB} repeat verbatim: $\ell(A(F'(t\mathbf{q})))=d-r$ identically for $t\in\C^*$, and
+\[
+E(t) \;:=\; F'(t\mathbf{q}) + \sum_{a=1}^r \frac{1}{\alpha_a t^{2k}}\exp(t q_a\cdot y) \;=\; F_0 + \sum_{m=2k+1}^\infty t^{m-2k}\sum_{a=1}^r \frac{1}{\alpha_a}q_a^{(m)} \;\in\; \C[t][[y]]_{\dpow}
+\]
+certifies $\Spec A(F'(t\mathbf{q}))\sqcup\{t q_1,\dots,t q_r\}\to\Gamma(F_0)$ as $t\to 0$.
+
+\emph{All-$M$ power-sum cleaving.} If $F_0=\sum_{j=1}^M w_j^{(2k)}$ with $B=[w_1^{(k)},\dots,w_M^{(k)}]\in\GL_M(\C)$, then $\Cat_k(F_0)=BB^T$, so $Q=(B^T)^{-1}B^{-1}$ makes $w_1,\dots,w_M$ pairwise $Q$-orthonormal ($\alpha_j=1$). Choosing $c_1,\dots,c_M\in\C^*$ so that $c_1 w_1,\dots,c_M w_M$ are distinct and $G_{2k-1}:=-\sum_{j=1}^M c_j^{-1}w_j^{(2k-1)}$ is compressed, cleaving all $M$ points $q_j=c_j w_j$ cancels degree $2k$ completely, leaving $F''_t:=-\sum_{j=1}^M\sum_{m=0}^{2k-1}(c_j t)^{-(2k-m)}w_j^{(m)}\in R_{\le 2k-1}$ with top part $t^{-1}G_{2k-1}$. By the odd-degree compressed length count, $\ell(A(F''_t))=2\binom{n+k-1}{k-1}=d_{\comp}(n,2k-1)=d-M$ for all $t\in\C^*$, and $E(t)=F''_t+\sum_{j=1}^M(c_j t)^{-2k}\exp(c_j t w_j\cdot y)=F_0+O(t)$ certifies $\Spec A(F''_t)\sqcup\{c_1 t w_1,\dots,c_M t w_M\}\to\Gamma(F_0)$.
+
+\subsection{Proof of Part 2: six-line Residue-Theorem smoothing of diagonal power sums}
+
+Fix arbitrary $n\ge 1, j\ge 1$, and put $d:=n(j-1)+2=\ell(A(y_1^{(j)}+\dots+y_n^{(j)}))$. Choose distinct scalars $a_1,\dots,a_n\in\C$, set $N(u):=\prod_{i=1}^n(u-a_i)^{j-1}$ ($\deg N=d-2$), and choose a monic polynomial $P(u)=\prod_{r=1}^d(u-u_r)$ with distinct roots $u_1,\dots,u_d\in\C\setminus\{a_1,\dots,a_n\}$. For each $i=1,\dots,n$, choose $\lambda_i\in\C^*$ with
+\[
+\lambda_i^j \;=\; \frac{P(a_i)}{\prod_{l\neq i}(a_i-a_l)^{j-1}} \;\neq\; 0.
+\]
+For $t\in\C^*$, define $x(u):=\bigl(\frac{t\lambda_1}{u-a_1},\dots,\frac{t\lambda_n}{u-a_n}\bigr)$ and $p_r(t):=x(u_r)\in\A^n$ ($1\le r\le d$). Since $u\mapsto t\lambda_1/(u-a_1)$ is injective, $Z(t):=\{p_1(t),\dots,p_d(t)\}\in\RR_d(\A^n)$ consists of $d$ distinct points. Form
+\[
+E(t) \;:=\; -\sum_{r=1}^d \frac{N(u_r)}{t^j P'(u_r)}\,\exp(p_r(t)\cdot y) \;\in\; \C[t,t^{-1}][[y_1,\dots,y_n]]_{\dpow}.
+\]
+For any multi-index $\alpha\in\Z_{\ge 0}^n$ with $|\alpha|\le j$, consider the meromorphic $1$-form on $\PP^1$:
+\[
+\omega_\alpha \;:=\; \frac{x(u)^\alpha N(u)}{t^j P(u)}\,du \;=\; t^{|\alpha|-j}\Bigl(\prod_{i=1}^n \lambda_i^{\alpha_i}\Bigr)\frac{\prod_{i=1}^n(u-a_i)^{j-1-\alpha_i}}{P(u)}\,du.
+\]
+At $u=\infty$, the denominator degree exceeds the numerator degree by $2+|\alpha|\ge 2$, so $\Res_\infty\omega_\alpha=0$. At $u=u_r$, $\Res_{u_r}\omega_\alpha=\frac{p_r(t)^\alpha N(u_r)}{t^j P'(u_r)}$. At $u=a_i$, since $|\alpha|\le j$, the exponent $j-1-\alpha_i$ is $\ge 0$ unless $\alpha=j e_i$, in which case $u=a_i$ is a simple pole with $\Res_{a_i}\omega_{j e_i}=\lambda_i^j P(a_i)^{-1}\prod_{l\neq i}(a_i-a_l)^{j-1}=1$.
+
+By Cauchy's Residue Theorem on $\PP^1$, $\langle x^\alpha,E(t)\rangle=-\sum_{r=1}^d\Res_{u_r}\omega_\alpha=\sum_{i=1}^n\Res_{a_i}\omega_\alpha$ equals $1$ if $\alpha=j e_i$ and $0$ for all other $|\alpha|\le j$. For $|\alpha|>j$, the coefficient of $y^{(\alpha)}$ is $O(t^{|\alpha|-j})=O(t)$. Hence $E(t)=y_1^{(j)}+\dots+y_n^{(j)}+O(t)\in\C[t][[y]]_{\dpow}$. Every $g(t,x)$ in the ideal of the flat closure of $Z(t)$ satisfies $g(t,x)\circ E(t)=0$; setting $t=0$ gives $I(Z_0)\subseteq\Ann_S(y_1^{(j)}+\dots+y_n^{(j)})$, and equal colength $d$ forces $Z_0=\Spec A(y_1^{(j)}+\dots+y_n^{(j)})\in\RR_d(\A^n)$.
+
+\subsection{Proof of Part 3: the sharp quartic phase transition (\texorpdfstring{$j=4$}{j=4})}
+
+For quartics ($j=4, k=2$), $\frac{1}{n}\binom{n+3}{4}\le M=\binom{n+1}{2}$ holds iff $n\le 6$. By the Alexander--Hirschowitz theorem \cite{AH95} (independently certified at $n=4,5,6$ via Terracini ranks $35/35, 70/70, 126/126$ in \texttt{verification/\allowbreak verify\_\allowbreak point\_\allowbreak cleaving.py}, Block~3b), a general quartic $F_0\in R_4$ for $n\in\{2,3,4,5,6\}$ admits a power-sum decomposition $F_0=\sum_{j=1}^M w_j^{(4)}$ with $B=[w_j^{(2)}]\in\GL_M(\C)$.
+
+\emph{Case 1 ($n\in\{2,3,4,5\}$, $d\in\{9,14,20,27\}$: unconditional smoothability).} For general $(w_1,\dots,w_M)$ and $c_1,\dots,c_M\in\C^*$, $G_3=-\sum c_j^{-1}w_j^{(3)}$ is concise. All-$M$ cleaving deforms $\Gamma(F_0)$ flatly to $\Spec A(F''_t)\sqcup\{c_1 t w_1,\dots,c_M t w_M\}$, where $A(F''_t)$ is Artinian Gorenstein of length $2n+2\in\{6,8,10,12\}\le 13$, hence smoothable by Casnati--Jelisiejew--Notari \cite[Theorem~A]{CJN15} (for $n\le 4$ also \cite{CN09}). Since $\RR_d(\A^n)$ is closed and $\GG_0$-invariant, Theorem~\ref{thm:A}(2) gives $\overline{\LL_{n,4}}\subset\RR_d(\A^n)$. (Independently, Blocks~2c and~3b-bis of \texttt{verification/\allowbreak verify\_\allowbreak point\_\allowbreak cleaving.py} confirm that at $n=4$ the isotropic deformation $F_0+t(y_1^{(5)}+y_2^{(5)}+y_3^{(5)})$ drops $\dim T$ from $106$ to $80=4\cdot 20$, and $\binom{n}{2}$-point cleaving yields smooth-point residual tangent dimensions $56=4\cdot 14$ at $n=4$ and $85=5\cdot 17$ at $n=5$.)
+
+\emph{Case 2 ($n=6$, $d=35$: non-smoothable component $\EE_{6,3}\star\Sym^{21}(\A^6)$ of dimension $202$).} For any $F''=F''_3+F''_{\le 2}\in R_{\le 3}$ with $\ker\Cat_1(F''_3)=0$, the quadratic coordinate-change differential $\Psi_2:S_2^{\oplus n}\to R_2$ is surjective and eliminates $F''_2$, while $F''_{\le 1}\in S_{\ge 2}\circ F''_3$, so $A(F'')\cong A(F''_3)$ \cite{ER12}. At $n=6$, all-$21$ cleaving deforms $\Gamma(F_0)$ flatly to $\Spec A(G_3)\sqcup\{21\text{ points}\}$ where $G_3=-\sum_{j=1}^{21} c_j^{-1}w_j^{(3)}$ has length $14$. At the explicit integer witness in \texttt{verification/\allowbreak verify\_\allowbreak point\_\allowbreak cleaving.py} (Block~3b-bis, assertions \texttt{\#56}--\texttt{\#57}, certified at both $p=10007$ and $p=10009$), exact modulo-$p$ linear algebra verifies $\rank B=21/21$, Terracini rank $126/126$, $\rank\Cat_1(G_3)=6/6$, $\rank(\Sym^2(I_2)\to S_4)=120/126$ (so $(T^1_{A(G_3)})_{-1}=0$), and $\rank(S_1\cdot(I_2)^2\to S_5)=252/252$ (so $(T^1_{A(G_3)})_{\le -2}=0$). Since $(T^1_{A(G_3)})_{>0}=0$ automatically (Proposition~\ref{prop:duality}(2)), $\dim_\C T_{[A(G_3)]}\Hilb_{14}(\A^6)=76=\dim\EE_{6,3}$ \cite{CJN15}. Thus $[A(G_3)\sqcup\{21\text{ points}\}]$ is a smooth point of the non-smoothable, non-elementary component $\EE_{6,3}\star\Sym^{21}(\A^6)$ of dimension $76+126=202$, proving $\overline{\LL_{6,4}}\subset\EE_{6,3}\star\Sym^{21}(\A^6)$. (In confirmation, $15$-point cleaving leaves a length-$20$ residual scheme with tangent dimension $112=76+36<120$, assertion \texttt{\#55}.)
+
+\emph{Case 3 ($n=7, d=44$ and $n\ge 8, d\ge 54$: breaking $\dim\LL_{7,4}=293<308$ via IFT cleaving).} Define the $Q$-orthogonal cleaving incidence variety
+\[
+\begin{aligned}
+\II_r \;:=\; \Bigl\{(F_0,\mathbf{q},p_0)\in U_{n,2k}\times(\C^n\setminus\{0\})^r\times\A^n \;:\; &\Phi_{a,b}:=\langle Q_{F_0}(q_a^{(k)}),q_b^{(k)}\rangle=0\;(a<b),\\
+&\alpha_a\neq 0,\;\ker\Cat_{k-1}(F'_{2k})=0\Bigr\},
+\end{aligned}
+\]
+with $q_1,\dots,q_r$ pairwise distinct.
+
+\begin{lemma}[IFT simultaneous cleaving dimension certificate]\label{lem:ift}
+Suppose there exist $M$ integer vectors $w_1,\dots,w_M\in\Z^n$ such that:
+\begin{enumerate}
+\item $B:=[w_1^{(k)},\dots,w_M^{(k)}]\in\GL_M(\Q)$;
+\item $\{w_{r+1}^{(k-1)},\dots,w_M^{(k-1)}\}$ spans $R_{k-1}$; and
+\item at $F_0^*:=\sum_{j=1}^M w_j^{(2k)}$ and $q_a^*:=w_a$ ($1\le a\le r$), the partial Jacobian $D_{\mathbf{q}}\Phi(F_0^*,\mathbf{q}^*):(\C^n)^r\to\C^{\binom{r}{2}}$ has full row rank $\binom{r}{2}$.
+\end{enumerate}
+Then there exists an irreducible non-elementary locus $\CC^{(r)}_{n,2k}\subset\Hilb_d^{\Gor}(\A^n)$ containing $\overline{\LL_{n,2k}}$ of exact dimension
+\[
+\dim\CC^{(r)}_{n,2k} \;=\; \dim\LL_{n,2k} + r n - \binom{r}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+At $F_0^*$, $Q_{F_0^*}=(B^T)^{-1}B^{-1}$ makes $w_1,\dots,w_M$ pairwise $Q$-orthonormal ($\alpha_a=1$), so $(F_0^*,\mathbf{q}^*,0)$ satisfies $\Phi=0$. Choosing a linear form $L\in S_1$ non-vanishing on $\{w_{r+1},\dots,w_M\}$, condition~(1) shows $w_{r+1}^{(2k-r')},\dots,w_M^{(2k-r')}$ are independent ($0\le r'\le k-1$), so $h\in\ker\Cat_{r'}(F'_{2k})\implies h(w_j)=0$ for all $j>r\implies L^{k-1-r'}h$ vanishes on $\{w_{r+1},\dots,w_M\}\implies h=0$ by (2). Thus $(F_0^*,\mathbf{q}^*,0)\in\II_r$.
+
+By (3) and the Implicit Function Theorem, a unique irreducible component $\II_r^\circ\subseteq\II_r$ passes through $(F_0^*,\mathbf{q}^*,0)$, smooth there of dimension $\dim U_{n,2k}+rn+n-\binom{r}{2}$ and dominating $U_{n,2k}$. By Part~1, $\Psi:\II_r^\circ\to\Hilb_d^{\Gor}(\A^n)$ has image closure $\CC^{(r)}_{n,2k}:=\overline{\im(\Psi)}\supset\overline{\LL_{n,2k}}$. For general $[Z]=\Psi(F_0,\mathbf{q},p_0)$, since $d-r\ge 1+n+\dim R_{k-1}\ge 4>1$, $p_0$ is unique and $(q_1,\dots,q_r)$ is unique up to $r!$ permutations. Fixing the ordering, $(F_0^{(1)},\mathbf{q},p_0)\in\Psi^{-1}([Z])$ iff $F'^{(1)}\in(S\circ F')\setminus(\mm\circ F')$ (dimension $d-r$) and $F_0^{(1)}=F'^{(1)}+\sum_{a=1}^r c_a\sum_{m=0}^{2k} q_a^{(m)}$ ($c_a\in\C^*$, dimension $r$): as in Section~\ref{sec:thmB}, $\Cat_k(F_{0,2k}^{(1)})u_b=c_b\alpha_b q_b^{(k)}$ guarantees invertibility of $\Cat_k(F_{0,2k}^{(1)})$ and $\langle Q^{(1)}(q_b^{(k)}),q_a^{(k)}\rangle=c_b^{-1}\delta_{ab}$ automatically. Since this irreducible fiber variety passes through the smooth point $(F_0,\mathbf{q},p_0)$ of $\II_r^\circ$, it lies inside $\II_r^\circ$, so the general fiber has exact dimension $(d-r)+r=d$, giving $\dim\CC^{(r)}_{n,2k}=\dim\II_r^\circ-d=\dim\LL_{n,2k}+rn-\binom{r}{2}$.
+\end{proof}
+
+\noindent\emph{Computer-free universal IFT witness for quartics ($j=4, r=n$, all $n\ge 3$).} Take the $M=\binom{n+1}{2}$ integer vectors $w_i=e_i$ ($1\le i\le n$) and $w_{ij}=e_i+e_j$ ($1\le i<j\le n$) in $\Z^n$, with $r=n$ and $q_a^*=e_a$ ($1\le a\le n$):
+\begin{enumerate}
+\item Ordering the basis of $R_2$ as $\{y_1^{(2)},\dots,y_n^{(2)},y_1 y_2,\dots,y_{n-1}y_n\}$, $B=[w_1^{(2)},\dots,w_M^{(2)}]$ is unit upper-triangular ($\det B=1$) with $(e_i+e_j)^{(2)}=y_i^{(2)}+y_j^{(2)}+y_i y_j$, so row $b$ ($1\le b\le n$) of $B^{-1}$ equals $e_{y_b^{(2)}}^T-\sum_{m\neq b}e_{y_b y_m}^T$.
+\item For every $n\ge 3$, $\{e_i+e_j:i<j\}$ spans $\Q^n=R_1$ (since $(e_1+e_2)+(e_1+e_3)-(e_2+e_3)=2e_1$, and symmetrically).
+\item Since $\frac{\partial q_a^{(2)}}{\partial q_{a,l}}\big|_{q_a^*=e_a}=y_a y_l$ ($l\neq a$) and $2y_a^{(2)}$ ($l=a$), pairing with $Q_{F_0^*}q_b^{(2)}=(\text{row }b\text{ of }B^{-1})^T$ gives, for every $1\le a<b\le n$ and $1\le c,l\le n$,
+\[
+\frac{\partial\Phi_{a,b}}{\partial q_{c,l}}\Big|_{(F_0^*,\mathbf{q}^*)} \;=\;
+\begin{cases}
+-1 & \text{if }(c,l)\in\{(a,b),(b,a)\},\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+Restricting to the $\binom{n}{2}$ columns $(c,l)=(a,b)$ ($a<b$) yields $-I_{\binom{n}{2}}$ of full row rank $\binom{n}{2}$ for \emph{every} $n\ge 3$.
+\end{enumerate}
+By Lemma~\ref{lem:ift}, $\dim\CC^{(n)}_{n,4}=\dim\LL_{n,4}+\binom{n+1}{2}$ for all $n\ge 3$ without computer assistance. In particular, at $n=7$ ($d=44, \dim\LL_{7,4}=293<308=7d$), $\dim\CC^{(7)}_{7,4}=293+28=321>308$ (independently confirmed in \texttt{verification/\allowbreak verify\_\allowbreak point\_\allowbreak cleaving.py}, Block~3c, assertions \texttt{\#58}--\texttt{\#61}, including $\dim\CC^{(3)}_{7,4}=311>308$), so $\overline{\LL_{7,4}}$ lies on a non-smoothable, non-elementary component of dimension $\ge 321$. For every $n\ge 8$ ($d=\frac{(n+1)(n+4)}{2}$),
+\[
+\dim\LL_{n,4}-nd \;=\; \binom{n+4}{4}-(n+1)\frac{(n+1)(n+4)}{2}+n \;=\; \frac{(n+1)(n+4)(n^2-7n-6)}{24}+n \;>\; 0
+\]
+(giving $449-432=17>0$ at $n=8$), and $\dim\CC^{(n)}_{n,4}=\dim\LL_{n,4}+\binom{n+1}{2}>\dim\LL_{n,4}>nd$ (additionally, for sextics at $n=5, j=6$, Block~3c certifies $\dim\CC^{(5)}_{5,6}=405>390>385=5\cdot 77$). This completes the proof of Theorem~\ref{thm:C}. \hfill$\square$
+
+\section{Proof of Theorem~\ref{thm:D}: exact positive-tangent decomposition for connected sums}\label{sec:thmD}
+
+Let $X=\Spec A(F)\subset\A^{n_1}$ and $Y=\Spec A(G)\subset\A^{n_2}$ be standard-graded Artinian Gorenstein schemes of equal socle degree $j\ge 3$ and embedding dimensions $n_1,n_2\ge 2$ ($I_{X,1}=0$ in $S(x)=\C[x_1,\dots,x_{n_1}]$, $I_{Y,1}=0$ in $S(y)=\C[y_1,\dots,y_{n_2}]$). Write $S:=S(x)\otimes_\C S(y)$ with dual divided-power ring $R:=R(x)\otimes_\C R(y)$ (here temporarily reusing $x,y$ for the two disjoint blocks of polynomial variables and $R(x),R(y)$ for their divided-power duals). The connected sum $X\# Y=\Spec(S/I)$ has apolar generator $F(x)+G(y)\in R_j$ \cite{AAM12,IMS22}, \cite[Definition~6.3]{Osz26}.
+
+\subsection{Proof of Part 1: exact bigraded computation of \texorpdfstring{$(T^1_{X\# Y})_{>0}$}{(T\^{}1\_(X\#Y))\_(>0)}}
+
+Both $S$ and $R$ are bigraded by $(x\text{-degree}, y\text{-degree})$. Because $F(x)+G(y)$ is a sum of a pure $(j,0)$-form and a pure $(0,j)$-form, $I=\Ann_S(F+G)$ is bigraded in all degrees $m\le j-1$: $I_1=0$ (so $I_1^\perp=R_1(x)\oplus R_1(y)$), and for $2\le m\le j-1$,
+\[
+I_m \;=\; I_{X,m} \;\oplus\; I_{Y,m} \;\oplus\; \bigoplus_{\substack{p+q=m\\ p,q\ge 1}} S_p(x)\otimes S_q(y),
+\qquad
+I_m^\perp \;=\; I_{X,m}^\perp \;\oplus\; I_{Y,m}^\perp.
+\]
+Apply Proposition~\ref{prop:duality}(2) to compute $(T^1_{X\# Y})_k=(I^2)_{j-k}^\perp/(R_1\cdot I_{j-k-1}^\perp)$ for $k\ge 1$ ($m:=j-k\le j-1$):
+\begin{enumerate}
+\item \emph{Weights $k\ge j-2$ ($m\le 2$):} For $k\ge j$, $(T^1_{X\# Y})_k=0$ by Proposition~\ref{prop:duality}(2). For $m\in\{1,2\}$, $I_1=0$ gives $(I^2)_m=0$ and $I_{m-1}^\perp=R_{m-1}$, so $(I^2)_m^\perp=R_m=R_1\cdot I_{m-1}^\perp$, proving $(T^1_{X\# Y})_{\ge j-2}=0$.
+\item \emph{Weights $1\le k\le j-3$ ($3\le m\le j-1$):} Both $(I^2)_m$ and $R_1\cdot I_{m-1}^\perp$ split over bidegrees $(p,q)$ with $p+q=m$. Note $2\le m-1\le j-2$, so $I_{m-1}^\perp=I_{X,m-1}^\perp\oplus I_{Y,m-1}^\perp$, and since $m\ge 3$, the four bidegrees $(m,0)$, $(0,m)$, $(m-1,1)$, and $(1,m-1)$ are distinct:
+\begin{itemize}
+\item \emph{$p\ge 2, q\ge 2$:} Every monomial $x^\alpha y^\beta$ factors into a product of two elements of $\mm_x\mm_y\subseteq I$, so $(I^2)_{(p,q)}=S_p(x)\otimes S_q(y)$ and $(I^2)_{(p,q)}^\perp=0$.
+\item \emph{$(m,0)$ and $(0,m)$:} $(I^2)_{(m,0)}=(I_X^2)_m$ and $(R_1\cdot I_{m-1}^\perp)_{(m,0)}=R_1(x)\cdot I_{X,m-1}^\perp$, giving quotient $(T^1_X)_{j-m}=(T^1_X)_k$, and symmetrically $(T^1_Y)_k$ in bidegree $(0,m)$.
+\item \emph{$(m-1,1)$:} A product $uv\in I_r I_{m-r}$ ($r,m-r\ge 2$) has bidegree $(m-1,1)$ iff one factor lies in $I_{X,r}$ ($2\le r\le m-2$) and the other in $S_{m-1-r}(x)\otimes S_1(y)\subseteq\mm_x\mm_y\subseteq I$. Thus $(I^2)_{(m-1,1)}=(\mm_x I_X)_{m-1}\otimes S_1(y)$ and $(R_1\cdot I_{m-1}^\perp)_{(m-1,1)}=I_{X,m-1}^\perp\otimes R_1(y)$, giving quotient
+\[
+\frac{(\mm_x I_X)_{m-1}^\perp\otimes R_1(y)}{I_{X,m-1}^\perp\otimes R_1(y)} \;\cong\; \Bigl(\frac{I_{X,m-1}}{(\mm_x I_X)_{m-1}}\Bigr)^{\!\vee}\otimes R_1(y) \;\cong\; \Tor_1^{S(x)}(\OO_X,\C)_{m-1}^\vee\otimes R_1(y).
+\]
+\item \emph{$(1,m-1)$:} Symmetrically, $R_1(x)\otimes\Tor_1^{S(y)}(\OO_Y,\C)_{m-1}^\vee$.
+\end{itemize}
+\end{enumerate}
+Substituting $m-1=j-1-k$ yields Theorem~\ref{thm:D}(1).
+
+\subsection{Proof of Parts 2 and 3: complete classification and Oszer's boundary}
+
+By Part~1, $(T^1_{X\# Y})_{>0}=0$ iff $(T^1_X)_{>0}=(T^1_Y)_{>0}=0$ and $I_{X,\le j-2}=I_{Y,\le j-2}=0$. For $j=3$, the range $[2,j-2]$ is empty and $(T^1_{X\# Y})_{\ge 1}=0$ automatically. For $j=4$, $[2,j-2]=\{2\}$ requires $I_{X,2}=I_{Y,2}=0$ (both factors compressed quartics), which implies $(T^1_X)_{>0}=(T^1_Y)_{>0}=0$ automatically. For every $j\ge 5$, set $r:=\lfloor j/2\rfloor+1$: since $n_1\ge 2$ and $r>j-r$, $\dim S_r(x)>\dim R_{j-r}(x)$, so $I_{X,r}\neq 0$; hence the initial degree $a_X:=\min\{d\ge 2:I_{X,d}\neq 0\}$ satisfies $2\le a_X\le\lfloor j/2\rfloor+1\le j-2$, giving $\Tor_1^{S(x)}(\OO_X,\C)_{a_X}=I_{X,a_X}\neq 0$ and $(T^1_{X\# Y})_{j-1-a_X}\neq 0$ in positive weight $k=j-1-a_X\ge 1$. This proves Part~2.
+
+For Part~3, in \cite[Corollary~7.3 (\texttt{app4})]{Osz26}, $X$ and $Y$ are assumed to satisfy the hypotheses of \cite[Theorem~7.1]{Osz26} together with $(T^1_X)_{>0}=(T^1_Y)_{>0}=0$, and smoothness of $\Def^{\le 0}(X\# Y)\to\Hilb_{X\# Y}$ is invoked from vanishing of the positive tangent space of $X\# Y$. By Part~1, $(T^1_X)_{>0}=(T^1_Y)_{>0}=0$ fails to imply $(T^1_{X\# Y})_{>0}=0$ whenever $j\ge 5$ or non-compressed $j=4$:
+\begin{itemize}
+\item \emph{Harmonic quartic ($j=4$, \texttt{\#70}):} For $n_1=n_2=3$, taking $X$ annihilated by $x_1^2+x_2^2+x_3^2$ ($\dim I_{X,2}=1$) and $Y$ compressed gives $(T^1_X)_{>0}=(T^1_Y)_{>0}=0$, yet $\dim_\C(T^1_{X\# Y})_{+1}=1\cdot 3=3$.
+\item \emph{General quintics ($j=5$, Block~4a):} General quintics $X_5\subset\A^5$ ($d=42, \dim I_{X_5,3}=20$) and $X_6\subset\A^6$ ($d=56, \dim I_{X_6,3}=35$) satisfy $\TNT$, $(T^1_X)_{>0}=0$, $I=\langle I_3\rangle$, and by Gorenstein duality on the minimal free resolution $F_\bullet$, $\max\operatorname{shift}(F_2)\le(n+2)-(n-3)=5$ so $T^2(\OO_X,\C)_{<-5}=0$ (with $\beta_{2,5}=0$ certified directly). Yet Part~1 gives $\dim_\C(T^1_{X_5\# X_5})_{+1}=20\cdot 5+5\cdot 20=200$ and $\dim_\C(T^1_{X_5\# X_6})_{+1}=20\cdot 6+5\cdot 35=295$.
+\end{itemize}
+Thus \cite[Corollary~7.3]{Osz26} requires $(T^1_{X\# Y})_{>0}=0$. For $j=3$ this holds unconditionally by Part~2, leaving Oszer's main cubic results \cite[Theorem~1.1, Corollary~7.4, Corollary~7.7]{Osz26} completely unaffected. At the sole remaining degree allowed by Part~2---compressed quartics ($j=4$)---Theorem~\ref{thm:B} proves every factor is cleavable, violating the uncleavability hypothesis of \cite[Theorem~7.1]{Osz26}. Therefore Oszer's connected-sum non-reducedness criterion applies exclusively to socle degree $j=3$. \hfill$\square$
+
+\section{Open problems and computational verification}\label{sec:verif}
+
+\subsection{Open problems}
+
+\begin{enumerate}
+\item \emph{Generic reducedness of non-elementary components containing $\LL_{n,2k}$.} For $j=4, n\ge 7$ (and $j=6, n\ge 5$), Theorems~\ref{thm:A}--\ref{thm:C} place $\overline{\LL_{n,2k}}$ on a non-smoothable, non-elementary component of $\Hilb_d^{\Gor}(\A^n)$ while $\dim T_{[Z]}>\dim\LL_{n,2k}$ everywhere on $\LL_{n,2k}$. What is the generic tangent dimension along $\CC^{(r)}_{n,2k}$ (for maximal $r$), and is any component containing $\LL_{n,2k}$ generically nonreduced?
+\item \emph{Smoothability of compressed quartics at $n=6,7$.} Do $\LL_{6,4}\subset\Hilb_{35}^{\Gor}(\A^6)$ and $\LL_{7,4}\subset\Hilb_{44}^{\Gor}(\A^7)$ intersect the smoothable component $\RR_d(\A^n)$, or are general compressed quartics already non-smoothable at $n=6$ (and $n=7$)?
+\item \emph{Non-reducedness of $\Hilb_d^{\Gor}(\A^n)$ in low embedding dimensions.} Does $\Hilb_d^{\Gor}(\A^n)$ admit non-reduced points for $4\le n\le 11$ or $n=13$, or generically nonreduced irreducible components for any $(n,d)$?
+\end{enumerate}
+
+\subsection{Computational verification summary}
+
+The standalone script \texttt{verification/verify\_point\_cleaving.py} runs in exact finite-field arithmetic ($p=1000003$, $p=10007$, and dual-prime $p\in\{10007,10009\}$ for the $n=6$ all-$21$ cleaved cubic $\TNT$ certificate) and verifies \textbf{$73/73$ exact assertions} in under $4$ seconds:
+\begin{itemize}
+\item \emph{Block~1 (\texttt{\#01}--\texttt{\#17}, Theorem~\ref{thm:A}):} Exact inhomogeneous lengths and tangent excesses at $(n,j)=(3,4),(4,4),(3,6)$; symmetric quartic witness $(I_3)^2=S_6$ at $n=3,4,5$; exact Yoneda primary obstruction $\mu_2$ verifying translation kernel, Veronese nullcone, and Jacobian ranks $0,12,25$ at $y_1^{(5)}$ for $n=3,4,5$.
+\item \emph{Block~2 (\texttt{\#18}--\texttt{\#35}, Theorem~\ref{thm:B}):} Universal $1$-point cleaving (homogeneous and inhomogeneous) across $(n,2k)\in\{(2,4),(3,4),(4,4),(5,4),(3,6),(4,6),(3,8)\}$; isotropic-catalecticant flat deformations for $r=1,2,3$ powers, binary quintics, Veronese tangents ($n=4$), and $r=4$ powers ($n=5$); exact tangent drops $42\to 42$ ($n=3$), $106\to 94\to 85\to 80$ ($r=1,2,3$, $n=4$), and $225\to 200$ ($n=5$) at $j=4$.
+\item \emph{Block~3 (\texttt{\#36}--\texttt{\#64}, Theorem~\ref{thm:C}):} Exact vanishing error of the Cauchy Residue smoothing across $8$ pairs $(n,j)$; Terracini ranks $35/35, 70/70, 126/126$, simultaneous $\binom{n}{2}$-point cleaving, and all-$M$ cleaving at $n=4,5,6$; residual tangent dimensions $56,85,112$ at $n=4,5,6$; dual-prime ($p=10007,10009$) $\TNT$ + Terracini certification of the all-$21$ cleaved cubic at $n=6$ ($\dim T=76=\dim\EE_{6,3}$); and IFT cleaving Jacobian certificates at $(n,j,r)=(7,4,3),(7,4,7),(7,4,8),(8,4,8),(4,6,4),(5,6,5)$ (confirming $\dim\CC^{(7)}_{7,4}=321>308$, also proved computer-free for all $n\ge 3$ in Section~\ref{sec:thmC}).
+\item \emph{Block~4 (\texttt{\#65}--\texttt{\#73}, Theorem~\ref{thm:D}):} Full Oszer Theorem~7.1 verification for general quintics $X_5\subset\A^5$ and $X_6\subset\A^6$; exact connected-sum positive-tangent computations at $j=3$ ($0$), compressed $j=4$ ($0$), non-compressed $x_1^2$-annihilated $j=4$ ($1+3=4$), harmonic $j=4$ ($0+3=3$), compressed $j=5$ ($4$ at $2+2$; $24$ at $3+3$), and compressed $j=6$ ($8$ at $2+2$).
+\end{itemize}
+
+\section*{Contributions and edition}
+Erald Cala directed the research and takes responsibility for the manuscript. Autonomous AI researchers developed and audited the proofs and constructed the exact finite-field verification script. The verification suite and replay instructions accompany this edition in the \texttt{verification/} directory of the release archive, alongside the main paper on odd-degree compressed Gorenstein algebras. This is the companion paper of Information Composition Release 006. The manuscript is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}.
+
+\begin{thebibliography}{14}\small
+\bibitem{AAM12} H. Ananthnarayan, L. L. Avramov, and W. F. Moore, \emph{Connected sums of Gorenstein local rings}, J. Reine Angew. Math. 667 (2012), 149--176.
+\bibitem{AH95} J. Alexander and A. Hirschowitz, \emph{Polynomial interpolation in several variables}, J. Algebraic Geom. 4 (1995), no.~2, 201--222.
+\bibitem{CJN15} G. Casnati, J. Jelisiejew, and R. Notari, \emph{Irreducibility of the Gorenstein loci of Hilbert schemes via ray families}, Algebra Number Theory 9 (2015), no.~7, 1525--1570. \href{https://arxiv.org/abs/1405.7523}{arXiv:1405.7523}.
+\bibitem{CN09} G. Casnati and R. Notari, \emph{On the Gorenstein locus of some punctual Hilbert schemes}, J. Pure Appl. Algebra 213 (2009), no.~11, 2055--2074.
+\bibitem{ER12} J. Elias and M. E. Rossi, \emph{Isomorphism classes of short Gorenstein local rings via Macaulay's inverse system}, Trans. Amer. Math. Soc. 364 (2012), no.~9, 4589--4604.
+\bibitem{Iar84} A. Iarrobino, \emph{Compressed algebras: Artin algebras having given socle degrees and maximal length}, Trans. Amer. Math. Soc. 285 (1984), no.~1, 337--378.
+\bibitem{IK99} A. Iarrobino and V. Kanev, \emph{Power Sums, Gorenstein Algebras, and Determinantal Loci}, Lecture Notes in Math. 1721, Springer-Verlag, Berlin, 1999.
+\bibitem{IMS22} A. Iarrobino, C. McDaniel, and A. Seceleanu, \emph{Connected sums of graded Artinian Gorenstein algebras and Lefschetz properties}, J. Pure Appl. Algebra 226 (2022), no.~1, 106787.
+\bibitem{Jel19} J. Jelisiejew, \emph{Elementary components of Hilbert schemes of points}, J. Lond. Math. Soc. (2) 100 (2019), no.~1, 249--272. \href{https://arxiv.org/abs/1710.06124}{arXiv:1710.06124}.
+\bibitem{Jel23} J. Jelisiejew, \emph{Open problems in deformations of Artinian algebras, Hilbert schemes and around}, in \emph{Deformation of Artinian Algebras and Jordan Type}, Contemp. Math. 805, Amer. Math. Soc., Providence, RI, 2024, pp.~3--25. \href{https://arxiv.org/abs/2307.08777}{arXiv:2307.08777}.
+\bibitem{Jel24} J. Jelisiejew, \emph{Generically nonreduced components of Hilbert schemes on fourfolds}, \href{https://arxiv.org/abs/2406.19782}{arXiv:2406.19782} (2024), accepted in \emph{Rend. Semin. Mat. Univ. Politec. Torino}.
+\bibitem{Osz26} P. Oszer, \emph{Deformations of the connected sum of Gorenstein algebras}, \href{https://arxiv.org/abs/2601.03179}{arXiv:2601.03179} (2026).
+\bibitem{snt26} \texttt{sntntHb}, \emph{Negative Resolution of Problem XIX (\texttt{arXiv:2307.08777v2}): Point-Detaching Flat Deformations of Even-Degree Apolar Algebras}, Zenodo (3~December~2026). \href{https://doi.org/10.5281/zenodo.24786351}{doi:10.5281/zenodo.24786351}.
+\bibitem{Sza23} R. Szafarczyk, \emph{New elementary components of the Gorenstein locus of the Hilbert scheme of points}, Comm. Algebra 51 (2023), no.~6, 2688--2704. \href{https://arxiv.org/abs/2206.03732}{arXiv:2206.03732}.
+\end{thebibliography}
+
+\end{document}
