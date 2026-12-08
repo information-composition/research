@@ -6,6 +6,15 @@ This repository is the public archive: open preprints, complete LaTeX sources, a
 
 ## Research releases
 
+### [008 · All-cut Schmidt-rank stability](https://github.com/information-composition/research/releases/tag/release-008)
+*8 December 2026 · Quantum information theory*
+
+Answers the bounded-border-rank question of Florido-Llinás et al. (PRX Quantum, 2025). If every bipartition of a finite complex pure tensor has Schmidt rank at most r, its product border rank is bounded independently of the number and dimensions of the factors. Vanishing root-mean-square Schmidt-tail error over fair random cuts also implies uniform closeness to the simultaneous exact rank-r locus. Includes a qualitative constant-copy pure-state test and a square-root stability obstruction.
+
+- [Paper (PDF)](release-008/all_cut_schmidt_rank_stability.pdf) | [LaTeX](release-008/all_cut_schmidt_rank_stability.tex) | [Verification](release-008/verification/README.md)
+- [Partial Lean supplement](release-008/formal/README.md) (exact rank one and selected algebraic lemmas, not the full general theorem)
+- [DOI](https://doi.org/10.5281/zenodo.24980107) | [Release page](https://information-composition.com/releases/008/) | [Interactive note](https://information-composition.com/notes/every-way-to-split/)
+
 ### [007 · Quantum catalysts and classical comparison](https://github.com/information-composition/research/releases/tag/release-007)
 *8 December 2026 · Quantum information theory*
 

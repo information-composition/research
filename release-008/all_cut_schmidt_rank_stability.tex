@@ -1,0 +1,805 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={All-cut Schmidt-rank stability and bounded product decompositions},
+  pdfauthor={Erald Cala},
+  pdfsubject={Multipartite tensor ranks and quantum information},
+  pdfkeywords={Schmidt rank, CP border rank, matrix product states, stability, property testing},
+  pdflang={en}
+}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\End}{End}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Bex}{B}
+\newcommand{\CP}{R_{\rm CP}}
+\newcommand{\BR}{\underline R_{\rm CP}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Fock}{\mathcal F}
+
+\title{All-cut Schmidt-rank stability and bounded product decompositions}
+\author{Erald Cala\\Information Composition}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{center}\small Information Composition \quad\textbullet\quad Release 008\end{center}
+
+\begin{abstract}
+We prove format-independent bounds and stability for pure tensors with small Schmidt ranks across every bipartition. If every cut of a finite complex tensor has rank at most $r$, its CP border rank is at most $r^{3(r-1)}r4^{r-1}$, independently of the number and dimensions of its factors. Its ordinary CP rank is at most this number times $N(r-1)+1$ for $N$ factors. This answers the constant-border-rank question for exact matrix product states under permutations, raised by Florido-Llin\`as et al.\ in 2025. We then establish a stronger approximate statement: if the root-mean-square rank-$r$ Schmidt tail of an arbitrary fair random bipartition tends to zero, the tensor is close to a \emph{single} tensor whose ranks across all cuts are exactly at most $r$, uniformly over orders and dimensions. In particular the same border-rank bound persists under vanishing cut errors, with no increase in the product count. An ingredient of independent interest is a uniform projective-norm bound for tensors of bounded complex CP border rank. A consequence of the fair-average theorem is a perfectly complete pure-state property test using a number of copies independent of system size at each fixed rank and distance promise. The general stability modulus and resulting copy bound are qualitative; for $r\ge3$ we exhibit a square-root obstruction to quantitative simultaneous rank repair.
+\end{abstract}
+
+\section{Introduction}
+
+A pure many-body state may be inexpensive to represent as a matrix product state in a favorable ordering of its sites. Requiring the same bond-dimension bound in \emph{every} ordering is much more restrictive: in the exact open-boundary convention it is precisely the condition that every bipartition flattening has bounded matrix rank. Florido-Llin\`as, Alhambra, Trivedi, Schuch, P\'erez-Garc\'ia and Cirac \cite{FATSPC} studied when this condition forces a product-based state representation. They proved structural results under translational invariance and other conditions, and analyzed examples outside those conditions. Their Sections VIII--IX ask whether exact states under arbitrary permutations can have unbounded border product rank despite bounded Schmidt rank. The distinction between ordinary and border rank is essential: the $N$-site W state has rank $N$ but border rank two.
+
+We answer that exact question uniformly over all finite formats. Our proof gives explicit, though nonoptimal, bounds by introducing a small retained core, reconstructing all remaining directions by crossed-cut identities, and reducing to product functionals in finite commutative algebras. This is a fixed-parameter result in the cut-rank bound, not a polynomial simulation theorem in that parameter.
+
+The approximate problem asks for a common representation when each cut merely admits its own nearby low-rank fit. The nearest rank-$r$ matrix for one cut need not respect the other cuts. Compactness in any fixed format gives no uniform statement when the number of parties or their dimensions grow. We prove uniform stability of the \emph{entire intersection} of rank constraints, even when only the average squared tail of a fair random cut is small. The proof has three main steps. First we control cancellations among a bounded number of product vectors, including arbitrarily ill-conditioned sums. Next we use grouped cuts and random-color fidelity estimates to obtain uniformly bounded finite product dictionaries at each accuracy. Finally we extract limiting product profiles, retaining individually significant sites and treating the remaining diffuse fluctuations in a symmetric Fock space. An explicit linear map lifts these profiles back to the original physical factors without raising any exact cut rank.
+
+\subsection{Notation and statements}
+
+Throughout, $H_i$ are finite-dimensional complex Hilbert spaces of positive dimension, $H=\bigotimes_{i=1}^N H_i$, and $N\ge2$. Norms without subscripts are Hilbert norms (Frobenius norms for coefficient tensors); the inner product is linear in its second argument. For $A\subseteq[N]$, let $H_A=\bigotimes_{i\in A}H_i$, interpreting an empty tensor product as $\C$. The $A|A^c$ flattening of $x$ is a coefficient matrix $x_A$ using orthonormal bases; its singular values are independent of those bases. Let
+\begin{align*}
+ \V_r(H)&=\{x\in H:\rank x_A\le r\ \text{for all }A\subseteq[N]\},\\
+ e_r(x;A)&=\dist(x_A,\{\rank M\le r\})
+             =\Big(\sum_{j>r}s_j(x_A)^2\Big)^{1/2},\\
+ e_r(x)&=\max_{A\subseteq[N]} e_r(x;A),\qquad
+ \bar e_r(x)=\Big(2^{-N}\sum_{A\subseteq[N]} e_r(x;A)^2\Big)^{1/2}.
+\end{align*}
+The average is over independent fair site bits, not necessarily cuts of equal cardinality. Complements and the two trivial cuts are included.
+
+Write $\CP(x)$ for the minimum number of products in an exact sum for $x$, and $\BR(x)$ for the minimum $b$ such that $x$ lies in the Hilbert closure of sums of $b$ products. We use the complex Euclidean definition of border rank; it agrees with the usual secant-variety definition in finite format. Define
+\[
+ \Bex(r)=r^{3(r-1)}\,r\,4^{r-1},\qquad r\ge1 .
+\]
+
+\begin{theorem}[Exact all-cut bound]\label{thm:exact}
+For every $x\in\V_r(H)$,
+\[
+ \BR(x)\le \Bex(r),\qquad
+ \CP(x)\le (N(r-1)+1)\Bex(r).
+\]
+In particular $\Bex(r)$ is independent of the physical dimensions and the number of sites.
+\end{theorem}
+
+\begin{theorem}[Uniform fair-average stability]\label{thm:robust}
+For every integer $r\ge1$ there is a nondecreasing function
+$h_r:[0,1]\to[0,1]$, with $h_r(0)=0$ and
+$\lim_{t\downarrow0}h_r(t)=0$, such that uniformly over all formats,
+\[
+ \bar e_r(x)\ \le\ e_r(x)\ \le\ \dist(x,\V_r(H))
+                       \ \le\ h_r(\bar e_r(x)),\qquad \nn{x}\le1 .
+\]
+The middle distance can be achieved by a tensor of norm at most one.
+\end{theorem}
+
+Consequently, for every target $\eta>0$, there is an input tolerance depending only on $r,\eta$ such that one sum of at most $\Bex(r)$ physical products approximates $x$ within $\eta$ whenever $\bar e_r(x)$ is at most this tolerance. There is no requirement that the same sum approximate the individual matrix fits used to define the cut errors. Its coefficients may become large. For a normalized input, if a nearby exact-cut tensor should also be normalized, radial normalization increases its Hilbert error by at most a factor of two. This statement includes the worst-cut hypothesis $e_r(x)\to0$ as a special case.
+
+For exact matrix product states of open-boundary bond dimension $r$, taking each ordering and its prefix cuts is equivalent to membership in $\V_r$. Conversely, an ordering with a bounded rank across every prefix has such a matrix product representation by successive matrix factorization. Under the periodic trace convention bond dimension $D$ gives the bound $r\le D^2$ on each prefix cut. Definitions 1 and 2 of \cite{FATSPC} distinguish cutwise approximation from approximating a state by an MPS in each ordering. A uniformly good approximation of open-boundary bond dimension $r$ in each ordering implies a uniformly small $e_r(x)$: select an ordering with the desired cut as a prefix. We do not need a converse with the same finite tolerance.
+
+\subsection{Relation to earlier work}
+
+The exact reconstruction in Section~\ref{sec:exact} uses invertible minors, a method with a close predecessor in Draisma and Kuttler \cite[Lemma 5.7, Remark 5.8 and Example 5.9]{DK}. Their work concerns uniform equations for tensor-rank loci. Our use of \emph{all crossed cuts of the same tensor} forces commutation between different physical sites; an alternating form then bounds the number of internally noncommuting sites. For $r=2$, much sharper border-rank information already follows from the Garcia--Stillman--Sturmfels equations, as established by Raicu \cite[Corollary 4.2]{Raicu}. We address arbitrary fixed $r$. For symmetric qubit tensors a sharper special-case connection between symmetric border rank and the mapped balanced Schmidt rank follows from binary catalecticants; see Marconi and Imai \cite[Result 3]{MI}. The present result does not require symmetry.
+
+There is also an algebraic-complexity interpretation. Identify a polynomial of bounded individual degrees with its coefficient tensor. Maximum bipartition coefficient rank is the width of the corresponding any-order read-once oblivious algebraic branching program. Our result gives a commuting finite-algebra representation and a diagonal border model of bounded width at fixed cut-rank parameter. Related comparisons and the substantially stronger polynomial-width simulation questions are discussed in \cite{RT,BT}. We make no polynomial-width, general hitting-set, or complexity-class claim.
+
+For the analytic part we use classical Kergin interpolation \cite{Micchelli} and the recent random-color product-fidelity estimates of Bao, Helsen and Nguyen \cite{BHN}. We state and prove the needed uniform conditioning and compactness arguments. The crossing-rank inequality of Cadney, Huber, Linden and Winter \cite{CHLW} and classical Hilbert norm duality enter the average-cut step. We use the standard bipartite rank test, as analyzed in \cite{LL}, to deduce a copy-complexity consequence; our application concerns the intersection of \emph{all} cut constraints, not the tree tensor network or fixed-order MPS property itself.
+
+\section{The exact all-cut theorem}\label{sec:exact}
+
+We prove Theorem~\ref{thm:exact}. Let $x\ne0$, and for this proof use $r$ for its largest cut rank. The zero tensor is automatic. A statement with a larger bound follows because $\Bex(r)$ and $(N(r-1)+1)\Bex(r)$ are nondecreasing in positive integer $r$.
+
+\begin{lemma}[Small retained core]\label{lem:core}
+If $U$ is an $r$-dimensional subspace of $\bigotimes_{i\in S}H_i$, then at most $r-1$ retained factors are needed so that contraction by fixed single-site covectors on all other factors is injective on $U$.
+\end{lemma}
+\begin{proof}
+For $J\subseteq S$ and fixed covectors $z=(z_i)_{i\notin J}$, let $D_J(z)\subseteq U^*$ be spanned by product evaluations with these outside covectors fixed and arbitrary covectors on $J$. Its generic dimension $d_J$ is the maximal rank of a finite evaluation matrix: product evaluations on $J$ can be restricted to product coordinate covectors. We have $d_\varnothing=1$ and $d_S=r$.
+
+Suppose $d_J<r$ and $d_{J\cup\{i\}}=d_J$ for every $i\notin J$. The parameter tuples at which $D_J$ has dimension $d_J$ include a nonempty polynomial open set. For two tuples in this set differing only in the $i$-th covector, the two subspaces are equal: both are contained in the same $D_{J\cup\{i\}}$, whose dimension is at most $d_J$. Fix one generic tuple $z^0$. For generic $z$, all intermediate tuples obtained by successively replacing the coordinate blocks of $z^0$ with those of $z$ have dimension $d_J$. Indeed, choose a nonzero maximal minor at $z^0$; each of these finitely many nonvanishing conditions is polynomial in $z$ and is satisfied at $z=z^0$. The preceding equalities imply $D_J(z)=D_J(z^0)$ for all such $z$. Polynomial dependence then shows that every product evaluation belongs to this fixed subspace, including nongeneric choices. Product evaluations span $U^*$, a contradiction. Hence if $d_J<r$ some additional site strictly increases $d_J$. After at most $r-1$ increases it equals $r$, which is precisely the asserted injectivity.
+\end{proof}
+
+Project each physical factor onto the one-site support of $x$, of dimension at most $r$. The tensor lies in the product of these supports; neither ordinary nor border rank changes, since the inclusions have linear left inverses. Choose a cut of rank $r$ and express $x=\sum_{a=1}^r u_a\otimes v_a$ across it, with each family independent. Applying Lemma~\ref{lem:core} separately gives disjoint retained sets $I,J$, each of size at most $r-1$, and fixed baseline covectors $b_i$ on the other sites $L=[N]\setminus(I\cup J)$. Contracting with the baselines leaves a rank-$r$ matrix between the two retained cores. Select $r$ rows and $r$ columns in product coordinate bases with invertible minor $M_0$.
+
+Let $x_{ab}(z)$ denote evaluation at (arbitrary) product coordinate core labels $a,b$ and covectors $z_i$ on $L$. Let $M(z)$ be the selected $r\times r$ submatrix, so that $M(b_L)=M_0$. Split $L=P\sqcup Q$. In the original flattening $(I\cup P)|(J\cup Q)$ the baseline minor is still invertible and the rank is at most $r$. Enlarging this minor by a row and column evaluated at any desired covectors retains rank at most $r$. The ordinary Schur-complement identity thus gives
+\begin{equation}\label{eq:pivot}
+ x_{ab}(z_P,z_Q)=x_{a,\bullet}(z_P,b_Q)M_0^{-1}
+                           x_{\bullet,b}(b_P,z_Q).
+\end{equation}
+Here bullets denote the selected core labels. In particular
+$M(z)=M(z_P,b_Q)M_0^{-1}M(b_P,z_Q)$.
+Applying \eqref{eq:pivot} with $P$ empty and with $Q$ empty yields
+\[
+ x_{ab}(z)=x_{a,\bullet}(b_L)M_0^{-1}M(z)M_0^{-1}
+                             x_{\bullet,b}(b_L).
+\]
+Define the linear matrix maps
+$S_i(z_i)=M(b_{L\setminus\{i\}},z_i)M_0^{-1}$.
+Their baseline values are identities. Repeated splitting in \eqref{eq:pivot} shows
+\begin{equation}\label{eq:comm}
+ M(z)M_0^{-1}=\prod_{i\in L} S_i(z_i)
+   \quad\text{in any ordering}.
+\end{equation}
+Keeping only two sites nonbaseline shows every matrix from site $i$ commutes with every matrix from a distinct site $j$. Matrices contributed by the \emph{same} site need not commute.
+
+Call a site exceptional if some $X_i,Y_i$ in its linear image have nonzero commutator. There are at most $r-1$ exceptional sites. To prove this, choose such a pair at each exceptional site, and choose a common vector $v\in\C^r$ and covector $\lambda$ such that $\lambda[X_i,Y_i]v\ne0$ for every selected pair. These are finitely many nonzero polynomial conditions, simultaneously satisfiable over $\C$. If there are no exceptional sites the claim is immediate. The alternating form
+\[
+ \omega(X,Y)=\lambda[X,Y]v
+\]
+on $\End(\C^r)$ factors through $X\mapsto(Xv,\lambda X)\in
+\C^r\oplus(\C^r)^*$. The image lies in the hyperplane
+$\lambda(Xv)=(\lambda X)v$ of dimension $2r-1$; the alternating rank is even, hence at most $2r-2$. Distinct selected pairs are orthogonal for this form by \eqref{eq:comm}; each pair gives a nondegenerate two-dimensional block. This proves the count.
+
+Expand the two retained cores and all exceptional sites in ordinary local coordinate bases. There are at most $r^{3(r-1)}$ product-labeled summands. In each summand the remaining sites generate a commutative unital matrix algebra $\mathcal D$. Their matrices commute with the fixed evaluations at exceptional sites, which can be absorbed into the left boundary. For its fixed right boundary $w$ (if zero, discard the summand), the cyclic algebra
+\[
+ A=\mathcal D/\{D:Dw=0\}
+\]
+has dimension $\dim\mathcal Dw\le r$. The kernel used here is an ideal by commutativity. Thus the nonfixed factors of the summand have the form
+\begin{equation}\label{eq:localfunction}
+ \Lambda\big(L_1(z_1)\cdots L_m(z_m)\big),
+\end{equation}
+where $A$ is a commutative algebra of dimension at most $r$, the $L_i$ are linear maps into it, and $\Lambda:A\to\C$ is linear.
+
+A finite-dimensional commutative complex algebra splits into a direct product of local algebras. Recall that this follows, for example, by simultaneously decomposing the commuting regular multiplication operators into their joint generalized-eigenspaces: the invariant summands are ideals, products between distinct summands vanish, and the components of the identity give their units. The factors have residue field $\C$ and nilpotent maximal ideal. In a local factor of dimension $s$, the maximal ideal has dimension at most $s-1$ and its $s$-th power is zero (equivalently, regular multiplication by elements of the ideal is simultaneously strictly triangular). Consider one such factor and put $\ell=s-1$. Choose generators $y_1,\ldots,y_e$ of its maximal ideal with $e\le s-1$, and choose linearly in each $L_i(z_i)$ a polynomial representative $p_i(y;z_i)$ of total $y$-degree at most $\ell$. For instance a basis of the maximal ideal suffices. The vector space of polynomials of degree at most $\ell$ in $e$ variables has dimension
+\[
+ d=\binom{e+\ell}{e}\le 4^{s-1}.
+\]
+Choose $d$ points $q_j\in\C^e$ whose evaluations form a basis of its dual (evaluations span the dual over an infinite field). Inverting this fixed evaluation matrix gives Laurent polynomials $a_j(t)$ in $t^{-1}$, of pole order at most $\ell$, satisfying
+\[
+ \sum_{j=1}^d a_j(t)(tq_j)^\alpha=\Lambda(y^\alpha)
+                 \quad\text{for }|\alpha|\le\ell .
+\]
+For $|\alpha|>\ell$ the left side vanishes at $t=0$ and $y^\alpha=0$ in the algebra. Therefore
+\[
+ P(t)=\sum_{j=1}^d a_j(t)\prod_{i=1}^{m}p_i(tq_j;z_i)
+\]
+is a tensor-valued polynomial (all negative powers cancel), of degree at most $m\ell$, whose value at zero is \eqref{eq:localfunction}. At every $t\ne0$ it is a sum of $d$ physical products. This proves the border bound $d$ for the factor; interpolating at $m\ell+1$ distinct nonzero scalars yields an exact sum of at most $(m\ell+1)d$ products at zero. Constant and empty cases have their usual scalar interpretation. There are at most $r$ local factors, and $m\le N,\ell\le r-1$. Summing and multiplying by the number of earlier core labels proves Theorem~\ref{thm:exact}. A single degeneration parameter may be used for all summands.
+
+\section{Uniform projective-norm control}\label{sec:nuclear}
+
+For a complex Hilbert tensor let $\nn{x}_{\pi}$ be the least absolute coefficient sum of a representation by unit physical products. Its dual $\nn{W}_{\mathrm{inj}}$ is the largest absolute overlap with a unit product. This \emph{norm} is not the number of atoms in a norm-optimal representation \cite{FL}. We prove:
+
+\begin{theorem}[Bounded complex nuclear norm]\label{thm:nuclear}
+For each integer $b\ge1$ there is a finite constant $C_b$, independent of every local dimension and tensor order, such that
+\[
+ \nn{x}_{\pi}\le C_b\nn{x}\qquad\text{if }\BR(x)\le b .
+\]
+\end{theorem}
+
+Thus a unit bounded-border-rank tensor has injective norm at least $1/C_b$, and is within $\eta>0$ of a sum of at most $\lceil C_b^2/\eta^2\rceil$ unit products with coefficient sum at most $C_b$. Indeed $\nn{x}^2\le\nn{x}_{\pi}\nn{x}_{\mathrm{inj}}$, and empirical averaging of a norm-attaining decomposition gives the latter statement in the Hilbert norm. The proof must control potentially arbitrarily large cancellations in the original short product representation.
+\subsection{Interpolation in a cluster of products}
+
+Fix unit reference factors $e_i$, put $V_i=e_i^\perp$ and $V=\bigoplus_i V_i$, and define
+\[
+ \Phi(u)=\bigotimes_i(e_i+u_i),\qquad u=(u_i)\in V.
+\]
+The physical Hilbert tensor space has an orthogonal decomposition by excitation supports: an excitation at site $i$ means occupying $V_i$ instead of $\C e_i$. Let $x_d$ denote the component of degree $d$ (exactly $d$ excited sites). Its normalized squarefree symmetric embedding
+$J_d x_d\in\Sym^d V$ is obtained by taking each distinct-site tensor coefficient over the $d!$ permutations of its ordered slots, with multiplier $1/\sqrt{d!}$. Distinct support sectors are orthogonal, so $J_d$ is an isometry. Its image is the symmetric subspace with no repeated site label. The convention for $d=0$ is the scalar identity. In particular
+\begin{equation}\label{eq:pair}
+ \ip{W}{\Phi(u)}
+  =\sum_{d\ge0}\frac{1}{\sqrt{d!}}\ip{J_d W_d}{u^{\otimes d}} .
+\end{equation}
+
+We recall the precise interpolation tool. If $f$ is a polynomial which is multi-affine in the \emph{site blocks} $u_i$, and $a_0,\ldots,a_{m-1}$ are nodes in $V$, define
+\begin{align*}
+ I_k(v_0,\ldots,v_k;w_1,\ldots,w_k)
+ &=\int_{\Delta_k}
+   D^k f\Big(\sum_{j=0}^k t_jv_j\Big)(w_1,\ldots,w_k)\,dt,\\
+ p(u)&=\sum_{k=0}^{m-1}
+ I_k(a_0,\ldots,a_k;u-a_0,\ldots,u-a_{k-1}).
+\end{align*}
+Here $\Delta_k$ is the real standard barycentric simplex, with volume $1/k!$ in the $t_1,\ldots,t_k$ coordinates. At $k=0$ the first expression is evaluation of $f$. This is the usual Kergin interpolation formula \cite{Micchelli}. To see the interpolation identity directly, replacing the last vertex $v_k$ by $u$ changes $I_k$ by the $(k+1)$-simplex integral with the additional vertex $u$ and argument $u-v_k$. The fundamental theorem of calculus on the moving vertex gives a factor equal to its barycentric weight, which is the Jacobian for splitting that weight into the two new weights. Iterating this identity starting from $f(u)-f(a_0)$ gives
+\[
+ f(u)-p(u)=I_m(a_0,\ldots,a_{m-1},u;
+                         u-a_0,\ldots,u-a_{m-1}).
+\]
+At any node the right side has a zero argument. Thus $p(a_j)=f(a_j)$, without any assumption of separation or distinctness of the nodes.
+
+Derivatives of a site-multi-affine polynomial vanish whenever two arguments belong to the same site space. Expanding the factors $u-a_j$ and symmetrizing their remaining variable slots therefore leaves the interpolation polynomial site-multi-affine. Write $G_\ell$ for its symmetric ordered multilinear coefficient form of degree $\ell$: $p(u)=\sum_{\ell=0}^{m-1}G_\ell(u,\ldots,u)$. If all nodes have norm at most $L$ and $D^k f$ has multilinear coefficient norm at most $A_k$ throughout the ball of radius $L$, then
+\begin{equation}\label{eq:kergin}
+ \nn{G_\ell}_* \le
+ \sum_{k=\ell}^{m-1}\frac{\binom{k}{\ell}L^{k-\ell}}{k!}A_k .
+\end{equation}
+Here $*$ can designate either the Hilbert--Schmidt coefficient norm or the ordered injective multilinear norm. For either norm, contraction of a slot by a fixed vector of norm at most $L$ costs at most $L$, and symmetrizing costs nothing. The factor $1/k!$ is the simplex volume. Multi-affinity also gives a unique physical excitation vector $P$ of degrees at most $m-1$ with $p(u)=\ip{P}{\Phi(u)}$. In particular
+\begin{equation}\label{eq:coeffnorm}
+ \ip{P_\ell}{x_\ell}=\sqrt{\ell!}\,G_\ell(J_\ell x_\ell).
+\end{equation}
+An unordered distinct-site monomial of coefficient $a$ has $\ell!$ ordered coefficients $a/\ell!$ in $G_\ell$, while the physical embedding divides its tensor coefficient by $\sqrt{\ell!}$. This verifies the normalization, with the convention that $G_\ell$ acts as a linear form on ordered tensor coordinates.
+
+\begin{lemma}[Hilbert tail in a clustered span]\label{lem:tail}
+Fix $b$ and $L\ge1$. There is $h(b,L,K)\to0$ as $K\to\infty$, independent of the format, such that every vector in the span of at most $b$ products $\Phi(a_j)$ with $\nn{a_j}\le L$ has Hilbert norm above excitation degree $K$ at most $h(b,L,K)$ times its norm.
+\end{lemma}
+\begin{proof}
+Let $W$ be a Hilbert unit vector supported in degrees $>K$, and apply the above interpolation to $f(u)=\ip W{\Phi(u)}$. For $0\le k\le b-1\le K$, \eqref{eq:pair}, differentiation of symmetric powers, and Cauchy--Schwarz across degrees give, for $\nn u\le L$,
+\begin{align*}
+ \nn{D^kf(u)}_2
+ &\le\sum_{d>K}\frac{\sqrt{d!}}{(d-k)!}\nn{W_d}\nn u^{d-k}\\
+ &\le A_k(L,K):=
+     \left(\sum_{d>K}\frac{d!}{((d-k)!)^2}L^{2(d-k)}\right)^{1/2}.
+\end{align*}
+Here $2$ denotes Hilbert--Schmidt norm in the remaining $k$ slots; partial contractions cost at most the product norms. The infinite majorant tends to zero for each fixed $k,L$ by its factorial denominator. By \eqref{eq:kergin}--\eqref{eq:coeffnorm}, the physical $P$ has norm at most a constant $h(b,L,K)$ tending to zero, for example the sum over $\ell<b$ of $\sqrt{\ell!}$ times the right side of \eqref{eq:kergin} with $m$ enlarged to $b$. Since interpolation preserves evaluation at every node, $\ip W x=\ip P x$ for every vector $x$ in their span, irrespective of the sizes of its coefficients. Supremizing over such $W$ proves the lemma.
+\end{proof}
+
+\subsection{A squarefree nuclear estimate}
+
+The following estimate also uses the full physical cut condition rather than a global projection onto one excitation degree.
+
+\begin{lemma}\label{lem:color-nuclear}
+If $x\in\V_r(H)$ and $x_\ell$ is its degree-$\ell$ component, $\ell\ge1$, then as an ordered tensor on $\ell$ copies of $V$,
+\[
+ \nn{J_\ell x_\ell}_{\pi,\ell}
+       \le \ell^{\ell/2}r^{(\ell-1)/2}\nn{x_\ell}.
+\]
+\end{lemma}
+\begin{proof}
+Color the physical sites independently uniformly with $\ell$ colors. Given a coloring $\mathcal C$, let $F_{\mathcal C}$ be the mask of $F=J_\ell x_\ell$ that retains the coefficient at ordered slot $j$ only when its site has color $j$. Squarefreeness gives
+\[
+ \E F_{\mathcal C}=\ell^{-\ell}F,\qquad
+ \E\nn{F_{\mathcal C}}^2=\ell^{-\ell}\nn{x_\ell}^2.
+\]
+Up to the scalar $1/\sqrt{\ell!}$ and isometric identifications, this masked tensor is the projection of the original $x$ onto exactly one excitation in every color block. Each projection is local to its color block, so the grouped cut rank associated with one color block versus the rest does not increase. The grouped tensor is therefore supported in spaces of dimension at most $r$ per slot. Expanding orthonormal product bases on the first $\ell-1$ slots and applying Cauchy--Schwarz to the norms of the remaining vector coefficients shows
+$\nn{F_{\mathcal C}}_{\pi,\ell}\le r^{(\ell-1)/2}\nn{F_{\mathcal C}}$.
+Take expectations, use the exact Hilbert second moment, and rescale by $\ell^\ell$. Empty blocks cause no difficulty. Notice that projecting onto global degree $\ell$ before estimating grouped ranks would not justify this argument: a global degree projection can itself raise a cut rank.
+\end{proof}
+
+\begin{lemma}[Nuclear bound in one chart]\label{lem:chart}
+For any linear combination $x$ of at most $b$ products
+$\Phi(a_j)$ with $\nn{a_j}\le L$, there is a bound
+$\nn{x}_\pi\le C(b,L)\nn{x}$ independent of the format and of the coefficients.
+\end{lemma}
+\begin{proof}
+Use a dual $W$ with $\nn{W}_{\mathrm{inj}}\le1$. Then
+\[
+ |\ip W{\Phi(u)}|\le\prod_i\sqrt{1+\nn{u_i}^2}
+                           \le \exp(\nn u^2/2).
+\]
+For unit directions $v_1,\ldots,v_k\in V$, apply the complex Cauchy coefficient formula to $f(u+\sum_{j=1}^k z_jv_j)$ on the unit polydisc. The coefficient of $z_1\cdots z_k$ is $D^k f(u)(v_1,\ldots,v_k)$, so the ordered injective norm of this derivative on $\nn u\le L$ is bounded by $A_k=\exp((L+k)^2/2)$ (the same bound for $k=0$ is immediate). Thus \eqref{eq:kergin} gives $\nn{G_\ell}_{\mathrm{inj},\ell}\le M_\ell$ with
+\[
+ M_\ell=\sum_{k=\ell}^{b-1}\frac{\binom{k}{\ell}L^{k-\ell}}{k!}
+                       e^{(L+k)^2/2}.
+\]
+The physical $x$ has CP rank at most $b$, hence belongs to $\V_b$. By interpolation, \eqref{eq:coeffnorm}, Lemma~\ref{lem:color-nuclear}, and Cauchy--Schwarz across orthogonal degree sectors,
+\[
+ |\ip W x|\le
+    \left(\sum_{\ell=0}^{b-1}\ell!\,M_\ell^2 N_\ell^2\right)^{1/2}
+           \nn{x},
+ \qquad N_0=1,\quad N_\ell=\ell^{\ell/2}b^{(\ell-1)/2}\quad(\ell\ge1).
+\]
+Duality gives the result. This argument uses the injective derivative norm of $f$ rather than assuming a bounded Hilbert norm of the dual witness.
+\end{proof}
+
+\subsection{Separated clusters and globalization}
+
+For products with unit factors write
+\[
+ D(p,q)=\sum_i(1-|\ip{p_i}{q_i}|^2).
+\]
+The square root is a metric on their tuples of rays, since each local term is one half the squared Hilbert--Schmidt distance of the rank-one ray projectors.
+
+Consider a cluster of at most $b$ products all at squared ray distance at most $b^2 L_0$ from a representative $e$. Mark all sites at which some product has local overlap magnitude less than $1/2$ with $e_i$. Their number is at most $H_0=\lceil2b^3 L_0\rceil$. On unmarked sites gauge local phases and use the vacuum chart; for each product the direct-sum parameter satisfies
+\[
+ \sum_i\nn{u_i}^2
+ =\sum_i\frac{1-|\ip{e_i}{p_i}|^2}{|\ip{e_i}{p_i}|^2}
+ \le4b^2 L_0 .
+\]
+Absorb scalar factors into the coefficients. On the marked sites expand orthonormal bases of the local product-factor spans, each of dimension at most $b$. This gives at most $b^{H_0}$ orthogonal anchor labels. Each conditional unmarked branch is in the span of the same at-most-$b$ nodes of norm $\le2b\sqrt{L_0}$. Lemma~\ref{lem:tail} shows that the entire cluster span lies, to relative error at most $h(b,2b\sqrt{L_0},K)$, in the range of its excitation projector $Q_{e,K}$ onto at most $K$ unmarked excitations, allowing all marked sites. This follows by adding squared norms over the anchor labels. Also Lemma~\ref{lem:chart} bounds the cluster's nuclear norm by
+\begin{equation}\label{eq:anchornuclear}
+ \nn{x_c}_\pi\le b^{H_0/2} C(b,2b\sqrt{L_0})\nn{x_c}
+\end{equation}
+for every vector $x_c$ in this cluster span: tensor a branch with its unit anchor product, then use Cauchy--Schwarz on the sum of branch norms.
+
+For two clusters centered at $e,f$, allow their union of marked sites to be free in both excitation projectors. Denote this union by $E$. For $0<t<1$, on the common unmarked sites let $P_i,R_i$ be the rank-one projectors onto the respective vacua. The operators $t^{N_e/2}$ and $t^{N_f/2}$ for their excitation numbers factor as products of $P_i+\sqrt t(1-P_i)$ and $R_i+\sqrt t(1-R_i)$. Inserting their inverses on the low excitation ranges yields
+\[
+ \nn{Q_{e,K}Q_{f,K}}_{\rm op}\le
+ t^{-K}\prod_{i\notin E}
+  \nn{(P_i+\sqrt t(1-P_i))(R_i+\sqrt t(1-R_i))}_{\rm op}.
+\]
+Enlarging the original ranges to allow the common free sites can only increase the upper bound. For any two such local rank-one projectors $P,R$ onto $e,f$,
+\[
+ \nn{(P+\sqrt t(1-P))(R+\sqrt t(1-R))}_{\rm op}^2
+ \le 1-\tfrac{1-t}{16}(1-|\ip e f|^2).
+\]
+Indeed for a unit vector $\alpha f+u$ with $u\perp f$, the squared-norm loss divided by $1-t$ is
+$\nn u^2+\nn{(1-P)(\alpha f+\sqrt t\,u)}^2$.
+Putting $d=(1-|\ip e f|^2)^{1/2}$, either $\nn u\ge d/4$, or $|\alpha|\ge\sqrt{15}/4$ and the second norm is at least $d/2$. Take $t=1/2$ to obtain
+\begin{equation}\label{eq:angle}
+ \nn{Q_{e,K}Q_{f,K}}_{\rm op}\le
+ 2^K \exp\big(-(D(e,f)-|E|)/64\big).
+\end{equation}
+
+We can now choose a cluster partition with separation large enough relative to its own within-cluster cutoff. Fix $\theta=1/(8b)$ and $L_0=1$, and choose increasing scales $L_j$, $0\le j\le b$, as follows. At stage $j$, let $H_j=\lceil2b^3L_j\rceil$, choose $K_j\ge b-1$ with $h(b,2b\sqrt{L_j},K_j)\le\theta$, and choose $L_{j+1}$ so large that
+\[
+ 2^{K_j}\exp(-(L_{j+1}-2H_j)/64)\le\theta .
+\]
+These choices depend only on $b$. Given a sum of at most $b$ products with unit local factors, join pairs at squared ray distance $D\le L_j$ and form the connected components. Along the $b$ scale increases there can be at most $b-1$ strict mergers, so there is a $j<b$ at which the partition does not change between consecutive scales. Within each component its distance squared from a representative is at most $b^2L_j$, by the triangle inequality in $\sqrt D$; across different components all pairs have $D>L_{j+1}$. Each component's span is within relative Hilbert distance $\theta$ of its low excitation range, and the different ranges have pairwise maximal overlap at most $\theta$ by \eqref{eq:angle}. Thus unit vectors in distinct component spans have overlap at most $3\theta$. For a sum $x=\sum_c x_c$ grouped into components,
+\[
+ \nn{x}^2\ge(1-3\theta(b-1))\sum_c\nn{x_c}^2
+                      \ge \tfrac12\sum_c\nn{x_c}^2,\qquad
+ \sum_c\nn{x_c}\le\sqrt{2b}\nn{x}.
+\]
+Here we used $2ab\le a^2+b^2$ on the cross terms. Applying \eqref{eq:anchornuclear} in each component proves
+\[
+ \nn{x}_\pi\le
+ \sqrt{2b}\max_{0\le j<b}\big[b^{H_j/2} C(b,2b\sqrt{L_j})\big]\nn{x}.
+\]
+This establishes Theorem~\ref{thm:nuclear} for ordinary CP rank at most $b$. For border rank at most $b$, pass to a convergent sequence of rank-at-most-$b$ tensors. Both norms are continuous in the fixed finite ambient space of that degeneration and the constant above was independent of the space. This proves the theorem.
+
+\begin{remark}
+The analogous bound on the \emph{real} projective norm is false. Let $W_N=N^{-1/2}\sum_i e_{1,i}\otimes e_{0,-i}$ with real orthonormal local vectors. A real product difference quotient gives real border rank at most two, whereas the real nuclear norm is $\sqrt N$: the defining sum gives the upper bound, and the real dual tensor $\operatorname{Im}(e_0+\mathrm{i} e_1)^{\otimes N}$ has real injective norm at most one and pairs with $W_N$ to $\sqrt N$. The complex nuclear norm does not have this obstruction. Sharp spectral/Frobenius bounds for real rank-two tensors are a related but different question \cite{EU}. No real-field version of our analytic theorem is asserted.
+\end{remark}
+
+\section{Obtaining a bounded dictionary from fair cut errors}\label{sec:weak}
+
+The goal of this section is not a fixed CP count. It is a weak uniform compactness statement, which is then upgraded by exact rank-preserving profile lifts.
+
+\begin{lemma}[Stable crossing-cut tightness]\label{lem:cross}
+Consider four Hilbert factors $A,B,C,D$, of any finite positive dimensions. If a tensor $z$ of norm at most one has both
+$e_r(z;AB),e_r(z;AC)\le\epsilon$, then it is uniformly close to a single tensor in the unit ball satisfying those two rank constraints exactly. In particular
+$e_{r^2}(z;A)\le\omega_r(\epsilon)$ with $\omega_r(\epsilon)\to0$ independent of the four dimensions. The same holds for each of the other three single factors.
+\end{lemma}
+\begin{proof}
+Let $a=\sum_{i\le r_1}u_i^{AB}\otimes y_i^{CD}$ and
+$b=\sum_{j\le r_2} v_j^{AC}\otimes w_j^{BD}$ be the two optimal rank-$r$ projected approximants, so $r_1,r_2\le r$, $u_i$ and $v_j$ orthonormal, $\sum_i\nn{y_i}^2\le1$ and $\sum_j\nn{w_j}^2\le1$. They each lie within $\epsilon$ of $z$.
+
+For an integer $R\ge1$, let $S_A$ be the span of the top $R$ Schmidt vectors at $A$ of every $u_i$ and $v_j$. Its dimension is at most $2rR$. Primes denote projection onto $S_A^\perp$ at $A$. Regarded as coefficient matrices with row index $A$, $U'_i$ and $V'_j$ have operator norms at most $1/\sqrt{R+1}$: the top $R$ singular modes of the original unit vector were removed. Contraction of the common $A$ index gives
+\[
+ |\ip{u'_i\otimes y_i}{v'_j\otimes w_j}|
+ \le \nn{(U'_i)^*V'_j}_{\rm op}\nn{y_i}\nn{w_j}
+ \le\frac{\nn{y_i}\nn{w_j}}{R+1}.
+\]
+Indeed in coordinates the pairing first contracts this matrix against the two remaining vectors at each common $D$ index; apply the operator-norm inequality and Cauchy--Schwarz over $D$. Thus $|\ip{a'}{b'}|\le r/(R+1)$. Both approximants remain within $\epsilon$ of $z'$ and all three norms are at most one, giving
+\begin{equation}\label{eq:cross-tail}
+ \nn{(1-P_{S_A})z}^2\le r/(R+1)+2\epsilon .
+\end{equation}
+The same argument gives subspaces at $B,C,D$ of dimension at most $2rR$, using the complementary Schmidt factors as needed. Project simultaneously onto these four subspaces. The projections on the four different factors commute, so their total Hilbert loss is at most $2\sqrt{r/(R+1)+2\epsilon}$. Product local projection does not increase either original cut error, since it sends every rank-at-most-$r$ approximant on that cut to another such approximant.
+
+Fix any desired approximation accuracy: take $R$ sufficiently large and then let $\epsilon$ tend to zero. After padding the four subspaces into copies of $\C^{2rR}$, the unit ball of the compressed product is compact. The continuous two cut-error functions vanish exactly on the closed intersection of the two corresponding rank cones. A standard compactness contradiction shows that the distance of the compressed tensor to this intersection in the unit ball tends uniformly to zero with $\epsilon$. Project any padded approximator back onto the actual four subspaces; this increases neither rank nor distance to the compressed tensor. Thus $z$ is close to a common exact two-cut tensor.
+
+For an exact four-party tensor the rank inequality $r_A\le r_{AB}r_{AC}$ holds \cite[Theorem 1]{CHLW}. To recall the entropy argument, an invertible filter at $A$ on its support makes its normalized marginal flat without changing bipartition ranks. Strong subadditivity gives
+$\log r_A\le S(AB)+S(AC)-S(ABC)\le\log r_{AB}+\log r_{AC}$.
+This applies to the new exact tensor (the zero tensor is trivial), and similarly at the other factors. The asserted one-factor tail bound follows.
+\end{proof}
+
+The exponent $r^2$ in this crossing step cannot be replaced by $r$ in general, even at zero error. The product of two maximally entangled rank-$r$ pairs between $A_1,B$ and $A_2,C$ with $A=A_1A_2$ has ranks $r_{AB}=r_{AC}=r$ but $r_A=r^2$.
+
+\begin{lemma}[Weak uniform dictionary]\label{lem:weak}
+For any sequence $x_n$ of finite Hilbert tensors with $\nn{x_n}\le1$ and $\bar e_r(x_n)\to0$, and any fixed $a\ge1$, there are constants $M_a,C_a<\infty$ independent of the formats such that, for all sufficiently large $n$, there is a sum $y_{n,a}$ of at most $M_a$ unit physical products with coefficient absolute-value sum at most $C_a$ and $\nn{x_n-y_{n,a}}\le1/a$.
+\end{lemma}
+\begin{proof}
+In fact $C_a$ can be fixed independently of $a$ for this proof. Set $s=r^2$, $c=C_{\Bex(s)}$ using Theorem~\ref{thm:nuclear}, and fix an accuracy $\eta>0$. Choose an even integer $q$ large enough that $c(12/q)^{1/4}\le\eta/4$. Color all physical sites independently uniformly with $q$ colors and group by color (empty factors have dimension one). For any particular subset of exactly $q/2$ colors its physical union is an independent fair random cut. If $\tau_n=\bar e_r(x_n)\to0$, take $a_n>0$ with $a_n\to0$ and $\tau_n^2/a_n^2\to0$. Markov's inequality and a union bound over the fixed $\binom q{q/2}$ balanced color unions show that with probability tending to one every balanced union has rank-$r$ tail $\le a_n$.
+
+On this good event every grouped cut has rank-$s$ tail tending uniformly to zero. For a color set $S$ of size $\le q/2$ choose two balanced color sets $U,V$ with $U\cap V=S$. This is possible by adding disjoint complements of size $q/2-|S|$ outside $S$. Apply Lemma~\ref{lem:cross} to the four physical groups $S,U\setminus S,V\setminus S,[q]\setminus(U\cup V)$; the two balanced cuts are the crossing cuts of that lemma. Larger cuts use complements and trivial cuts have no error. Consequently the rank-$s$ tails of all grouped cuts are uniformly small when $n$ is large.
+
+Project onto top-$s$ supports in each color block. The commuting projection bound costs at most $\sqrt q$ times the maximum grouped tail, and does not increase any grouped rank-$s$ tail. Compactness in the padded fixed space $(\C^s)^{\otimes q}$ then yields a common exact grouped all-cut-rank-$s$ approximation $Y_{\mathcal C}$ of norm at most one with $\nn{x_n-Y_{\mathcal C}}\le d_n$ for $d_n\to0$ uniformly over good colorings. As before, project back to the actual smaller supports if needed. Theorems~\ref{thm:exact} and~\ref{thm:nuclear} over the grouped factors give $\nn{Y_{\mathcal C}}_{\pi,\mathcal C}\le c$.
+
+For any Hilbert-unit dual vector $W$, Lemma 3.3 of Bao, Helsen and Nguyen \cite{BHN} implies in pure-state notation
+\begin{equation}\label{eq:expected-color}
+  \E_{\mathcal C}\big[\nn W_{\mathrm{inj},\mathcal C}^4
+                              -\nn W_{\mathrm{inj}}^4\big]\le3/q .
+\end{equation}
+Their product fidelity is the squared overlap, so their squared fidelity in this inequality is the \emph{fourth power} of the injective norm. Unequal physical dimensions may be padded into a common dimension: projecting test products to the original factors and renormalizing preserves the two optimizations. The integrand is nonnegative because grouped products include the fully factorized products. By Markov, with probability at least $3/4$,
+$\nn W_{\mathrm{inj},\mathcal C}\le\nn W_{\mathrm{inj}}+(12/q)^{1/4}$.
+For all sufficiently large $n$, the good-tail event also has probability at least $3/4$, independently of the choice of $W$ in that estimate. The two events need not be independent to have a nonempty intersection. For a coloring in their intersection,
+\[
+ |\ip W{x_n}|\le
+ c\nn W_{\mathrm{inj},\mathcal C}+d_n
+ \le c\nn W_{\mathrm{inj}}+c(12/q)^{1/4}+d_n
+ \le c\nn W_{\mathrm{inj}}+\eta/2 .
+\]
+This holds for every Hilbert-unit $W$ (the good coloring can depend on $W$). The order of choices is important: $r,\eta$ determine $q$; then $n$ is large. We do not require the number of balanced subsets to be small as a function of $q$.
+
+In the original tensor space the physical nuclear ball $\{\nn Z_\pi\le c\}$ is compact convex with real support function $c\nn W_{\mathrm{inj}}$. If $x_n$ were at distance greater than $\eta/2$ from it, the normalized difference from its nearest point would contradict the displayed support inequality. Hence $x_n$ is within $\eta/2$ of some $Z$ in this ball. Represent $Z/c$ as the expectation of a phase-adjusted unit product (allow the zero outcome for unused coefficient weight). For the empirical mean of $M$ independent samples multiplied by $c$, the mean squared error from $Z$ is at most $c^2/M$. Some realization at $M=\lceil4c^2/\eta^2\rceil$ thus has error at most $\eta/2$ and coefficient sum at most $c$. This yields the claimed dictionaries by setting $\eta=1/a$.
+\end{proof}
+\section{Product profiles and mixed-cut ranks}\label{sec:profiles}
+
+Let $x_n$ be any sequence of unit-ball tensors with $\tau_n=\bar e_r(x_n)\to0$. We show that some subsequence has distance to the exact all-cut locus tending to zero, which proves Theorem~\ref{thm:robust} by contradiction. Write $N_n$ for its number of physical sites. If $N_n$ is bounded, restrict to fixed $N$ on a subsequence. Worst-cut errors are at most $2^{N/2}\tau_n$. Projection onto top-$r$ supports of the individual sites costs at most $\sqrt N$ times this worst tail and cannot increase any cut tail. Padding into $(\C^r)^{\otimes N}$, ordinary compactness and projecting a limit back to the compressed supports give the result. Henceforth $N_n\to\infty$.
+
+\subsection{Countably many microscopic product sequences}
+
+For each integer $a\ge1$, take the approximants $y_{n,a}$ of Lemma~\ref{lem:weak}, padding their lists to fixed length $M_a$. Pad the finitely many undefined initial approximants by zero as well. There are only countably many labeled sequences of product atoms among all these lists. Write
+\[
+ p_{n,\alpha}=\bigotimes_{i=1}^{N_n}p_{n,\alpha,i},\qquad
+ \nn{p_{n,\alpha,i}}=1.
+\]
+On a diagonal subsequence all scalar coefficients of each fixed approximation list converge. Also every pair's squared local ray distance
+\[
+ D_n(\alpha,\beta)=
+   \sum_{i=1}^{N_n}(1-|\ip{p_{n,\alpha,i}}{p_{n,\beta,i}}|^2)
+\]
+has a limit in $[0,\infty]$. Put labels in the same class if that limit is finite. This is an equivalence relation by the metric $\sqrt{D_n}$ of Section~\ref{sec:nuclear}. A finite number of orthogonal single-site factors does not make labels lie in distinct classes. For each class $c$ choose a reference atom with factors $e_{n,c,i}$. For a label $\alpha$ in that class put
+\[
+ d_{n,\alpha,i}=1-|\ip{e_{n,c,i}}{p_{n,\alpha,i}}|^2 .
+\]
+The sum over $i$ is uniformly bounded for each fixed $\alpha$. Adjust local phases so that the overlaps with the class reference are nonnegative real whenever nonzero. Compensate the product of the phases in the global coefficients and extract convergent coefficients again.
+
+For each label $\alpha$, list the sites in decreasing order of $d_{n,\alpha,i}$, breaking ties arbitrarily. For each fixed list position this specifies a sequence of site indices for sufficiently large $n$. There are countably many such sequences. By a diagonal extraction, any two are eventually identical or eventually distinct. Identify identical sequences and enumerate the resulting \emph{named sites} by $\nu$. For each named site and each class take simultaneous limits of all its same-class local Gram entries; these limits are positive kernels. They realize unit vectors $p_{\alpha,\nu}$ and reference $e_{c,\nu}$ in a Hilbert space $H_{c,\nu}$ obtained by quotienting the finite coefficient span by the kernel of the Gram form and completing.
+
+There is a slowly increasing sequence $E_n$ of microscopic sites corresponding to initial segments of the names, with the following properties:
+\begin{enumerate}
+ \item Every fixed initial segment is eventually correctly represented by distinct sites in $E_n$. For each fixed same-class label pair, the sum over $E_n$ of differences in absolute value between physical and limiting named Gram entries tends to zero. This also holds for the individual $d$'s.
+ \item For every fixed label, $\max_{i\notin E_n}d_{n,\alpha,i}\to0$.
+ \item For every pair in different classes,
+ $D_n(\alpha,\beta)-|E_n|\to\infty$.
+ \item $2^{|E_n|}\tau_n^2\to0$.
+\end{enumerate}
+Here and below all $n$ refer to the extracted subsequence. For the slow choice, at stage $h$ require the first $h$ named sites to be distinct, all relevant Gram and $d$ entry errors for the first $h$ comparisons at the first $h$ named sites to be at most $h^{-3}$, the first $h$ divergent-pair distance sums to exceed $h^2+h$, and $2^h\tau_n^2\le h^{-4}$. These are eventually satisfied for each fixed $h$. Use increasing thresholds in $n$ and let $E_n$ exhaust the names by advancing the stage sufficiently slowly. If the list of names is finite, use all of them eventually. Property 2 follows because eventually every fixed number of largest sites of a given label is included, and the remaining maximum is bounded by its bounded total divided by that number. The last two conditions prevent a growing named set from swallowing all divergent energy or conditioning on an uncontrollably rare cut event.
+
+\subsection{Atomic tensor products and diffuse Fock space}
+
+For each same-class label $\alpha$ the named limits satisfy
+$\sum_\nu(1-|\ip{e_{c,\nu}}{p_{\alpha,\nu}}|^2)<\infty$, because every finite sum is bounded by the corresponding uniform original total. The chosen phases make its infinite named product a unit vector
+\[
+ P_{\alpha,\mathrm{at}}=\bigotimes_\nu p_{\alpha,\nu}
+                  \quad\text{in }H_{c,\mathrm{at}}.
+\]
+Here $H_{c,\mathrm{at}}$ is the incomplete tensor product relative to the references $e_{c,\nu}$: the completion of the increasing tensor spaces of vectors equal to the references outside finitely many sites. The products in question are Cauchy as finite named sets exhaust the names. More generally, for each same-class pair the product of their Gram entries along any subset of names converges. To see this, outside finitely many sites write
+$p_{\alpha,\nu}=t_{\alpha,\nu}e_{c,\nu}+u_{\alpha,\nu}$ with
+$t_{\alpha,\nu}\ge0$ and $u_{\alpha,\nu}\perp e_{c,\nu}$. Then $1-t_{\alpha,\nu}$ is summable along $\nu$ and
+$\sum_\nu|\ip{u_{\alpha,\nu}}{u_{\beta,\nu}}|<\infty$ by Cauchy--Schwarz. The local Gram deviations from one are therefore absolutely summable in the tail. Finitely many zero overlaps are allowed. Property 1 identifies these infinite products with their microscopic limits along the corresponding subsets of $E_n$: product errors are bounded by the sum of local errors.
+
+On the complement $I_n=[N_n]\setminus E_n$, eventually for each fixed same-class label
+\[
+ p_{n,\alpha,i}
+ =\frac{e_{n,c,i}+w_{n,\alpha,i}}
+         {\sqrt{1+\nn{w_{n,\alpha,i}}^2}},
+     \qquad w_{n,\alpha,i}\perp e_{n,c,i}.
+\]
+Its squared displacement is $d_{n,\alpha,i}/(1-d_{n,\alpha,i})$. Hence the maximum local displacement tends to zero and its sum of squares stays bounded. Extract all same-class limits
+\begin{equation}\label{eq:diffusegram}
+ \sum_{i\in I_n}\ip{w_{n,\alpha,i}}{w_{n,\beta,i}}
+           \longrightarrow \ip{\xi_\alpha}{\xi_\beta}
+\end{equation}
+on a further diagonal subsequence. The limiting kernels again realize vectors in a Hilbert space $D_c$, which we take to be their closed linear span. Expanding $\log(1+z)$ at zero gives the diffuse product-overlap limit
+\begin{equation}\label{eq:coherentgram}
+ \prod_{i\in I_n}\ip{p_{n,\alpha,i}}{p_{n,\beta,i}}
+ \ \longrightarrow\
+ \exp\big(\ip{\xi_\alpha}{\xi_\beta}
+       -\tfrac12\nn{\xi_\alpha}^2-\tfrac12\nn{\xi_\beta}^2\big).
+\end{equation}
+Indeed the largest argument of each logarithmic correction tends to zero and the sum of absolute arguments stays bounded by Cauchy--Schwarz; thus the sum of quadratic remainders tends to zero. The diagonal denominators use the same estimate. Equation \eqref{eq:coherentgram} is the overlap of normalized exponential vectors $K_\xi$ in the symmetric Fock space
+\[
+ \Fock(D_c)=\bigoplus_{k\ge0}\Sym^k D_c,\qquad
+ E_\zeta=\bigoplus_{k\ge0}\frac{\zeta^{\otimes k}}{\sqrt{k!}},
+ \qquad K_\zeta=e^{-\nn{\zeta}^2/2}E_\zeta.
+\]
+Across different classes the full overlaps tend to zero, since
+$|\ip{p_{n,\alpha}}{p_{n,\beta}}|\le e^{-D_n(\alpha,\beta)/2}$.
+
+All finite sets of microscopic products now have a common limiting Gram realization in
+\[
+ \mathcal H_\infty=\bigoplus_c
+       \big(H_{c,\mathrm{at}}\otimes\Fock(D_c)\big),
+ \qquad p_{n,\alpha}\ \rightsquigarrow\
+           P_{\alpha,\mathrm{at}}\otimes K_{\xi_\alpha}.
+\]
+Let $Y_a$ be the finite sum of these profiles with the limiting coefficients of $y_{n,a}$. Gram convergence gives
+$\nn{Y_a-Y_b}\le1/a+1/b$ and $\nn{Y_a}\le1+1/a$. Thus $Y_a\to\Psi$ in $\mathcal H_\infty$ for some vector of norm at most one. No common finite physical format for the original sequence has been assumed.
+
+\subsection{All mixed rank constraints from fair cuts}
+
+Specify \emph{any fixed division of the named-site labels} into a left and right set. In system $n$ put every site of $E_n$ on the prescribed side, and divide all sites of $I_n$ by independent fair coin flips. This is a uniform fair cut conditioned on $|E_n|$ specified bits. Its conditional mean squared rank-$r$ error is at most
+\[
+ 2^{|E_n|}\tau_n^2\longrightarrow0.
+\]
+This is why the last slow-extraction condition was imposed. The conditional cut tail tends to zero in probability.
+
+For a fixed same-class pair, the left diffuse Gram sum has mean one half of the original sum and variance at most
+$\frac14\sum_{i\in I_n}|\ip{w_{n,\alpha,i}}{w_{n,\beta,i}}|^2=o(1)$,
+since the maximum of those absolute entries tends to zero and their sum stays bounded. The complementary half has the same limit. For a different-class pair the sum of its ray deficits outside $E_n$ tends to infinity, by property 3. The left sum of those nonnegative numbers has mean one half that total and variance bounded by one quarter the total. Consequently both halves retain divergent ray distance with probability tending to one. For growing finite lists slowly, choose deterministic cuts on which all these conditions hold and the rank-$r$ tail tends to zero. Such cuts exist by the joint union bound; no independence of the different conditions is needed.
+
+Under these cuts both half Gram limits have mutually orthogonal class labels. Within a class the named atomic factors split by the specified allocation, while the diffuse factor splits by the isometry
+\begin{equation}\label{eq:split}
+ \Delta:\Fock(D_c)\longrightarrow\Fock(D_c)\otimes\Fock(D_c),
+ \qquad E_\zeta\longmapsto
+                  E_{\zeta/\sqrt2}\otimes E_{\zeta/\sqrt2}.
+\end{equation}
+The exponential vectors have the exponential Gram kernel and their span is dense in Fock space (orthogonality to all exponentials forces every homogeneous polarized coefficient to vanish). This proves the isometry and identifies the half limits via \eqref{eq:coherentgram}. Use $\mathfrak D_{\mathcal J}$ for the full mixed split at the chosen named allocation $\mathcal J$, putting identical class tags on the two halves.
+
+Then
+\begin{equation}\label{eq:mixedrank}
+ \operatorname{SchmidtRank}(\mathfrak D_{\mathcal J}\Psi)\le r
+                 \quad\text{for every named allocation }\mathcal J .
+\end{equation}
+To prove this, take a fixed finite list $y_{n,a}$. Its coefficient matrix on the chosen physical cuts has rank-$r$ tail at most $e_r(x_n;A_n)+1/a$. The finite left and right Gram matrices of its product list converge to those of the mixed profile. Represent the finite lists on two copies of $\C^{M_a}$ by the positive square roots of their Gram matrices (including possible singular kernels). Continuity of square roots and singular values shows that the corresponding rank-$r$ tail of $\mathfrak D_{\mathcal J}Y_a$ is at most $1/a$. Send $a\to\infty$: rank at most $r$ is closed in Hilbert norm on the bipartite Hilbert tensor product, for example by the singular-value characterization of its distance. This proves \eqref{eq:mixedrank}. The physical cut sequences could depend on the named allocation; the extracted profile $\Psi$ does not. In particular the ranks of its class blocks, which are orthogonal on both sides, \emph{sum} to at most $r$ for every such mixed split. At most $r$ classes can have nonzero component in $\Psi$.
+
+\section{A rank-preserving physical lift}\label{sec:lift}
+
+The limit space from Section~\ref{sec:profiles} is not itself a finite tensor dictionary. We will not classify finite Schmidt-rank vectors in Fock space. Instead we use an exact factorization of a linear map back to the original tensor formats.
+
+First approximate $\Psi$ by finite projections at its finitely many nonzero class blocks, to accuracy $\delta>0$. On the atomic factor retain finitely many names and finite-dimensional subspaces there, taking the reference on omitted names. Choose each retained subspace inside a finite span of original local Gram vectors, with reference included. On $D_c$ choose a finite-dimensional subspace $D_c'$ spanned by finitely many original $\xi_\alpha$ and use the Fock projection
+$\Gamma(P_c)=\bigoplus_k P_c^{\otimes k}|_{\Sym^kD_c}$ for the orthogonal projection $P_c$ onto $D_c'$. These projections strongly approximate the identity by the constructions of the two Hilbert spaces. Write the resulting vector as $F=(F_c)_c$, $\nn{\Psi-F}\le\delta$, $\nn F\le1$, where $F_c\in H_c'\otimes\Fock(D_c')$ and $H_c'$ is the retained finite atomic product. These projections factor on each side of every named split; for the diffuse projection,
+\[
+ (\Gamma(P_c)\otimes\Gamma(P_c))\Delta=\Delta\Gamma(P_c)
+\]
+by evaluating on the total exponential vectors. Hence \eqref{eq:mixedrank} holds with $F$ in place of $\Psi$, jointly over the class blocks.
+
+\subsection{The hard-core lift and its factorization}
+
+Let $I$ be any finite physical set of sites with reference factors $e_i$ and active subspaces $V_i=e_i^\perp$. For a bounded linear map $V:D\to\bigoplus_{i\in I}V_i$ from a Hilbert space, use the squarefree embeddings $J_k$ from Section~\ref{sec:nuclear} and projections $P_{{\rm sf},k}$ onto their images. Define
+\begin{equation}\label{eq:lift}
+ L_{I,V}|_{\Sym^k D}=J_k^*P_{{\rm sf},k}V^{\otimes k}
+       \quad(0\le k\le |I|),
+\end{equation}
+and kill higher degrees in $\Fock(D)$. The degree-zero map is the vacuum embedding. The images of different degrees are orthogonal. Thus this operator is bounded for every fixed finite $I$, with norm at most $\max(1,\nn V_{\rm op})^{|I|}$, and it is a contraction if $\nn V_{\rm op}\le1$.
+
+The decisive identity is
+\begin{equation}\label{eq:lift_exp}
+ L_{I,V}E_\zeta=\bigotimes_{i\in I}(e_i+(V\zeta)_i).
+\end{equation}
+For each degree $k$, the exponential coefficient is $(V\zeta)^{\otimes k}/\sqrt{k!}$. Removing collisions and applying the adjoint of the squarefree isometry sums $k!$ identical ordered coefficients with another factor $1/\sqrt{k!}$, giving exactly the physical distinct-site product component. For an arbitrary division $I=A\sqcup B$, write $V_A,V_B$ for restrictions of the output of $V$ to those direct sums. Then
+\begin{equation}\label{eq:factorlift}
+ L_{I,V}=(L_{A,\sqrt2 V_A}\otimes L_{B,\sqrt2 V_B})\Delta .
+\end{equation}
+Both sides agree on every $E_\zeta$ by \eqref{eq:split} and \eqref{eq:lift_exp}, and both are bounded for the fixed finite physical format, hence agree everywhere. They need not have uniformly bounded individual half maps as $|I|$ grows. This presents no difficulty: their role will be exact algebraic rank preservation, not an estimate on an approximation error passed through them.
+
+\subsection{Realization of finite frames in the microscopic sequence}
+
+For each retained class, choose a fixed basis of the finite-dimensional space $D_c'$ from the original $\xi_\alpha$ used to span it. For $\zeta\in D_c'$, write $\zeta=\sum_\alpha b_\alpha(\zeta)\xi_\alpha$ in this basis and define
+\[
+ V_{n,c}\zeta=
+     \bigoplus_{i\in I_n}\sum_\alpha
+                      b_\alpha(\zeta)w_{n,\alpha,i}.
+\]
+By \eqref{eq:diffusegram} and the vanishing maximum local displacements,
+\[
+ V_{n,c}^*V_{n,c}\to I_{D_c'},\qquad
+ \max_{i\in I_n}\nn{\operatorname{pr}_i V_{n,c}}_{\rm op}\to0
+\]
+in operator norm on the fixed finite-dimensional input spaces. Divide $V_{n,c}$ by $\max(1,\nn{V_{n,c}}_{\rm op})$ to ensure it is a contraction, retaining these limits and its cross Gram limits with every fixed old diffuse label. For zero-dimensional $D_c'$ use the zero map. Put $L_{n,c}=L_{I_n,V_{n,c}}$.
+
+The retained named-site subspaces are realized at the corresponding microscopic sites in the same way: choose fixed bases from original local Gram vectors, map their linear combinations by the same coefficients to the microscopic factors, and divide by the maximum of one and the map's norm. These maps are asymptotic isometries by the finite local Gram convergence. At the other sites of $E_n$ insert the class reference factors. Their tensor product defines a contraction $M_{n,c}$ from $H_c'$ to the physical named-site product, and factors exactly over any division of those sites. Define
+\begin{equation}\label{eq:liftedstate}
+ T_n=\sum_c (M_{n,c}\otimes L_{n,c})F_c ,
+\end{equation}
+reordering the physical factors into their actual order. This is a finite sum over the retained classes, defined before any cut is chosen.
+
+The full maps in \eqref{eq:liftedstate} approach the right Gram comparisons. For fixed $\zeta,\eta\in D_c'$,
+\begin{align*}
+ \ip{L_{n,c}E_\zeta}{L_{n,c}E_\eta}
+  &=\prod_{i\in I_n}
+       \big(1+\ip{(V_{n,c}\zeta)_i}{(V_{n,c}\eta)_i}\big)
+       \longrightarrow e^{\ip\zeta\eta},\\
+ \ip{L_{n,c}E_\zeta}{\bigotimes_{i\in I_n}p_{n,\beta,i}}
+  &=\prod_{i\in I_n}
+      \frac{1+\ip{(V_{n,c}\zeta)_i}{w_{n,\beta,i}}}
+                        {\sqrt{1+\nn{w_{n,\beta,i}}^2}}
+       \longrightarrow e^{\ip{\zeta}{\xi_\beta}-\nn{\xi_\beta}^2/2}
+\end{align*}
+for every fixed same-class original label $\beta$. The same maximum-times-bounded-sum logarithmic estimate as in \eqref{eq:coherentgram} applies. These are the Fock pairings with $E_\eta$ and $K_{\xi_\beta}$, respectively. The analogous named-site comparisons follow from the finite local Gram lifts and the absolute summability and slow exhaustion on omitted names.
+
+A tensor product of retained atomic vectors and an exponential vector lifts to an actual physical product by \eqref{eq:lift_exp}. If nonzero, after local normalization its squared ray distance from its class reference is at most the number of retained names plus $\nn{V_{n,c}\zeta}^2$, uniformly bounded for each fixed such product. Its norm is uniformly bounded by the full-map contraction bounds. Hence its overlap tends to zero with an original label of a different class or another new lifted product of a different class, by the ray-distance triangle inequality and divergent reference distance. Zero products cause no difficulty. Products of the finite retained atomic factors span their space and the exponentials span densely in Fock space. The uniform contraction bounds therefore extend the new-new and new-old Gram comparisons from elementary products to all the fixed $F_c$. Consequently, for each fixed accuracy list $a$,
+\begin{equation}\label{eq:errorlimit}
+ \nn{T_n-y_{n,a}}\longrightarrow \nn{F-Y_a},
+                   \qquad \nn{T_n}\longrightarrow\nn F .
+\end{equation}
+
+\subsection{Exact all-cut ranks and conclusion}
+
+Take any physical cut $A|A^c$ in system $n$. It specifies a division $\mathcal J$ on the finite union of names retained in \eqref{eq:liftedstate}; extend it arbitrarily on the other names. The projections to $F$ make the allocation of omitted names immaterial to the nontrivial atomic factors. By construction the atomic maps factor across the two sets of physical named sites, and by \eqref{eq:factorlift} the diffuse map factors across the two parts of $I_n$ using the same splitter $\Delta$. Thus the class-$c$ summand is the image of the corresponding mixed split of $F_c$ under a product of linear maps on its left and right side. Combine these maps on the two class direct sums, following each by summation into the corresponding physical side space. The input block-diagonal mixed split has \emph{total} Schmidt rank at most $r$. A product of linear maps cannot raise Schmidt rank. Therefore $\rank (T_n)_A\le r$ for every physical cut, for the same vector $T_n$. The potentially large norms of the split maps do not enter this exact rank argument.
+
+Using \eqref{eq:errorlimit} for any fixed $a$ now gives
+\[
+ \limsup_n\nn{x_n-T_n}
+ \le 1/a+\nn{F-Y_a}\ \longrightarrow\ \nn{\Psi-F}\le\delta
+                         \quad(a\to\infty).
+\]
+The construction works for every $\delta>0$ on the extracted sequence. Since $T_n\in\V_r$ in its actual finite format, the distances to these exact loci tend to zero along the subsequence. If necessary scale a $T_n$ into the unit ball, preserving all ranks; metric projection onto that ball is radial and does not increase its distance to $x_n$.
+
+A failure of the claimed uniform stability would supply a sequence with $\tau_n\to0$ but distances to $\V_r$ bounded below by a fixed positive number, contradicting the above subsequence conclusion. Define $h_r(t)$ as the supremum of those distances on all finite formats and all unit-ball tensors with $\bar e_r\le t$. It is nondecreasing, bounded by one (the cone contains zero), equals zero at zero, and tends to zero as $t\downarrow0$. The two left inequalities in the theorem follow immediately from the cut definitions. This proves Theorem~\ref{thm:robust}, with the original rank $r$ in the exact locus. The increased rank $r^2$ was used solely in the weak grouped dictionary step. Finally Theorem~\ref{thm:exact} bounds the border rank of every member of that exact locus by the same $\Bex(r)$ as in the noiseless problem.
+\section{A constant-copy property-testing consequence}\label{sec:tester}
+
+The fair-average hypothesis allows a direct consequence in the pure-state copy-access model. For a unit vector $x$, distance to the cone $\V_r$ is
+\[
+ d_r(x):=\dist(x,\V_r)
+  =\inf_{\substack{y\in\V_r\\\nn y=1}}
+                    \sqrt{1-|\ip x y|^2}.
+\]
+To verify the equality, for each unit direction $y$ minimize the Hilbert distance over its scalar multiples. The quantity on the right is also the trace distance (one half the trace norm of the difference) to the corresponding normalized pure-state set.
+
+\begin{corollary}[Uniform copy complexity]\label{cor:tester}
+For each fixed integer $r\ge1$, distance promise $\delta>0$ and failure probability $\alpha\in(0,1)$, there is a pure-state test distinguishing $x\in\V_r(H)$ from $d_r(x)\ge\delta$, for any finite format. It has perfect completeness and soundness error at most $\alpha$, with a number of independent copies depending only on $r,\delta,\alpha$, not on the number or dimensions of the physical sites. The bound supplied here is qualitative in $r,\delta$.
+\end{corollary}
+
+\begin{proof}
+A trial samples a fair physical cut $A|A^c$. Take $r+1$ copies of $x$ and apply the two-outcome projective measurement of the completely antisymmetric subspace of $H_A^{\otimes(r+1)}$, acting as identity on the $A^c$ registers. Reject on the antisymmetric outcome. This is the standard antisymmetric rank test on the reduced state, whose copy behavior is studied for example in \cite{LL}. If $\dim H_A<r+1$, the reject projector is zero.
+
+Write $\lambda_1\ge\lambda_2\ge\cdots\ge0$ for the Schmidt probabilities of this cut and $\beta=\sum_{j>r}\lambda_j=e_r(x;A)^2$. The reject probability is the elementary symmetric sum
+\[
+ P_{\mathrm{reject}}(A)=
+ \sum_{i_1<\cdots<i_{r+1}}\lambda_{i_1}\cdots\lambda_{i_{r+1}}.
+\]
+Indeed $\rho_A^{\otimes(r+1)}$ is diagonal in tensor products of its eigenbasis; an exterior basis vector with $r+1$ distinct labels has eigenvalue equal to their product. This also equals $1/(r+1)!$ times the probability that $r+1$ independent samples from $(\lambda_i)$ are all distinct. Conditional on any $j\le r$ distinct preceding labels, the probability of a new label is at least $\beta$, since no set of $j$ labels has total mass greater than $\sum_{i=1}^r\lambda_i$. Thus
+\[
+ P_{\mathrm{reject}}(A)\ge\frac{\beta^r}{(r+1)!}.
+\]
+If the conditional event has probability zero this bound is trivial (then $\beta=0$). For every $x\in\V_r$ the reject probability is exactly zero on every cut. For general $x$, averaging the lower bound and using Jensen gives
+\[
+ \E_A P_{\mathrm{reject}}(A)\ge
+ \frac{(\E_A e_r(x;A)^2)^r}{(r+1)!}
+             =\frac{\bar e_r(x)^{2r}}{(r+1)!}.
+\]
+By Theorem~\ref{thm:robust}, for fixed $r,\delta$ there is some
+$\tau_{r,\delta}>0$ such that $h_r(\tau_{r,\delta})<\delta$. A state with $d_r(x)\ge\delta$ must therefore have $\bar e_r(x)>\tau_{r,\delta}$. Perform
+\[
+ \left\lceil (r+1)!\,\tau_{r,\delta}^{-2r}
+                                  \log(1/\alpha)\right\rceil
+\]
+independent trials with fresh copies and independent cuts, accepting only if none rejects. Each trial uses $r+1$ fresh copies. The soundness error is at most $\alpha$ by the exponential failure bound, and completeness is perfect.
+\end{proof}
+
+For $r=1$, product-state tests of system-size-independent copy complexity are already known \cite{HM,SW}. The corollary is the extension here to \emph{all-cut rank loci} for arbitrary fixed $r$. It is not a test for arbitrary CP border rank $\Bex(r)$, for fixed-order MPS, or for unknown mixed states. It specifies the measurement in each trial but not an effective general value of $\tau_{r,\delta}$; it establishes a finite uniform copy bound at every fixed promise, not a useful or explicit complexity estimate in the accuracy. Sampling a cut and applying its collective measurement can involve all physical sites, so no size-independent gate, communication, or classical runtime follows.
+
+\section{A quantitative obstruction}\label{sec:rate}
+
+A linear repair bound is not possible at every rank. The following example involves only four sites, so the difficulty is not accumulation of errors from increasing order.
+
+\begin{proposition}[Square-root obstruction]\label{prop:obstruction}
+For every $r\ge3$ and $0<t\le1$, there is a unit tensor $x_t$ in dimensions $(r,2,2,r)$ satisfying
+\[
+ e_r(x_t)=\frac{\sqrt{1+4t^2}-1}{2\sqrt{r+2t^2}},
+ \quad \bar e_r(x_t)=\tfrac12 e_r(x_t),\qquad
+ \frac{t}{16\sqrt{r+2t^2}}\le d_r(x_t)
+                  \le\frac{t}{\sqrt{r+2t^2}} .
+\]
+Thus neither worst-cut nor fair-average exact-locus stability can have a bound of order $\epsilon^\gamma$ with $\gamma>1/2$, even with constants depending on this fixed format.
+\end{proposition}
+\begin{proof}
+Label the sites $A,B,C,D$ in the displayed dimensions and write $T_t$ as four $r\times r$ matrix slices on the outer indices $A,D$, labeled by the two binary indices $b,c$. For matrix units $X=E_{12}$ and $Y=E_{21}$ take
+\[
+ M_{00}=I_r,\qquad M_{10}=tX,\qquad
+ M_{01}=tY,\qquad M_{11}=0,\qquad
+ x_t=T_t/\sqrt{r+2t^2}.
+\]
+Across $AB|CD$ the flattening of $T_t$ is, up to order,
+$\begin{pmatrix}I_r&tY\\tX&0\end{pmatrix}$.
+It consists, after independent row and column permutations, of the block $\begin{pmatrix}1&t\\t&0\end{pmatrix}$, $r-1$ additional identity entries and zeros. Its only nonzero singular value discarded beyond rank $r$ is $(\sqrt{1+4t^2}-1)/2$ for $0<t\le1$. Across $AC|BD$ one interchanges $X,Y$, giving the same tail. Across $AD|BC$ the rank is three, and every one-site cut has rank at most $r$ by its local dimension. Hence precisely four of the sixteen fair subsets have the same positive tail, giving both formulas for the cut errors.
+
+Suppose $Z\in\V_r$ is within distance $t/16$ of $T_t$, with slices $P,tU,tV,W$. Then
+\[
+ \nn{P-I}_{\rm op}\le1/16,\quad
+ \nn{U-X},\nn{V-Y}\le1/16,\quad
+ \nn{P^{-1}}_{\rm op}\le16/15,\quad
+ \nn{P^{-1}-I}_{\rm op}\le1/15 .
+\]
+Both exact crossed cut ranks are at most $r$ and have invertible pivot $P$, so their Schur complements must both vanish:
+$W=t^2 U P^{-1}V=t^2 V P^{-1}U$. On the other hand, expanding around $X,Y,I$ and using $\nn X=\nn X_{\rm op}=\nn Y=\nn Y_{\rm op}=1$ gives
+\[
+ \nn{U P^{-1} V-XY}
+ \le \frac{17}{240}+\frac{17}{240}+\frac1{16}
+ =\frac{49}{240}.
+\]
+Here the three terms respectively bound $(U-X)P^{-1}V$,
+$X(P^{-1}-I)V$ and $X(V-Y)$; use $\nn V_{\rm op}\le17/16$.
+The same bound holds for $\nn{VP^{-1}U-YX}$. Equality of the two repaired blocks would therefore imply
+$\nn{XY-YX}\le49/120$, whereas $XY-YX=E_{11}-E_{22}$ has norm $\sqrt2$. This contradicts exact compatibility, for arbitrary complex perturbations of the slices. Dividing the resulting lower distance by $\sqrt{r+2t^2}$ gives the asserted lower bound. Deleting only the $tY$ slice gives a tensor in $\V_r$ and realizes the upper bound. The cut tails are of order $t^2$ while the simultaneous distance is of order $t$.
+\end{proof}
+
+This does not refute a square-root upper bound, which we do not establish. The example needs $r\ge3$ because the third crossed cut already has rank three. It lower-bounds distance to the simultaneous exact rank-$r$ locus, not necessarily to the larger border-rank-$\Bex(r)$ locus.
+
+\section{Discussion and remaining questions}
+
+The results concern compatibility of all bipartition rank constraints and its robust consequences, not equality of ordinary and border rank. A bounded Schmidt-rank condition in a single prescribed chain does not suffice. Nor do we assume that particles are exchangeable or that a tensor-network description is translationally invariant, injective, or otherwise normal. The product ansatz bound is independent of size, but coefficients at its short budget may diverge in the approximation limit. The separate uniform nuclear-norm theorem controls a norm of the entire tensor, not the coefficients of every such short decomposition.
+
+The explicit algebraic bound $\Bex(r)$ is unlikely to be optimal. Determining the optimal border-rank budget or obtaining a polynomial dependence on $r$ is a separate problem. For the stability theorem, the main unresolved quantitative task is a useful modulus relating the typical-cut tail to distance from the exact intersection. Proposition~\ref{prop:obstruction} imposes a definite restriction on such a modulus. A constructive procedure producing the common exact-cut approximation, a numerical conditioning guarantee at fixed CP budget, and an explicit sample complexity for Corollary~\ref{cor:tester} remain open here. No statements about computational complexity classes follow from the results.
+
+\paragraph{Contribution and verification disclosure.}
+This manuscript was developed in the Information Composition research project directed by Erald Cala. Autonomous AI research systems constructed the arguments, prepared the exposition, carried out separate adversarial mathematical reviews, and implemented finite arithmetic stress tests. These are internal checks, not external peer review or an exhaustive historical-priority determination. A scoped Lean~4 development verifies the full exact theorem for $r=1$ (arbitrary finite order and local dimensions), the general selected-coordinate Schur reconstruction identity, and the polynomial specialization/interpolation endpoint. It does \emph{not} yet formalize the exact theorem for arbitrary $r\ge2$ or the analytic stability, testing and rate results. The mathematical proofs above do not rely on assuming those unformalized steps as machine-checked facts. This is Information Composition Release 008. The manuscript is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}.
+
+\begin{thebibliography}{99}
+
+\bibitem{FATSPC}
+M. Florido-Llin\`as, \'A. M. Alhambra, R. Trivedi, N. Schuch,
+D. P\'erez-Garc\'ia and J. I. Cirac,
+\emph{The Product Structure of Matrix Product States under Permutations},
+PRX Quantum \textbf{6}, 040338 (2025).
+\href{https://doi.org/10.1103/8sbs-t24w}{doi:10.1103/8sbs-t24w};
+\href{https://arxiv.org/abs/2410.19541}{arXiv:2410.19541}.
+
+\bibitem{DK}
+J. Draisma and J. Kuttler,
+\emph{Bounded-rank tensors are defined in bounded degree},
+Duke Mathematical Journal \textbf{163} (2014).
+\href{https://arxiv.org/abs/1103.5336}{arXiv:1103.5336}.
+
+\bibitem{Raicu}
+C. Raicu,
+\emph{Secant varieties of Segre--Veronese varieties},
+Algebra \& Number Theory \textbf{6} (2012).
+\href{https://arxiv.org/abs/1011.5867}{arXiv:1011.5867}.
+
+\bibitem{MI}
+C. Marconi and S. Imai,
+\emph{Entanglement in the symmetric subspace: mapping multipartite to bipartite states},
+preprint (2025; revised 2026).
+\href{https://arxiv.org/abs/2504.01578v4}{arXiv:2504.01578v4}.
+
+\bibitem{RT}
+C. Ramya and A. Tengse,
+\emph{On Finer Separations Between Subclasses of Read-Once Oblivious ABPs},
+in STACS 2022.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2022.53}{doi:10.4230/LIPIcs.STACS.2022.53}.
+
+\bibitem{BT}
+V. Bhargava and A. Tengse,
+\emph{Explicit Commutative ROABPs from Partial Derivatives},
+in FSTTCS 2024.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2024.10}{doi:10.4230/LIPIcs.FSTTCS.2024.10}.
+
+\bibitem{Micchelli}
+C. A. Micchelli,
+\emph{A constructive approach to Kergin interpolation in $\mathbb R^k$:
+multivariate B-splines and Lagrange interpolation},
+Rocky Mountain Journal of Mathematics \textbf{10}, 485--497 (1980).
+\href{https://doi.org/10.1216/RMJ-1980-10-3-485}{doi:10.1216/RMJ-1980-10-3-485}.
+
+\bibitem{BHN}
+Z. Bao, J. Helsen and T. Nguyen,
+\emph{Fully tolerant product state testing and closest product state learning},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.01979v1}{arXiv:2610.01979v1}.
+
+\bibitem{CHLW}
+J. Cadney, M. Huber, N. Linden and A. Winter,
+\emph{Inequalities for the ranks of multipartite quantum states},
+Linear Algebra and its Applications \textbf{452}, 153--171 (2014).
+\href{https://arxiv.org/abs/1308.0539}{arXiv:1308.0539}.
+
+\bibitem{LL}
+B. Lovitz and A. Lowe,
+\emph{Nearly tight bounds for testing tree tensor network states},
+preprint (2024; revised 2026).
+\href{https://arxiv.org/abs/2410.21417v2}{arXiv:2410.21417v2}.
+
+\bibitem{FL}
+S. Friedland and L.-H. Lim,
+\emph{Nuclear norm of higher-order tensors},
+Mathematics of Computation \textbf{87}, 1255--1281 (2018).
+\href{https://doi.org/10.1090/MCOM/3239}{doi:10.1090/MCOM/3239};
+\href{https://arxiv.org/abs/1410.6072}{arXiv:1410.6072}.
+
+\bibitem{EU}
+H. Eisenmann and A. Uschmajew,
+\emph{Maximum relative distance between real rank-two and rank-one tensors},
+Annali di Matematica Pura ed Applicata (2023).
+\href{https://arxiv.org/abs/2111.12611}{arXiv:2111.12611}.
+
+\bibitem{HM}
+A. W. Harrow and A. Montanaro,
+\emph{Testing product states, quantum Merlin--Arthur games and tensor optimization},
+Journal of the ACM (2013).
+\href{https://arxiv.org/abs/1001.0017}{arXiv:1001.0017}.
+
+\bibitem{SW}
+M. Soleimanifar and J. Wright,
+\emph{Testing matrix product states},
+in SODA 2022.
+\href{https://arxiv.org/abs/2201.01824}{arXiv:2201.01824}.
+
+\end{thebibliography}
+
+\end{document}

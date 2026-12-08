@@ -1,0 +1,86 @@
+
+== verify_exact_all_cuts.py ==
+PASS {'GHZ': (2, 5, 2, 0), 'W': (7, 5, 2, 0), 'two bad sites': (18, 4, 6, 2), 'large cores': (4, 0, 4, 0)}
+{'cut-ranks': 188, 'full-Schur': 324, 'site-products': 48, 'cross-commutators': 117, 'same-site-exceptions': 2, 'necessity-of-large-core': 8, 'quartic-jet-weights': 60, 'different-site-products': 46, 'ordered-chain': 8}
+
+== verify_uniform_nuclear.py ==
+Gaussian integer 3x3 minor in actual physical block: 952
+W witness pairing; real upper bound matches: 31
+complex finite phase averaging rejects off-sector: 558
+complex ordered pairing; sqrt(k!) normalization: 2
+direct color-local projected physical coefficients: 11262
+forbidden global weight projection raises rank: 1
+mask Frobenius second moment with multiplicities: 2
+ordered mask exact coefficient recovery: 444
+real injective witness; exact Pythagorean points: 620
+PASS 13872 independent nuclear-bound controls
+
+== verify_profiles_exact.py ==
+named-allocation block rank sums: {(False, False): 9, (False, True): 11, (True, False): 11, (True, True): 9}
+Delta Fock isometry: 1
+Gamma and Delta commute exactly: 1
+complex Gram realization singular spectrum moments: 4
+complex collective Gram invariant: 36
+complex fair-split variance: 1
+cross-class half collective separation: 2
+cross-class normalized deficit positive: 4
+diffuse square-error scaling: 64
+exact simultaneous desired jet: 19
+full lift one-particle contraction: 2
+hard-core lift factors through Delta on every diffuse cut: 480
+higher jet powers vanish: 27
+intended singular Gram: 2
+jet evaluation nodes unisolvent: 3
+physical full-lift contraction: 2
+realized split Gram exactly half: 64
+same nonzero squared singular values: 1
+simultaneous rank bound of summed tagged physical lifts: 64
+translation/derivative rank agrees with Fock split: 4
+PASS: 781 exact independent assertions
+
+== verify_profiles_numeric.py ==
+sites 514 largest between-class tested product overlap 0.015071101596851577
+sites 8194 largest between-class tested product overlap 3.361378164270793e-09
+sites 32770 largest between-class tested product overlap 1.9822131812026087e-18
+atomic ╫ coherent full/half Gram 900
+divergent classes separate on both halves 576
+exact translate-space rank 1
+fresh coloring splits diffuse energy 20
+full isometric split 300
+hard fixture: parity sampling can lose entire mode 1
+individual exact Fock polynomial evaluations 156
+normalized second-quantized projection intertwines 60
+product half evaluation retains atom rank 12
+rank additivity of separated jet and remote product 42
+singular half-Gram compact realization 4
+slow named-site exhaustion matters 4
+zero overlap need not imply different class 3
+PASS 2079 profile controls
+
+== verify_average_cuts.py ==
+balanced color union is iid fair 186
+conditioning loss actually sharp 162
+conjugated tensor pairing 225
+crossed-rank sharpness and noisy local tail 135
+disjoint EPR plus dust cut Gram is diagonal 135
+normalized tail squared matches physical dust 135
+positive intersection of correlated good events 140
+rare named assignment conditional mean bound 360
+spectral norm bound after contracting A 225
+two balanced unions intersect in prescribed S 3367
+PASS 5070 independent exact checks
+
+== verify_square_root_obstruction.py ==
+PASS: 517 exact controls
+
+== verify_rank_tester.py ==
+distinct-eigenlabel lower bound 540
+fair-average Jensen lower bound 150
+paired-state cut rejection 6820
+paired-state exact fair-average inequality 25
+perfect completeness exactly at rank r 540
+probability range 540
+signed permutation trace equals exterior probability 540
+PASS 9155 exact tester checks
+
+PASS: all seven finite control suites
