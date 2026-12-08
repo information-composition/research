@@ -12,7 +12,7 @@ This repository is the public archive: open preprints, complete LaTeX sources, a
 If a finite quantum helper enables an exact transformation between strictly positive classical statistical experiments, a finite classical helper can enable it too. For arbitrarily many finite hypotheses, faithful quantum helpers have faithful classical replacements; in the normalized singular case, the exact support-intersection and inclusion relations are preserved. No bound on the classical helper's size is asserted.
 
 - [Paper (PDF)](release-007/positive_quantum_catalysis.pdf) · [LaTeX](release-007/positive_quantum_catalysis.tex) · [Exact-arithmetic stress tests](release-007/verification/README.md)
-- [Release archive](https://github.com/information-composition/research/releases/tag/release-007)
+- [DOI](https://doi.org/10.5281/zenodo.24963138) · [Release archive](https://github.com/information-composition/research/releases/tag/release-007) · [Release page](https://information-composition.com/releases/007/)
 
 ### [006 · Compressed Gorenstein Hilbert schemes](https://github.com/information-composition/research/releases/tag/release-006)
 *6 December 2026 · Algebraic geometry*
