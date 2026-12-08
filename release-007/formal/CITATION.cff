@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this Lean proof, please cite the paper and its formal verification supplement."
+type: software
+title: "Finite quantum catalysts give no exact advantage in positive classical statistical comparison: Lean 4 formalization"
+authors:
+  - family-names: Cala
+    given-names: Erald
+    affiliation: Information Composition
+version: "1.1"
+date-released: "2026-12-08"
+doi: 10.5281/zenodo.24978050
+url: https://github.com/information-composition/research/tree/main/release-007/formal
+repository-code: https://github.com/information-composition/research
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Finite quantum catalysts give no exact advantage in positive classical statistical comparison"
+  authors:
+    - family-names: Cala
+      given-names: Erald
+      affiliation: Information Composition
+  year: 2026
+  doi: 10.5281/zenodo.24978050
+  url: https://doi.org/10.5281/zenodo.24978050

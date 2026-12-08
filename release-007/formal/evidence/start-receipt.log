@@ -1,0 +1,8 @@
+2026-12-08T08:29:33Z
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+compiled project files at start: 0
+Coverage PASS: all 407 shipped modules reached from Release007.lean (11 independent import leaves).
+MemTotal:       10206444 kB
+9
+build_seconds=1239

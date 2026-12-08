@@ -1,0 +1,29 @@
+Information Composition — Release 007, Lean 4 supplement
+Erald Cala, 2026
+
+Original formal proof source and supplementary replay software are offered under
+the Apache License, Version 2.0, to the extent copyright applies.
+
+The mathematical manuscript and its LaTeX source, which are separate from this
+software package, remain licensed under CC BY 4.0.
+
+External software (not bundled):
+- Lean 4.28.0 by the Lean FRO and contributors; Apache-2.0.
+  https://github.com/leanprover/lean4
+- mathlib4 4.28.0 by the mathlib community; Apache-2.0.
+  https://github.com/leanprover-community/mathlib4
+- The dependency graph is pinned in lake-manifest.json. Each external project
+  retains its upstream copyright and license terms.
+- run_kernel_replay.py can obtain a single official LeanChecker source file;
+  its exact upstream revision and hashes are hardcoded. The source and its
+  unchanged upstream notices are not redistributed in this package.
+
+The mathematics uses, among other established results, the strict multivariate
+classical comparison theorem of Farooq, Fritz, Haapasalo and Tomamichel,
+Theorem 19, arXiv:2301.07353. The known strict-positive common-support result
+is proved here in Lean solely to remove an external formal proof dependency;
+its mathematical priority remains with the cited authors.
+
+Development used autonomous AI research and proof-engineering systems under
+Erald Cala's direction and editorial responsibility. This is a formal
+verification supplement, not evidence of journal acceptance or external peer review.

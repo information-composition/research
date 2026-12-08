@@ -1,0 +1,2 @@
+CheckAxiom.lean:8:0: error: Project declares a new axiom: Release007.NegativeSmokeAxiom.illicit (module Release007.NegativeSmokeAxiom)
+CheckSorry.lean:8:0: error: Unexpected axiom sorryAx reachable from Release007.NegativeSmokeSorry.illicit

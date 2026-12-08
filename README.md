@@ -9,10 +9,11 @@ This repository is the public archive: open preprints, complete LaTeX sources, a
 ### [007 · Quantum catalysts and classical comparison](https://github.com/information-composition/research/releases/tag/release-007)
 *8 December 2026 · Quantum information theory*
 
-If a finite quantum helper enables an exact transformation between strictly positive classical statistical experiments, a finite classical helper can enable it too. For arbitrarily many finite hypotheses, faithful quantum helpers have faithful classical replacements; in the normalized singular case, the exact support-intersection and inclusion relations are preserved. No bound on the classical helper's size is asserted.
+If a finite quantum helper enables an exact transformation between strictly positive classical statistical experiments, a finite classical helper can enable it too. For arbitrarily many finite hypotheses, faithful quantum helpers have faithful classical replacements; in the normalized singular case, the exact support-intersection and inclusion relations are preserved. No bound on the classical helper's size is asserted. The three theorem statements are now fully machine-checked in Lean 4, without extra assumptions.
 
 - [Paper (PDF)](release-007/positive_quantum_catalysis.pdf) · [LaTeX](release-007/positive_quantum_catalysis.tex) · [Exact-arithmetic stress tests](release-007/verification/README.md)
-- [DOI](https://doi.org/10.5281/zenodo.24963138) · [Release archive](https://github.com/information-composition/research/releases/tag/release-007) · [Release page](https://information-composition.com/releases/007/)
+- [Lean proof and replay](release-007/formal/README.md) | [Verification report](release-007/formal/VERIFICATION.md)
+- [DOI](https://doi.org/10.5281/zenodo.24978050) · [Release archive](https://github.com/information-composition/research/releases/tag/release-007) · [Release page](https://information-composition.com/releases/007/)
 
 ### [006 · Compressed Gorenstein Hilbert schemes](https://github.com/information-composition/research/releases/tag/release-006)
 *6 December 2026 · Algebraic geometry*

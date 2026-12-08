@@ -1,0 +1,8 @@
+* text=auto eol=lf
+Release007/*.lean -text
+/*.lean -text
+/lakefile.toml -text
+/lake-manifest.json -text
+/lean-toolchain -text
+/*.py -text
+evidence/* -text

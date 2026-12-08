@@ -1,0 +1,18 @@
+Official LeanChecker.Replay source verified: 683aa50571aab22bc99d8f25b2cd7c4c30805319
+Selected 6618 Release007 declarations (4608 theorem declarations, 407 declaring modules).
+Excluded 13 runtime-only, non-theorem entries; no logical declaration refers to any of them.
+  runtime-only: Release007.StrictRaw.Experiment.telescope._unsafe_rec
+  runtime-only: Release007.Harmonic.IrredTree.blocks._unsafe_rec
+  runtime-only: Release007.Harmonic.wordsMul._unsafe_rec
+  runtime-only: Release007.StrictRaw.FFHT.letterCount._unsafe_rec
+  runtime-only: Release007.Analytic.dirLaw._unsafe_rec
+  runtime-only: Release007.Analytic.dirAvg._unsafe_rec
+  runtime-only: Release007.Analytic.rise._unsafe_rec
+  runtime-only: Release007.StrictRaw.tensor._unsafe_rec
+  runtime-only: Release007.Harmonic.PrefixTree.atLevel._unsafe_rec
+  runtime-only: Release007.Harmonic.PrefixTree.cells._unsafe_rec
+  runtime-only: Release007.StrictRaw.Copies._unsafe_rec
+  runtime-only: Release007.StrictRaw.repeatLetter._unsafe_rec
+  runtime-only: Release007.StrictRaw.Experiment.pool._unsafe_rec
+External-only environment: 4884 modules; zero project constants present. Replaying.
+Whole-project kernel replay PASS: 6618 declarations, 4608 theorem declarations, 407 project modules; all theorem declarations included; runtime-only entries reported separately.
