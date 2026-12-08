@@ -1,0 +1,7 @@
+[PASS] Seam 0 (AST zero-float & stdlib-only purity): {'float_literals': 0, 'complex_literals': 0, 'forbidden_calls': 0, 'forbidden_imports': 0}
+[PASS] Seam 1 (Sec 3.3 synchronized tangency-guard grids & Sec 4.3 Bernstein logistic quotient)
+[PASS] Seam 2 (Sec 5 noncommuting k=6 3x3 & 4x4 free word extraction, metric splitting & eq (29))
+[PASS] Seam 3 (Sec 6 Newton hull under sign cancellations & k=5 simultaneous cyclic absorption)
+[PASS] Seam 4 (Sec 7 pooled Petz cocycle, unused flags, e^lambda convolution & n=4,5 erosion)
+[PASS] Seam 5 (Sec 8.2 noncommuting non-orthogonal k=5 Schur shorting, nerve & preorder)
+ALL CLEAN-ROOM ZERO-FLOAT ADVERSARIAL STRESS TESTS PASSED.

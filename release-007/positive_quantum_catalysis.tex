@@ -1,0 +1,2242 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.85in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Finite quantum catalysts give no exact advantage in positive classical statistical comparison},
+  pdfauthor={Erald Cala},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Finite quantum catalysts give no exact advantage in positive classical statistical comparison}
+\author{Erald Cala\\ Information Composition}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\emph{Information Composition Release 007, December 2026.}
+
+\subsection{Abstract}\label{abstract}
+
+A catalytic comparison of classical statistical experiments uses an
+auxiliary experiment whose conditional state is returned exactly and
+independently of the output, for each hypothesis. We show that
+permitting noncommuting finite-dimensional quantum conditional states
+does not enlarge exact catalytic convertibility of strictly positive
+finite classical experiments, with an arbitrary finite number of
+hypotheses. A faithful quantum catalyst can always be replaced by a
+finite faithful classical catalyst, also for trace-nonincreasing
+transformations of raw positive row tables. For normalized experiments
+and possibly singular quantum witnesses we preserve the exact
+support-intersection nerve and support-inclusion preorder of the
+catalyst. The proof establishes a stronger selected-grade comparison
+theorem with an exact convolution identity for the classical helper's
+grade masses. It combines finite simultaneous binary testing-curve
+interpolation, a noncommuting auxiliary harmonic mean which isolates
+ordered relative-operator words, and inductive separation of boundary
+comparisons into independent tensor factors. A known strict spectral
+comparison theorem is used only for strict residual comparisons. All
+equality-boundary conversions are actual finite maps, not limiting
+conversions.
+
+\subsection{Introduction and relation to earlier
+work}\label{introduction-and-relation-to-earlier-work}
+
+Comparing two statistical experiments asks whether a single stochastic
+postprocessing rule maps the conditional laws of one to those of the
+other under every hypothesis. In a catalytic comparison the
+postprocessing rule may also act on an auxiliary experiment: its
+conditional law must be restored exactly, and the physical output and
+auxiliary must be independent conditional on each hypothesis. A quantum
+auxiliary can instead contain noncommuting density operators. This
+raises the question whether, when both physical experiments are
+classical, such noncommutativity enables exact comparisons unavailable
+to classical auxiliaries.
+
+The distinction between strict and boundary comparisons is essential.
+Farooq, Fritz, Haapasalo and Tomamichel {[}FFHT{]} prove multivariate
+classical large-sample comparison under strict moment, tropical and
+derivative inequalities; their Remark 21 then supplies finite exact
+classical catalysts. Their weak comparison (Theorem 22) allows
+approximation of the target. Neither statement alone yields finite exact
+replacement on all equality boundaries. Verhagen, Tomamichel and
+Haapasalo {[}VTH{]} extend the classical theory to varying support
+restrictions. Verhagen's subsequent thesis {[}Verhagen{]} reviews
+classical and quantum comparison regimes and separates the remaining
+general quantum questions. Our results concern positive
+\textbf{classical physical} tables only; they do not settle the general
+quantum-endpoint comparison problem.
+
+For two hypotheses there is substantial earlier overlap. The exact
+vector trumping theorems {[}Klimesh, Turgut{]}, together with
+rational-reference splitting as in {[}Brandao{]} and quantum data
+processing and sufficiency, imply a faithful normalized binary
+rational-reference special case. More recently, Gour {[}Gour{]}
+distinguishes binary testing dominance from quantum channel comparison
+and proves an additivity result for Lorenz extensions with a classical
+tensor factor. The binary testing-curve measure representation in that
+work also furnishes a classical surrogate, potentially with continuous
+support, for any faithful binary quantum auxiliary: it reproduces the
+shifted testing curves when tensored with a finite classical experiment.
+It need not be finitely supported. Our binary interpolation constructs
+one finite replacement preserving the necessary equalities across a
+finite system of actual maps, and the multivariate induction treats all
+hypotheses simultaneously rather than replacing each pair independently.
+
+It is important to exclude a vacuous reading of the result: if a
+completely unrestricted state-indexed helper were allowed to reveal the
+hypothesis perfectly, a classical helper consisting of distinct
+deterministic labels would trivially implement any normalized comparison
+by resampling. The content here is preservation of faithfulness and, for
+possibly singular catalysts, preservation of the complete intersection
+pattern of supports and the support-inclusion preorder. These conditions
+do not assert preservation of quantitative distinguishability,
+Hilbert-space geometry, alphabet size, or efficiency.
+
+The main results below establish finite exact product-return replacement
+without imposing a strict gap among the hypotheses. The induction
+simultaneously tracks classical helper grade masses and the total-grade
+comparisons on which the maps are known. This allows exact tensor-factor
+replacements on neutral sectors and strict comparison only for genuinely
+strict residuals.
+
+\subsection{1. Main statements and
+conventions}\label{main-statements-and-conventions}
+
+A raw positive classical experiment on \(k\) hypotheses is a finite
+table \(P=(p_i(x))\), \(i=1,\ldots,k\), \(x\) in a finite alphabet, with
+every entry strictly positive. Rows need not sum to one. A normalized
+experiment has each row sum one. Unless explicitly treating an empty
+sector, alphabets are nonempty. For two such tables \(P,Q\), a classical
+substochastic converter is a nonnegative kernel \(K(y|x)\) with
+\(\sum_y K(y|x)\le1\) and \(\sum_x K(y|x)p_i(x)=q_i(y)\) for every
+\(i,y\). It is stochastic when capacity equals one.
+
+A classical catalytic converter replaces the columns by \(p_i(x)r_i(l)\)
+and \(q_i(y)r_i(l')\), where \(r_i\) are normalized finite rows. The
+helper is \emph{faithful} if \(r_i(l)>0\) for every row and letter. The
+output is the exact product \(Q_i\otimes R_i\), not just matching
+catalyst marginals.
+
+A quantum catalyst consists of density matrices \(\tau_i\) on a
+finite-dimensional Hilbert space. Its exact successful conversion is
+specified by finitely many Kraus operators \(K_{y|x,\nu}\) with \[
+ \sum_{y,\nu}K_{y|x,\nu}^{*}K_{y|x,\nu}\le I,\qquad
+ \sum_{x,\nu}p_i(x)K_{y|x,\nu}\tau_i K_{y|x,\nu}^{*}
+   =q_i(y)\tau_i. \tag{1}
+\] The first inequality is trace-nonincreasing (TNI); equality is
+trace-preserving (TP). We use completely positive (CP) maps throughout.
+Physical classical registers can be dephased, so homogeneous Kraus
+operators as in (1) entail no loss of generality. The quantum helper is
+faithful if every \(\tau_i>0\).
+
+\textbf{Theorem 1 (faithful finite memory).} Let \(k\) be any finite
+positive integer. Suppose strictly positive raw finite classical tables
+\(P,Q\) admit an exact finite faithful quantum catalyst satisfying (1).
+Then they admit a finite faithful classical catalyst with an exact
+substochastic product-return converter
+\(P\otimes R\longrightarrow Q\otimes R\). If input and output row masses
+match in every hypothesis, the converter is stochastic.
+
+\textbf{Theorem 2 (singular finite memory, normalized comparison).} Let
+\(P,Q\) be strictly positive normalized finite classical experiments on
+any finite number of hypotheses. If a tuple of finite-dimensional
+(possibly singular) density matrices \((\tau_i)\) satisfies (1) with TP,
+there is a finite classical catalyst and exact stochastic product-return
+converter having precisely the same support-intersection nerve and
+support-inclusion preorder as \((\tau_i)\). Here \[
+ \mathcal N(\tau)=\{\,\varnothing\ne L\subseteq[k]:
+                   \bigcap_{i\in L}\operatorname{supp}\tau_i\ne\{0\}\,\},
+ \qquad i\preccurlyeq j\ \Longleftrightarrow\
+                  \operatorname{supp}\tau_i\subseteq\operatorname{supp}\tau_j .
+\] For a classical tuple these mean common positive letters and
+inclusion of positive-letter supports. If the total common quantum
+support is nonzero, there is also a faithful classical replacement,
+without requiring it to retain distinct support-inclusion relations
+(faithful rows all have the same support).
+
+Both theorems concern strictly positive \emph{physical} tables. They do
+not assert an upper bound on the size of the classical catalyst, nor
+address arbitrary physical zeros, infinite-dimensional quantum memory,
+or approximate/correlated catalyst return. Theorem 2 uses normalized TP;
+we do not claim its singular-memory extension for unequal raw row
+masses.
+
+The proof of Theorem 1 proceeds through a stronger induction which
+tracks exact helper grade masses.
+
+\subsubsection{1.1. The selected-grade comparison
+theorem}\label{the-selected-grade-comparison-theorem}
+
+Let \(\Gamma\) be a finitely generated torsion-free additive abelian
+group, isomorphic (noncanonically) to \(\mathbb Z^r\). Each physical
+letter \(x\) has grade \(a(x)\in\Gamma\) and output \(y\) grade
+\(a'(y)\). A quantum helper may consist of flags \(c\), each carrying a
+nonzero finite Hilbert block and raw faithful positive matrices
+\(H_{i,c}\), with \(\sum_c\operatorname{tr}H_{i,c}=1\) for each \(i\).
+Its flag grade is \(g_c\in\Gamma\). Let \(C=\{g_c:c\}\) and the row
+grade-mass polynomial \[
+ h_i(z)=\sum_c z^{g_c}\operatorname{tr}H_{i,c}
+\] in the real group algebra \(\mathbb R[\Gamma]\). Its coefficients are
+strictly positive on exactly \(C\), and sum to one. Several flags may
+share a grade. Input occurrences at total grade \(T\) consist of the
+FULL Cartesian pairs \((x,c)\) with \(a(x)+g_c=T\), with raw quantum
+blocks \(p_i(x)H_{i,c}\), and output analogously \(q_i(y)H_{i,c}\). A
+grade-preserving comparison means one homogeneous CP TNI map for each
+such selected total grade, giving exact raw block output equations.
+
+For a set \(U\subseteq\Gamma\) and finite nonempty \(B\subseteq\Gamma\),
+define its selection erosion \[
+ U\ominus B=\{T\in\Gamma:T-b\in U\text{ for every }b\in B\}.
+\] Set sums are Minkowski sums; polynomial products correspond to
+convolution of grade masses, with \(z^a z^b=z^{a+b}\).
+
+\textbf{Theorem 3 (selected grades with exact mass convolution).}
+Consider \(n\) hypotheses, strictly positive raw finite \(P,Q\), and
+faithful normalized block helper as just defined. Let
+\(U\subseteq\Gamma\) be arbitrary. Suppose there are actual exact CP TNI
+maps of the full Cartesian restrictions at every \(T\in U\), with no
+requirement outside \(U\). Then there exists a finite faithful
+normalized classical helper with grades in \(\Gamma\) such that: 1. Its
+grade support is exactly \(C+B\) for some finite nonempty set \(B\). 2.
+Its row grade-mass polynomial is exactly \(h_i b_i\), where \(b_i\) is a
+probability polynomial with strictly positive coefficients on precisely
+the same set \(B\) for every \(i\). 3. It admits actual exact classical
+TNI conversion of the full Cartesian restrictions at every
+\(T\in U\ominus B\).
+
+Empty-occurrence sectors are harmless. Source-only sectors may be
+discarded; a target without source is impossible when the sector is
+assumed valid. No conversion outside the final selected set is asserted.
+The group may be embedded densely in a real vector space; no
+commensurability assumption. The exact convolution, not just support
+expansion, will control the selected boundaries inside the induction.
+
+Taking the trivial group and all its grades selected gives Theorem 1.
+Section 2 introduces common tools; Sections 3--4 prove the binary base
+and strict residual gluing; Section 5 derives exact local quantum-prefix
+maps using a free auxiliary harmonic mean. Sections 6--7 prove Theorem 3
+by induction, including its equality boundaries. Section 8 proves the
+singular extension and discusses scope.
+
+\subsection{2. Preliminary facts and
+notation}\label{preliminary-facts-and-notation}
+
+A useful more general comparison has a finite collection of nonzero flag
+spaces \(V_c\) and raw positive definite block states \(H_{i,c}\). In
+each of finitely many comparisons \(T\), the input consists of allowed
+occurrences \((x,c)\) and output of allowed occurrences \((y,d)\), with
+positive scalar coefficients \(a_i(x),b_i(y)\). A repeated physical
+label can be renamed when necessary; the coefficients may depend on the
+occurrence. The same \(H_{i,c}\) is used wherever its flag occurs. There
+are actual CP TNI equations \[
+  \sum_{x,c,\nu} a_i(x) K^{T}_{y,d|x,c,\nu} H_{i,c}
+                                  K^{T*}_{y,d|x,c,\nu}
+       =b_i(y)H_{i,d}. \tag{2}
+\] Capacity holds on each occurrence. Equivalently, one CP TNI map on
+direct-sum input spaces sends \(X_i^T=\bigoplus_{(x,c)}a_i(x)H_{i,c}\)
+to \(Y_i^T=\bigoplus_{(y,d)}b_i(y)H_{i,d}\), with output dephased. Extra
+conservation of an additive grade is expressed by treating each allowed
+total grade as a separate comparison. Flag labels can carry fixed
+grades, preserved when they are refined into classical letters. A
+\emph{Cartesian} graded comparison means specifically that every
+physical \(x\) pairs with every flag, and the comparisons \(T\) are
+exactly the total sums of the physical and flag grades. General (2) need
+not be Cartesian.
+
+\textbf{Mass dichotomy.} If (2) has nonempty input, its total trace gaps
+are either all zero or all strictly positive. Indeed the gap for \(i\)
+is the sum, over input occurrences, of \[
+ a_i(x)\operatorname{tr}\{H_{i,c}(I-\sum_{y,d,\nu}K^*K)\}\ge0 .
+\] A zero gap forces every capacity defect to vanish because the
+coefficients and states are faithful. Thus all gaps vanish and the map
+is TP. A target without input is impossible by its exact positive output
+equations; a source without target is discarded. This gives the same
+dichotomy for (1). Equal raw row masses can be normalized separately,
+with the same scaling on input and output.
+
+For a finite positive classical table \(A=(a_i(z))\) put \[
+ Z_A(\alpha)=\sum_z\prod_i a_i(z)^{\alpha_i}
+       \quad(\textstyle\sum_i\alpha_i=1),\qquad
+ h_A(\beta)=\max_z\sum_i\beta_i\log a_i(z)
+       \quad(\textstyle\sum_i\beta_i=0).
+\] An empty target has zero moment and maximum \(-\infty\). The
+\textbf{central} domain is the simplex \(\alpha_i\ge0\), excluding its
+vertices for strict moment conditions. The \textbf{exterior} domain is
+\[
+ \alpha=e_a+t\beta,\quad t>0,\quad
+ \beta=e_a-\sum_{j\ne a}u_j e_j,\quad u_j\ge0,\quad\sum_{j\ne a}u_j=1. \tag{3}
+\] The positive denominator weights define the active denominator set
+\(J\); the active states are \(a\cup J\). We call a one-denominator
+direction a corner. A maximum \(h_A(\beta)\) is a tropical score; this
+is only a name for a maximum of finitely many linear functions. The
+direction family is compact, either with the normalization (3) or with
+unit Euclidean length. Tensor products multiply \(Z\) and add \(h\);
+direct sum adds \(Z\) and takes the maximum of \(h\). A positive scalar
+depending on row \(i\), applied to both sides of a comparison, has the
+corresponding common multiplicative effect on \(Z\) and additive effect
+on \(h\).
+
+We use the following established strict comparison theorem, with the
+row/column convention transposed if necessary.
+
+\textbf{Strict classical comparison
+(Farooq--Fritz--Haapasalo--Tomamichel {[}FFHT{]}).} If normalized
+strictly positive \(A,B\) have \[
+\begin{aligned}
+ Z_A(\alpha)&< Z_B(\alpha) &&\text{on the nonvertex central domain},\\
+ Z_A(e_a+t\beta)&>Z_B(e_a+t\beta) &&\text{on every exterior direction/order},\\
+ h_A(\beta)&>h_B(\beta) &&\text{for every direction in (3)},\\
+ D(A_i\Vert A_j)&>D(B_i\Vert B_j) &&(i\ne j),
+\end{aligned} \tag{4}
+\] then they admit a finite faithful exact classical catalyst. This is
+Theorem 19 and Remark 21 of {[}FFHT, arXiv:2301.07353v2, equations
+(139)--(147){]}, where the divergences are normalized logarithms of
+these moments. Their theorem gives an exact ordinary comparison of
+sufficiently large equal powers. For completeness, passage from
+\(A^n\to B^n\) to a catalyst uses the normalized disjoint sum \[
+ \frac1n\bigoplus_{s=0}^{n-1} A^{\otimes(n-1-s)}\otimes B^{\otimes s},
+\] shifting its summands and using the \(n\)-copy map on the one
+wraparound. Each row is finite positive on its alphabet. This is
+\emph{not} a nonstrict comparison theorem.
+
+We also use the following standard results: the finite binary Blackwell
+criterion (convex tests of a likelihood ratio with its reference-row
+weights; {[}Blackwell{]}); the finite-dimensional Rellich analytic
+unitary eigendecomposition for a real-analytic Hermitian pencil on an
+open real interval ({[}Rellich{]}, restated explicitly in {[}BN, Theorem
+1.1{]}); the Umegaki relative entropy DPI and Petz equality/sufficiency
+theorem ({[}Petz86, Petz88{]}); and sandwiched Rényi DPI at order
+\(s>1\) and its equality/sufficiency implication ({[}Beigi, Jenčová{]}).
+We will spell out the exact consequences of these facts.
+
+\subsection{3. Simultaneous binary replacement with arbitrary finite
+incidence and
+grades}\label{simultaneous-binary-replacement-with-arbitrary-finite-incidence-and-grades}
+
+\textbf{Lemma 3.1.} Suppose there are two retained hypotheses in (2) and
+all block pairs are faithful. There exist finite faithful classical raw
+tables \(R_i(c,l)\) on each flag, with exactly
+\(\sum_l R_i(c,l)=\operatorname{tr}H_{i,c}\), and actual substochastic
+converters for EVERY member of the finite comparison family. All
+original flag grades are preserved, and no commensurability of shifts is
+needed.
+
+\emph{Proof.} Define the convex hinge \[
+ g_c(t)=\operatorname{tr}(H_{1,c}-tH_{2,c})_+,\quad t>0,
+\] where the subscript denotes positive part. Its exact two outer tails
+are \(\operatorname{tr}H_1-t\operatorname{tr}H_2\) below the least
+generalized eigenvalue, and zero above the greatest. For a comparison
+\(T\) form the direct-sum pencils \[
+ X_T(t)=\bigoplus_{(x,c)}a_1(x)[H_{1,c}-(t/r_x)H_{2,c}],\quad
+ Y_T(t)=\bigoplus_{(y,d)}b_1(y)[H_{1,d}-(t/r'_y)H_{2,d}],
+\] where \(r_x=a_1(x)/a_2(x)\) and \(r'_y=b_1(y)/b_2(y)\). The same CP
+TNI map sends \(X_T(t)\) to \(Y_T(t)\) at every \(t\), so each of the
+finite list of tests \[
+ F_{T,\pm}(t)=\operatorname{tr}X_T(t)_\pm-
+                       \operatorname{tr}Y_T(t)_\pm\ge0 \tag{5}
+\] holds. The minus test differs from the plus by an affine function of
+\(t\) (the two raw trace deficits).
+
+We seek finite convex piecewise-linear replacements \(g'_c\) with the
+exact outer tails, preserving all (5). Then write \[
+ g'_c(t)=\sum_l d_{c,l}(\lambda_{c,l}-t)_+,\qquad
+ d_{c,l}>0,\ \lambda_{c,l}>0.
+\] The slope jumps give these coefficients; zero jumps are omitted.
+Exact tails give \(\sum d_{c,l}=\operatorname{tr}H_{2,c}\),
+\(\sum\lambda_{c,l}d_{c,l}=\operatorname{tr}H_{1,c}\). Set \(R_2=d\),
+\(R_1=\lambda d\). Both (5) imply ordinary binary comparison after
+adding one target trash column of the two row deficits: its extra hinge
+is \((\Delta_1-t\Delta_2)_+\), and (5) says the plus difference is at
+least both 0 and this affine expression. Equal-total binary Blackwell
+then applies, including a possible zero entry in that trash column by
+the usual posterior/convex-order criterion. Delete trash; the resulting
+map is TNI. For clarity, the binary criterion itself follows from convex
+order of the posterior with prior 1/2 on the two hypotheses (or a
+normalized likelihood ratio); all convex functions on a finite
+one-dimensional support are affine plus nonnegative combinations of
+hinges. Convex order is exactly existence of the corresponding
+martingale coupling, equivalently the stochastic Blackwell map. Thus
+only the simultaneous interpolation matters.
+
+\subsubsection{3.1. Analytic pieces and their irreducible
+representations}\label{analytic-pieces-and-their-irreducible-representations}
+
+Divide the positive \(t\)-axis of a flag into its finitely many sign
+bands, separated by generalized eigenvalues. On each interior band
+\(I\), the positive spectral projector \(P_{c,I}(t)\) of \(H_1-tH_2\) is
+real analytic, with a real-analytic extension as an orthogonal
+projection-valued function on all \(\mathbb R\). Indeed apply Rellich to
+the affine Hermitian pencil on the real line and keep the same
+eigenvalue-index subset as on \(I\). Its extension is unique by analytic
+identity. Decompose the finite-dimensional star algebra generated by
+these projections and the identity into
+\(\bigoplus_j M_{d_j}\otimes I_{m_j}\). Analytic continuation stays in
+this fixed linear subspace. Write
+\(P_{c,I}(t)=\bigoplus_j P_j(t)\otimes I_{m_j}\). Each \(P_j\) family is
+irreducible, even on any subinterval by analytic identity. Constant
+families are one-dimensional with projection 0 or 1.
+
+Let \(L_{i,j}\) be the partial trace over multiplicity of the
+compression of \(H_{i,c}\) to this algebra block. It is positive
+definite. On the sign band \(I\), \(P_j(t)\) is exactly the positive
+projector of \(L_{1,j}-tL_{2,j}\): commute/compress the original pencil
+with \(P\), preserving strict signs on its ranges, and take the partial
+trace, which preserves strict positive/negative definiteness. Hence \[
+ g_c(t)=\sum_j g_j(t),\qquad
+ g_j(t)=\operatorname{tr}(L_{1,j}-tL_{2,j})_+
+       =\operatorname{tr}[P_j(t)(L_{1,j}-tL_{2,j})]
+ \quad(t\in I). \tag{6}
+\] The last expression continues analytically across both closed
+endpoints and along the real line. Each actual hinge is convex over the
+whole line. The minus contribution on this band is
+\(g_j(t)-\operatorname{tr}L_{1,j}+t\operatorname{tr}L_{2,j}\). Outer
+bands and constant families already affine/zero.
+
+Index each nonconstant band component by \(f=(c,I,j)\). Two such
+analytic irreducible projector families are equivalent up to positive
+scale when \(P_f(t)=U P_g(t/s)U^*\) for a unitary \(U\) and \(s>0\). The
+scale is unique: two different scales would imply
+\(P_f(t)=V P_f(\gamma t)V^*\), \(\gamma>0\) not one; the first nonzero
+derivative order at 0 exists by nonconstancy and analyticity, and taking
+its Hilbert--Schmidt norm forces \(\gamma^n=1\). Fix a representative
+and scale \(s_f\) in each equivalence class. Thus families \(P_f(t/r)\)
+and \(P_g(t/r')\) in actual shifted occurrences intertwine nontrivially
+iff they have the same class and the same effective scale
+\(r s_f=r' s_g\). This statement holds even if intertwining is initially
+asserted only on an open interval: analytic identity extends it, and for
+irreducible Hermitian projection families a nonzero intertwiner is a
+scalar times unitary (its two modulus squares commute with the full
+irreducible algebras).
+
+\subsubsection{3.2. Equality intervals survive common
+grids}\label{equality-intervals-survive-common-grids}
+
+Fix one test (5) identically zero on an open interval inside a
+simultaneous sign-band piece. The direct-sum pencils there are
+invertible. For the positive test, the unique maximizing effect of
+\(\operatorname{tr}X_+\) is its positive projector \(P_X\). Equality and
+TNI imply \(\Phi^*(P_Y)=P_X\); the same Kraus maps are independent of
+\(t\). Testing on positive and negative input ranges shows
+\(P_Y K=K P_X\) for every Kraus block: on the positive range the sum of
+output positive squared norms exhausts all capacity, and on the negative
+range it is zero. For the negative test use complements, with the same
+intertwining conclusion.
+
+By (6) and the preceding equivalence classification, a nonzero Kraus
+component between irreducible projector factors connects only matching
+families and effective scales. Orthogonally project all input and output
+occurrence blocks to any one such class/scale pair; these projections
+intertwine the Kraus too. In the positive case, tracing \(X\) against
+the restricted maximizing projector produces a SEPARATE identity of sums
+of positive hinge components for that class/scale pair. Indeed
+\(\Phi^*(E_Y P_Y)=E_X P_X\) by the two intertwinings. In the negative
+case use the minus components, subtracting the exact affine terms. Each
+identity is analytic on the interval, hence on the entire common
+sign-band intersection when expressions are read as their analytic
+extensions.
+
+Choose any finite common grid for each projector scale class in variable
+\(u=t/s_f\), containing every scaled band endpoint of that class.
+Interpolate the OWN true convex component values of \(g_f\) between
+consecutive nodes within its band. For a class/scale contribution to a
+test all arguments have the SAME normalized variable \(u=t/(r s_f)\);
+the adjacent nodes lie in every participating band, because all band
+endpoints are grid knots. At the two nodes the separate analytic
+identity holds. Its interpolated sum is therefore identically zero.
+Constant contributions unchanged; subtraction of affine terms commutes
+with interpolation. All equality intervals of both signs are thus
+preserved by arbitrary such common grids.
+
+\subsubsection{3.3. Finite guards protect all other
+zeros}\label{finite-guards-protect-all-other-zeros}
+
+Choose a compact positive threshold interval containing all shifted
+finite sign bands and endpoints of every test; outside, all tails exact
+and unchanged. Each test on each simultaneous band is real analytic past
+its closed endpoints by (6), so unless identically zero it has only
+finitely many zeros. Consequently finitely many isolated zeros and
+endpoints of zero intervals need protection (include compact endpoints
+when necessary). For each such test zero \(z\) and every shifted
+occurrence/component involved in that test, put \(u=z/(rs_f)\) on the
+class's finite center list, whether or not the band contains this
+center. Choose one small relative width \(\delta>0\) such that distinct
+centers' guards \([u(1-\delta),u(1+\delta)]\) in a class are disjoint
+and contain no other scaled band endpoint (endpoint precisely at center
+allowed). Also each test guard at \(z\) contains no distinct sign
+breakpoint or other zero boundary. Finitely many strict separations
+suffice even if shifts generate a dense group.
+
+On compact positive test regions outside these open guards, the common
+positive minimum \(m_{\rm far}\) exists (any zero limit would be a
+guarded boundary, not interior of an interval of zero). If empty set use
+arbitrary positive bound. Let \(C\) exceed the total absolute
+coefficient sum of component interpolation errors in any test. Choose a
+smaller common relative width \(0<\epsilon<\delta\) so that each
+applicable protected interval half \([u(1-\epsilon),u]\),
+\([u,u(1+\epsilon)]\) has secant error less than \(m_{\rm far}/(2C)\)
+for every relevant component; uniform continuity and finite list ensure
+this. Include protected endpoints and centers as nodes, and forbid any
+other grid nodes in their interiors. Guards avoid every conflicting
+endpoint. For fixed \(\epsilon\), positive tests in \(\delta\)-guards
+but outside open \(\epsilon\)-guards have a common positive minimum
+\(m_{\rm near}\) if nonempty. Refine freely outside protected halves so
+every component secant error there is less than
+\(\min(m_{\rm far},m_{\rm near})/(2C)\). This is finite by uniform
+continuity and chosen before no other tolerance.
+
+At each test's \(\epsilon\)-guard, all its shifted nonconstant
+components interpolate on synchronized proportional halves; no unrelated
+breakpoint occurs, each half's entire test is the secant of its two true
+nonnegative endpoint values. Outside \(\epsilon\) but inside \(\delta\)
+guards, no tested component can lie in any other protected interior
+(distinct-center guards disjoint), so near tolerance applies. Outside
+\(\delta\) guards far tolerance applies. Equality intervals already
+exact by Section 3.2. All tests (5) are preserved. This order of
+choosing guards, tolerances and grids avoids any uniform zero-order
+assumption.
+
+Finally sum the component secant interpolants on each band's closed
+interval. They are convex and nonincreasing there. Endpoint values match
+the original \(g_c\) exactly. At a boundary \(\xi\) between bands, the
+new left derivative is at most the old left derivative (secant versus
+endpoint derivative of each convex component), and the new right
+derivative at least the old right derivative. Old global convexity
+supplies the ordering across the boundary. Thus \(g'_c\) is a finite
+globally convex piecewise-linear function with exact outer tails; this
+holds also at the original affine/zero outer bands. It yields the
+required \(R_i(c,l)\) and actual per-comparison converters as above.
+Normalizing helper rows where desired multiplies the two sides by
+identical row factors. For one retained hypothesis only, trace each
+actual CP branch on its positive input flag, divide by its trace and
+obtain an ordinary classical kernel directly. \(\square\)
+
+\subsection{4. Strict spectral signs and exact gluing of local partial
+converters}\label{strict-spectral-signs-and-exact-gluing-of-local-partial-converters}
+
+This section is valid for arbitrary finite \(k\). Its local hypothesis
+is an actual converter, not merely an inequality.
+
+\subsubsection{4.1. Positive quantum moment
+profiles}\label{positive-quantum-moment-profiles}
+
+For a faithful tuple \(H=(H_1,\ldots,H_k)\) define its central profile
+\[
+ M^0_\alpha(H)=\operatorname{tr}\exp(\textstyle\sum_i\alpha_i\log H_i).
+\tag{7}
+\] It is direct-sum additive and separately homogeneous of degrees
+\(\alpha_i\), and equals the scalar monomial on one-dimensional flags.
+It is smooth on the whole affine exponent plane. On the central domain
+it is nondecreasing under a TP channel applied to every state: the Gibbs
+variational formula writes its logarithm as
+\(\sup_{\rho:\operatorname{tr}\rho=1} -\sum_i\alpha_i D(\rho\Vert H_i)\),
+with the raw relative entropy
+\(D(A\Vert B)=\operatorname{tr}A(\log A-\log B)\). Apply DPI to the
+optimal input state. If equality holds, every active summand has
+equality of relative entropy because its weight is positive. Petz
+sufficiency gives reverse recovery for each pair \((\rho,H_i)\).
+Reversal also preserves \(D(H_i\Vert\rho)\). With this common faithful
+reference \(\rho\), the same Petz recovery map recovers ALL active
+\(H_i\). Consequently their mutual ordered KL gaps are zero. In an
+equal-mass comparison with all ordered KL gaps strict, (7) is therefore
+strict at every nonvertex central exponent.
+
+For exterior exponents \(\alpha=e_a+t\beta\), define \[
+\begin{aligned}
+ Q_s(A\Vert B)&=\operatorname{tr}
+       (B^{-(s-1)/(2s)} A B^{-(s-1)/(2s)})^{s},\quad s>1,\\
+ M^+_{\alpha}(H)&=\mathbb E_{W\sim {\rm Dir}(t u)}
+       Q_{1+t}(H_a\Vert\textstyle\sum_{j\in J} W_j H_j).
+\end{aligned} \tag{8}
+\] Zero denominator weights are omitted; a one-denominator Dirichlet law
+is the point mass. The Dirichlet law has positive density on the active
+simplex with parameters \(t u_j>0\). The scalar identity \[
+ \mathbb E_{W\sim{\rm Dir}(t u)}
+     (\textstyle\sum W_j b_j)^{-t}=\prod b_j^{-t u_j},\qquad b_j>0, \tag{9}
+\] follows, for example, by integrating independent gamma variables
+after separating their sum and simplex proportions. Equivalently
+substitute \(W_j=(z_j/b_j)/\sum_l(z_l/b_l)\) in the simplex density,
+with Jacobian \(\prod b_j^{-1}/(\sum z_l/b_l)^{|J|}\). The same
+substitution and the scalar denominator homogeneity of \(Q_{1+t}\) prove
+separate homogeneity of (8) in all the raw matrices:
+\(M_\alpha^+(c_i H_i)=\prod c_i^{\alpha_i} M_\alpha^+(H)\). Direct-sum
+additivity is immediate (same Dirichlet variables may be used across
+blocks). Formula (9) is therefore exactly the desired scalar monomial
+identity, even for nonintegral weights.
+
+Under CP TP, (8) is nonincreasing by pointwise sandwiched Rényi DPI. If
+some active pair \(a,j\) has strict ordered KL drop, the endpoint
+\(W=e_j\) has strict \(Q_{1+t}\) drop: equality of this sandwiched order
+implies recovery of that pair by {[}Jenčová{]}, contradicting KL
+strictness. By continuity there is strict drop in a
+positive-Dirichlet-mass neighborhood of the endpoint; the integral is
+strict. For CP TNI with all raw deficits \(d_i>0\), append one scalar
+trash output to make the map TP. Direct-sum additivity and (9) give
+\(M_\alpha^+(X)\ge M_\alpha^+(Y)+\prod d_i^{\alpha_i}>M_\alpha^+(Y)\).
+This is only a proof of a strict monotone, not a quantum trash-return
+assertion. At a zero denominator weight the profile extends
+continuously: Dirichlet moments of polynomials in \(W\) are the ratios
+of rising factorials and converge to the lower-dimensional law;
+compactness and polynomial density imply weak convergence, and the
+integrand is continuous on the faithful tuple's compact simplex. All
+finite \(t>0\) are covered.
+
+We need a uniform estimate at large \(t\). Define \[
+ h_H(\beta)=\max_{\|v\|=1}\sum_i\beta_i\log \langle v,H_i v\rangle .
+\tag{10}
+\] This is continuous in \(\beta\). For fixed finitely many faithful
+flags there exist constants \(c,C,D>0\) independent of \(t\ge1,\beta\)
+such that \[
+ c\,e^{t h_H(\beta)}
+ \ \le\ M^+_{e_a+t\beta}(H)\
+ \le\ C(1+t)^D e^{t h_H(\beta)}. \tag{11}
+\] For the lower bound, the two-outcome rank-one projective measurement
+at a maximizing \(v\), followed by scalar DPI and (9), supplies at least
+\(\langle v,H_a v\rangle e^{t h_H(\beta)}\). Faithfulness bounds its
+coefficient below. For the upper bound put \(B(W)=\sum W_jH_j\),
+\(R(W)=\max_v\langle v,H_a v\rangle/\langle v,B(W)v\rangle\). Since
+\(H_a\le R B\) and \(r=t/(1+t)\in(0,1)\), operator monotonicity of the
+negative power gives \(B^{-r}\le R^r H_a^{-r}\). The spectra of
+\(B^{-r/2}H_a B^{-r/2}\) and \(H_a^{1/2}B^{-r}H_a^{1/2}\) coincide,
+hence trace power monotonicity on PSD gives
+\(Q_{1+t}(H_a\Vert B)\le R(W)^t\operatorname{tr}H_a\). Uniform lower
+eigenvalues make the log ratio in \(v\) uniformly Lipschitz in
+\(W,\beta\) on the unit sphere. A sphere net at mesh \((1+t)^{-1}\) has
+polynomial cardinality \(C(1+t)^D\) and approximates the maximum raised
+to power \(t\) within a fixed factor. Bound the maximum over the net by
+its sum and apply (9) to each scalar term. This proves (11) uniformly;
+no measured maximizing POVM need be chosen continuously.
+
+For a finite actual comparison family with equal-mass sectors strict all
+ordered KL, and other sectors all strict deficits, choose a continuous
+positive profile \(M_c(\alpha)\) for each flag by using (7) centrally,
+(8) exterior outside a small neighborhood of vertices, and (7) also on
+some sufficiently small exterior neighborhood of each vertex, blending
+them over an annulus with the SAME scalar blend across flags. This keeps
+every desired sign strict. Indeed at \(e_a\) the derivative of (7) in
+(3) is \[
+ \sum_{j}u_j\operatorname{tr}H_a(\log H_a-\log H_j),
+\] by trace exponential differentiation. Applied to a direct-sum
+comparison, the exterior input-minus-output derivative is the weighted
+raw KL gap, uniformly positive in \(u\) for equal-mass strict sectors;
+the inward central derivative is its negative. Taylor continuity on
+finite compact direction sets gives a common sufficiently small
+neighborhood. For strict-deficit sectors exterior sign already positive
+at vertices. Thus \(M_c\) is smooth on a full neighborhood of each
+vertex within the exponent plane, with exact raw vertex values
+\(\operatorname{tr}H_{i,c}\), and the finite central/exterior signatures
+are strict with uniform linear vertex slopes in the required directions.
+Its exterior rates satisfy (11) for large \(t\).
+
+For later use, define for sector \(T\) \[
+ f_{T,c}(\alpha)=
+       \sum_{x:(x,c)\ {\rm in}}\prod a_i(x)^{\alpha_i}
+       -\sum_{y:(y,c)\ {\rm out}}\prod b_i(y)^{\alpha_i}.
+\] By direct-sum additivity and separate homogeneity,
+\(\sum_c f_{T,c}M_c\) is exactly the quantum profile gap. This proves
+the stated strict signs for such profiles.
+
+\subsubsection{4.2. Strict raw subcomparison from classical
+moments}\label{strict-raw-subcomparison-from-classical-moments}
+
+\textbf{Lemma 4.1.} For raw positive \(A,B\) with every row mass
+strictly smaller in \(B\), strict exterior moments and strict tropical
+score gaps in (3) suffice for a finite faithful exact classical TNI
+catalyst.
+
+\emph{Proof.} Write \(s_i=\sum A_i\), \(d_i=s_i-\sum B_i>0\). Choose a
+fixed symmetric strictly positive normalized \(k\)-letter signal \(D\)
+with each state having probability \(p>0\) on its own letter and
+probability \(q>0\) on others, \(p>q\), \(p+(k-1)q=1\). (For \(k=1\)
+trace conversion is trivial.) All ordered KL of \(D\) have a positive
+common lower bound \(\kappa\). By ordinary Jensen and strict weighted
+geometric mean, \(\log Z_D(e_a+t\beta)\ge\kappa t\),
+\(h_D(\beta)\ge\kappa\), and on the central simplex
+\(\log Z_D(\alpha)\le -c\,\operatorname{dist}(\alpha,\{e_i\})\) for some
+\(c>0\). The last bound uses strictness away from vertices and the
+strictly negative directional derivatives at vertices, uniform on
+compact directions.
+
+Set \(G(\alpha)=(Z_A-Z_B)/\prod d_i^{\alpha_i}\); \(G(e_i)=1\). On the
+central compact simplex \(G\le1+C\operatorname{dist}(\alpha,\{e_i\})\)
+by smoothness. On exterior \(G>0\) and \(\log G\ge-C't\) uniformly: near
+\(t=0\) smoothness and \(G=1\); on compact positive orders strictness;
+at large \(t\), the uniform strict tropical gap makes
+\(Z_A-Z_B\ge Z_A/2\) and the remaining finite positive atom weights
+bound \(Z_A/\prod d_i^{\alpha_i}\) below exponentially in \(t\). Choose
+finite large \(N\) and form normalized rows \[
+ U_i=(A_i\otimes D_i^{\otimes N})/s_i,\quad
+ V_i=((B_i\otimes D_i^{\otimes N})\oplus (d_i))/s_i .
+\] Their gap is a positive row scaling of \(G Z_D^N-1\). It is strictly
+negative centrally and positive exterior for large \(N\) by the bounds
+above. Ordered KL gaps are strictly positive as well, from the exterior
+vertex derivatives \(\partial_t\log G\) uniformly bounded below and
+\(N\kappa\). Real target tropical scores are smaller than source by
+assumption; the unspread trash score is fixed while source gains
+\(N h_D\ge N\kappa\), so it is strictly smaller too. Apply (4), then
+discard the trash column and multiply back \(s_i\). The normalized
+\(D^{\otimes N}\) and the catalyst for \(U\to V\) together supply the
+desired returned helper. \(\square\)
+
+\subsubsection{4.3. Shared local-peel gluing
+lemma}\label{shared-local-peel-gluing-lemma}
+
+\textbf{Lemma 4.2.} Consider a finite family (2) on the same faithful
+block flags. Assume every equal-mass nonempty sector has strict ordered
+raw KL gaps; every other nonempty sector has strict deficits. A sector
+with empty target is handled by discard. Suppose for EACH normalized
+exterior direction \(\beta\) there are common finite positive raw
+classical tables \(D^\beta_{i,c}\) on the flags (arbitrary positive
+trace masses), and, for each considered sector, an actual partial
+classical converter on the tables formed by its occurrences paired with
+\(D^\beta\). A partial converter uses selected fractions of input
+columns and fills a subset of whole target columns, leaving residual raw
+positive columns after zero fractions omitted. Require that the residual
+source be nonempty and its maximal \(\beta\) score strictly larger than
+residual target (possibly empty). Then there is a single finite faithful
+classical flag replacement on the original grades with exact original
+block trace masses and actual full TNI converters in all considered
+sectors.
+
+\emph{Proof.} Fix Euclidean unit normalization of exterior directions
+for the compact cover (that is, use the direction divided by its
+Euclidean norm relative to the apex-1 normalization (3); the rescaling
+is bounded). Each finite local table and map at a center retains a
+strict gap on an open neighborhood. Select finitely many centers
+\(\beta_m\) and radii \(0<r_m<1/4\) so the balls of radius \(r_m\)
+cover, and the closed balls of radius \(2r_m\) lie within neighborhoods
+where the local residual inequalities of ALL considered sectors hold
+uniformly. Call a slice good at \(\beta\) if its center distance is at
+most \(2r_m\). Define \(v_m=(1+r_m^2)\beta_m\). The identity
+\(\beta\cdot\beta_m=1-\|\beta-\beta_m\|^2/2\) shows that uniformly some
+covering good center has \(\beta\cdot v_m>1+\gamma\) while all bad
+centers have \(\beta\cdot v_m<1-\gamma\), for fixed \(\gamma>0\). On
+local slice \(m\) multiply every row \(i\), on every flag, by
+\(e^{L v_{m,i}}\), and later by a common rare weight \(\epsilon\). These
+operations preserve its actual partial maps.
+
+All pre-scaling finite nonempty slice scores and the desired quantum
+bulk rates (10) on source/target occurrences are bounded uniformly.
+Choose \(L\) large enough so the covering good residual source score
+exceeds all bad residual source/target scores and both bulk score maxima
+by a fixed \(g>0\). Empty tables need no upper bound. Other good slices
+have their own fixed strict gaps on the corresponding closed balls. In
+apex normalization this still gives a uniform positive gap. Take this
+\(L\) once and for all.
+
+Let \(h_{i,c}=\operatorname{tr}H_{i,c}\), and use the desired profiles
+\(M_c(\alpha)\) from Section 4.1. Write
+\(d_{i,c,m}=\sum_l D^{\beta_m}_{i,c}(l)>0\). For sufficiently small
+\(\epsilon>0\) reserve bulk trace budget \[
+ h'_{i,c}=h_{i,c}-\epsilon\sum_m e^{L v_{m,i}}d_{i,c,m}>0,\qquad
+ M'_c(\alpha)=M_c(\alpha)\prod_i(h'_{i,c}/h_{i,c})^{\alpha_i}. \tag{12}
+\] The \emph{formal} residual moment gap is the bulk
+\(\sum_c f_{T,c}M'_c\) plus the actual rare-slice residual gaps with
+their row multipliers. At every vertex its gap equals the original raw
+mass deficit exactly: total unpeeled formal masses are \(h\) and peeled
+masses match by actual maps. Thus in matched sectors its vertex gap is
+zero and its central/exterior derivatives remain strictly signed
+uniformly for small \(\epsilon\), by smoothness near vertices and
+original strict KL. Strict-deficit exterior signs already positive at
+vertices.
+
+The unbounded exterior issue is settled before choosing the actual rare
+weight. The row-scale error in (12), relative to \(M_c\), is bounded by
+\(C\epsilon(1+t)\exp(C\epsilon(1+t))\), since \(\|\alpha\|_1=1+2t\) and
+\(\log(h'/h)=O(\epsilon)\). By (11), any negative contribution from this
+perturbation is bounded by \[
+ C'\epsilon(1+t)^{D'}\exp[t(H_{\rm bulk}^T(\beta)+C'\epsilon)] ,
+\] where \(H_{\rm bulk}^T\) is the maximum desired bulk source/target
+score and constants are uniform. The original bulk gap has the desired
+nonnegative exterior sign at all \(t\). For large \(t\) the covering
+good residual rare-slice gap is at least
+\(\epsilon c_0\exp[t(H_{\rm bulk}^T+g)]\) by its fixed finite atoms and
+own positive gap; it also beats every bad residual term by a uniform
+exponential margin. Every other good gap is nonnegative for large \(t\).
+Choose fixed \(\epsilon_0>0\) with \(C'\epsilon_0<g/2\); one finite
+\(t_0\) works to obtain strict exterior formal gaps for all
+\(t\ge t_0\), UNIFORMLY over \(0<\epsilon\le\epsilon_0\), since
+\(\epsilon\) cancels against all perturbation/bad terms and the
+remaining exponential wins the polynomial. Choose actual \(\epsilon\)
+AFTER this \(t_0\), small enough to preserve all formal compact strict
+signs and vertex slopes (central simplex and exterior \(t\le t_0\)).
+Hence the formal residuals have all required strict finite signatures
+globally.
+
+We next realize the bulk approximately by finite positive moment tables,
+without losing those exact inequalities. On each original flag choose a
+finite sufficiently dense net of unit effect rays and give their
+rank-one projectors very small positive coefficients summing strictly
+below \(I\); add a positive remainder effect. This is a genuine finite
+POVM. The induced positive classical table \(C_c\) has row masses
+\(h_{i,c}\), and for arbitrarily small fixed \(\delta>0\) its tropical
+scores satisfy \[
+ h_{H_c}(\beta)-\delta\le h_{C_c}(\beta)\le h_{H_c}(\beta).
+\] Lower by dense ray selection and continuity. Upper for any PSD effect
+follows by rank-one decomposition and the convex homogeneous monomial
+with apex positive and denominators negative (equivalently weighted
+geometric mean superadditivity). Scale \(C_c\) rowwise to trace
+\(h'_{i,c}\), call it \(C'_c\). On the compact exponent domain of
+central and exterior \(t\le B\), the positive function
+\(M'_c/Z_{C'_c}=M_c/Z_{C_c}\) has log magnitude bounded by \[
+ K+\delta B+D_0\log(1+B) \tag{13}
+\] with fixed \(K,D_0\) independent of \(B\), by (11) and the finite
+atom lower/upper bounds for \(C_c\); bounded-order and vertex patches
+are absorbed in \(K\). It equals 1 at vertices and is smooth near them.
+
+We use a positive exponential-polynomial quotient construction. Take
+independent coordinates \(\alpha_1,\ldots,\alpha_{k-1}\) on
+\(\sum\alpha_i=1\), and set
+\(z_j=e^{\alpha_j}/(1+e^{\alpha_j})\in(0,1)\). The truncated exponent
+domain maps to a compact subset of this cube. Extend the log of the
+ratio continuously to the cube with the same bound (13) up to a fixed
+additive constant, maintaining its already smooth formula on small full
+neighborhoods of vertices. One can first prescribe the smooth formula on
+smaller closed vertex balls together with the compact domain (shrink to
+preserve range bound), extend continuously by Tietze, mollify after
+constant boundary extension and patch near the vertices. Thus positive
+smooth cube functions can approximate the ratio arbitrarily uniformly on
+compact and in \(C^1\) near vertices, with the same log range bound up
+to a fixed constant. For a smooth positive cube function \(F_c\), use
+its multivariate Bernstein polynomial \(B_n(F_c)\), SAME \(n\) for all
+flags. Standard binomial expectation and derivative finite-difference
+formulas give uniform and \(C^1\) convergence for smooth functions.
+Under the logistic coordinate substitution it has the exact quotient \[
+ B_n(F_c)(z(\alpha))=
+ \frac{\sum_{m\in\{0,\ldots,n\}^{k-1}} F_c(m/n)
+             \prod_j {n\choose m_j}\exp(\sum_j m_j\alpha_j)}
+      {\prod_j(1+\exp\alpha_j)^n}
+       =\frac{Z_{T_c}(\alpha)}{Z_S(\alpha)} . \tag{14}
+\] Numerator and common denominator are finite \emph{positive} classical
+raw moment tables: column \(m\) has row weights \(w_m e^{(m,0)_i}\) with
+binomial \(w_m\), times the scalar \(F_c(m/n)\) for numerator. Since
+\(\sum\alpha_i=1\), these are exactly (14). Their identical exponent
+supports give a globally bounded ratio between the extrema of the
+positive samples, not only a compact approximation. Multiply each
+numerator row \(i\) by \(e^{b_{i,c}}\),
+\(b_{i,c}=\log[Z_S(e_i)/Z_{T_c}(e_i)]\). Corrections tend to zero by
+vertex approximation, and make row traces exactly \(Z_S(e_i)\). The
+normalized common denominator table \(F\) has rows \(S_i/Z_S(e_i)\).
+Choose actual bulk table \[
+ C'_c\otimes (e^{b_{i,c}}T_{i,c}/Z_S(e_i))
+\] rowwise; it has trace \(h'_{i,c}\). Its moment after canceling the
+common \(Z_F\) factor equals
+\(Z_{C'_c} e^{\alpha\cdot b_c} Z_{T_c}/Z_S\), approximating \(M'_c\)
+arbitrarily on the fixed compact with exact vertices and \(C^1\)
+accuracy there. Tensor the common \(F\) into EVERY rare slice as an
+unchanged spectator, so its moment factor cancels and its tropical score
+adds equally on all tables.
+
+Finally choose the unbounded cutoff \(B\) AFTER the actual separator and
+rare weight. The corrected ratio in (14) has global log magnitude at
+most (13) plus \(O(1)+(1+2t)\max|b|\). The bulk effective target moment
+on \(t\ge B\) is therefore bounded by constant times \[
+ \exp[t(H_{\rm bulk}^T+O(\epsilon)+O(\max|b|))
+                  +K+\delta B+D_0\log(1+B)] .
+\] The good residual rare surplus
+\(\epsilon c_0\exp[t(H_{\rm bulk}^T+g)]\) beats it and bad terms
+uniformly for all \(t\ge B\) by choosing
+\(\delta,\epsilon_0,\max|b|\ll g\), then \(B\) large (fixed
+\(1/\epsilon\), polynomial \(B\)). All constants are independent of
+Bernstein degree/approximation accuracy. Only after \(B\) is chosen
+select approximation accuracy arbitrarily small, so on \(t\le B\) the
+effective finite residual profiles retain the formal strict signs and KL
+slopes: away vertices by compact positive margins, near them by exact
+vertices and \(C^1\) control. Strict tropical scores follow as well from
+the dominating good slice and own gaps of all other good slices;
+corrections small and common \(F\) cancels.
+
+The actual helper on each flag is the disjoint sum of this bulk and rare
+slices \(\epsilon e^{L v_{m,i}}D^{m}_{i,c}\otimes F_i\). Its trace is
+exactly \(h_{i,c}\) by (12). Use the actual partial maps on each rare
+slice, leaving the bulk component unpeeled and keeping \(F\) unchanged.
+Residuals have matched row masses in equal sectors, strict deficits
+otherwise. On matched nonempty residuals (4) yields a finite catalyst
+after row normalization; on strict-deficit residuals use Lemma 4.1. A
+matched sector cannot have positive residual source and empty residual
+target by equal masses. An empty target in strict case is trivial
+discard. Tensor all these FINITELY many normalized residual catalysts
+into every flag, with grade zero (each sector uses its own factor,
+others unchanged). Use the partial peels with these factors unchanged,
+and their respective exact residual maps. This yields full exact
+comparisons preserving original grades and trace masses. \(\square\)
+
+\subsection{5. Canonical harmonic boundary
+comparisons}\label{canonical-harmonic-boundary-comparisons}
+
+The strict gluing lemma needs actual local partial converters. This
+section constructs finite \emph{quantum} prefix comparisons with exact
+conserved additive grades. We will use lower-dimensional instances of
+Theorem 3 to classicalize them. The auxiliary harmonic mean used here is
+distinct from the exterior moment profile (8): its purpose is a
+particular equality-case intertwining property, not strict spectral
+comparison.
+
+\subsubsection{5.1. A noncommuting auxiliary harmonic
+mean}\label{a-noncommuting-auxiliary-harmonic-mean}
+
+Fix an active denominator set \(J\), weights \(u_j>0\) summing to one,
+and an anchor \(b\in J\). Write \(m=|J|\). If \(m=1\), use
+\(\mathcal G_u(A_b)=A_b\). Otherwise let \(d\) be at least the largest
+Hilbert-block dimension under consideration. All subsequent orthogonal
+suffix compressions have dimension at most \(d\).
+
+Construct the finite-dimensional truncated free word space with
+orthonormal basis \(e_w\) indexed by words \(w\) over
+\(J\setminus\{b\}\) of lengths \(0,\ldots,d\), and vacuum
+\(e=e_\varnothing\). Let \(C_j e_w=e_{jw}\) when \(|w|<d\), and zero
+otherwise. Each \(C_j\) is a contraction. Fix \(\epsilon=1/4\) and put
+\(R_j=I+\epsilon(C_j+C_j^*)\); then \(\frac12 I\le R_j\le\frac32 I\).
+For positive definite matrices \(A_j\) on a common space of dimension at
+most \(d\), define \[
+ \mathcal G_u(A_j:j\in J)
+ =c_u (I\otimes\langle e|)\!
+     \left[\int_{r_j>0}
+       \left(A_b^{-1}\otimes I+
+             \sum_{j\ne b}r_j A_j^{-1}\otimes R_j\right)^{-1}
+       \prod_{j\ne b}r_j^{u_j-1}\,dr\right]\!
+       (I\otimes|e\rangle). \tag{15}
+\] Here the auxiliary and positive normalization \(c_u\) are fixed for
+the entire direction and all flags/suffixes. The normalization is chosen
+to make \(\mathcal G_u(A,\ldots,A)=A\): in that case the inverse factors
+\(A\) tensor an auxiliary matrix, and the vacuum compression of its
+integral is a positive scalar. Convergence follows by comparison to the
+scalar integral of \((1+\sum r_j)^{-1}\prod r_j^{u_j-1}\), finite
+because each \(u_j>0\) and \(\sum_{j\ne b}u_j=1-u_b<1\). Faithfulness
+and the bounds on \(R_j\) give positive upper and lower comparison
+constants for the fixed tuple, so (15) is positive definite and
+convergent in finite dimension.
+
+It is congruence covariant under invertible congruences on the original
+Hilbert space. It is separately homogeneous with degrees \(u_j\):
+scaling \(A_j\) by \(t_j>0\) factors \(t_b\) out of the inverse and
+rescales variables \(r'_j=r_j t_b/t_j\); the measure contributes
+\(\prod_{j\ne b}(t_j/t_b)^{u_j}\). Thus \[
+ \mathcal G_u(t_j A_j:j\in J)=\prod_j t_j^{u_j}\mathcal G_u(A_j).
+\tag{16}
+\] In particular its scalar value is the weighted geometric mean.
+
+For rectangular \(K_l\) and positive definite \(A_{j,l}\) on
+heterogeneous input spaces, let \(B_j=\sum_l K_l A_{j,l}K_l^*>0\). Then
+\[
+ \sum_l K_l\mathcal G_u(A_{j,l}) K_l^*\ \le\
+                       \mathcal G_u(B_j). \tag{17}
+\] To see this, the ordinary parallel sum of positive matrices \(Y_j\)
+has the quadratic variational formula \[
+ v^*(\textstyle\sum_jY_j^{-1})^{-1}v
+   =\min_{\sum_j v_j=v}\sum_j v_j^*Y_jv_j,\qquad
+ v_j=Y_j^{-1}(\textstyle\sum_sY_s^{-1})^{-1}v
+       \text{ at the unique minimizer}. \tag{18}
+\] Use this on the amplified matrices \(A_b\otimes I\) for the anchor
+and \(A_j\otimes r_j^{-1}R_j^{-1}\) otherwise, and the maps
+\(K_l\otimes I\). The output minimizing decomposition pulls back to a
+feasible decomposition for each input vector; summing the minimum
+inequalities gives the amplified parallel-sum inequality for every
+\(r\). Integrate and vacuum-compress to get (17). This also gives
+\(\mathcal G_u\) of orthogonally compressed states at least the
+compression of the original mean.
+
+If (17) is equality in the quadratic form of \(v\), the integrated
+nonnegative scalar gap on \(v\otimes e\) is zero. Continuity for
+interior \(r>0\) and strictly positive integration density imply
+equality for EVERY \(r>0\) there. Moreover each pulled-back
+decomposition attains its own minimum in (18). We next use this stronger
+assertion on a suitable maximizing vector.
+
+\subsubsection{5.2. Complete ordered relative-word
+intertwining}\label{complete-ordered-relative-word-intertwining}
+
+Fix an exterior ray \(\beta=e_a-\sum_{j\in J}u_j e_j\). For a physical
+input write \[
+ E(x)=\exp(\beta\cdot\log p(x))=
+       p_a(x)/\prod_jp_j(x)^{u_j}
+\] and define output scores similarly. For any current faithful block
+tuple \(H_i\) let \[
+ \mathcal G=\mathcal G_u(H_j:j\in J),\quad
+ M=\lambda_{\max}(\mathcal G^{-1/2}H_a\mathcal G^{-1/2})>0,\quad
+ V=\ker(M\mathcal G-H_a)\ne0 . \tag{19}
+\] A current occurrence may use a compressed flag; denote its
+score/kernel by \(M_s,V_s\). In an actual coupled CP TNI comparison take
+the joint maximum \(\Lambda\) of \(E(x)M_s\) and \(E'(y)M_t\) over both
+sides. For a maximizing target \(y,t\) the exact apex and denominator
+equations, together with (16)--(17), give \[
+\begin{aligned}
+ q_a(y)H_{a,t}
+ &=\sum_{x,s,\nu}p_a(x)K H_{a,s}K^*\\
+ &\le\Lambda\sum_{x,s,\nu}
+                    \prod_j p_j(x)^{u_j} K\mathcal G_sK^*\\
+ &\le\Lambda\prod_j q_j(y)^{u_j}\mathcal G_t
+   =q_a(y)M_t\mathcal G_t.
+\end{aligned} \tag{20}
+\] Equality holds on \(v\in V_t\). The first line of inequalities is a
+sum of PSD gaps, hence each pulled-back \(K^*v\) belongs to \(V_s\) on a
+maximizing source block, and is zero for every lower source block: the
+coefficient gap of that block is strictly positive against faithful
+\(\mathcal G_s\). In particular a target strictly above all sources is
+impossible.
+
+For \(m\ge2\), write \(T_{j,s}=H_{j,s}^{-1}H_{b,s}\), \(j\ne b\). The
+equality in (17) proved above, specifically in the anchor component of
+(18), gives the identity \[
+\begin{aligned}
+ &(K^*\otimes I)
+      \left(I+\sum_{j\ne b}r_jT_{j,t}\otimes R_j\right)^{-1}
+          (v\otimes e)\\
+ &\qquad =
+      \left(I+\sum_{j\ne b}r_j\gamma_jT_{j,s}\otimes R_j\right)^{-1}
+          (K^*v\otimes e),\qquad
+   \gamma_j=\frac{q_j(y)/q_b(y)}{p_j(x)/p_b(x)}>0 .
+\end{aligned} \tag{21}
+\] Indeed the anchor minimizer is \(B_b^{-1}\) (tensored with identity)
+times the inverse amplified sum applied to \(v\otimes e\); factoring
+\(B_b\) gives the resolvent displayed. With \(B_j=q_j(y)H_{j,t}\),
+\(A_j=p_j(x)H_{j,s}\), rescale each variable by \(q_b/q_j\) to get (21).
+This holds for all positive \(r\), thus by real analytic identity near
+zero, where the inverse series converges.
+
+The coefficient of monomial \(\prod_j r_j^{\alpha_j}\) of total degree
+\(n'\) is a sum over every ORDERED word \(w=(j_1,\ldots,j_{n'})\) with
+these multiplicities, with common sign \((-1)^{n'}\) and auxiliary
+vector \(R_w e=R_{j_1}\cdots R_{j_{n'}}e\). For \(n'\le d\), project the
+auxiliary onto its length-\(n'\) word space. The only term of \(R_w e\)
+reaching that length in \(n'\) steps is the product of all creations;
+any identity or annihilation cannot reach that length. Its value is
+\(\epsilon^{n'}e_w\), since each creation prepends its letter and
+truncation does not affect this path. Distinct ordered words give
+orthogonal vectors. Thus (21) yields, individually for every word of
+length at most \(d\), \[
+ K^* T_{w,t}v=(\textstyle\prod_{j\in w}\gamma_j)T_{w,s}K^*v .
+ \tag{22}
+\] This isolates all ordered words, not only their symmetrized sums.
+
+Let \[
+ W_s=\operatorname{span}\{T_{w,s}v:v\in V_s,\ |w|\le d-1\}.
+\] This is the full invariant span under all relative operators: the
+successive word spans, starting with nonzero \(V_s\), stabilize once the
+dimension stops increasing, and have dimension at most \(d\). They
+therefore stabilize by length \(d-1\) or already fill the space. For
+\(m=1\) put \(W_s=V_s\). By (22) the adjoint of each maximizing branch
+sends \(W_t\) into \(W_s\), and kills it from any lower source.
+Including words of length \(d\) gives the full scaled relations
+\(K^*T_{j,t}|_{W_t}=\gamma_j T_{j,s}|_{W_s}K^*\). Orthogonally compress
+the states to \(W_s,W_t\) and Kraus between these spaces. This is an
+ACTUAL CP TNI comparison of all state rows on these selected blocks:
+pulled-back output test vectors lie in selected input spaces, and
+orthogonal compression preserves capacities. Each compressed relative
+operator is literally \(T_{j,s}|_{W_s}\), since
+\((P_WH_{j,s}P_W)T_{j,s}|_W=P_WH_{b,s}P_W\). No mutual commutativity of
+relative operators is required.
+
+\subsubsection{5.3. Canonical per-flag prefix
+decomposition}\label{canonical-per-flag-prefix-decomposition}
+
+For each original flag \(c\), independently of physical occurrences and
+grades, define a finite orthogonal decomposition as follows. On its
+current orthogonal suffix space compress the full tuple, compute (19)
+and its invariant span \(W\), record \(W_{c,l}=W\), its scalar maximum
+\(M_{c,l}\), and its compressed state matrices. Remove that \(W\)
+orthogonally, and continue on the complementary suffix to exhaustion.
+The mean and auxiliary normalization are the same throughout this
+direction. Consecutive \(M_{c,l}\) strictly decrease: on the remaining
+complement the old \(M\mathcal G-H_a\) is strictly positive because its
+complete kernel \(V\subseteq W\); the new compressed-denominator mean is
+at least the compression of the old mean by (17). Thus the new maximum
+is strictly less than \(M\). Each block nonzero and faithful after
+compression.
+
+Apply this decomposition to a finite family of actual sector
+comparisons. In each sector, process descending joint scalar heights
+\(\log E(x)+\log M_{c,l}\), likewise target. Each occurrence's remaining
+memory space is always a suffix of its precomputed flag decomposition.
+At every tied maximum, (20)--(22) produce an actual CP TNI relation on
+the first remaining prefix \(W\) blocks of all maximizing source and
+target occurrences. Sum the raw selected anchor mass on these blocks. If
+strictly more source, retain this top comparator and stop after that
+height. If equal, its actual TNI and positive faithful anchor saturate
+capacity on every selected input. Thus each original Kraus sends its
+selected input \(W\) only to selected output \(W\)'s and kills it to
+other output parts; its adjoint already kills the corresponding
+unselected input parts to selected outputs. Remove these selected blocks
+from exactly those OCCURRENCES (both sides), and orthogonally compress
+remaining matrices and maps. Residual equations are exact for every
+state: each remaining output branch annihilates the removed input
+spaces, hence cross terms of the removed input state blocks make no
+contribution. This needs no hypothesis that the original state matrices
+reduce those spaces. Repeat finitely. If source maximum strictly greater
+than target, stop with a source-only height; target-only maximum was
+excluded. If all heights match, all blocks are acquired.
+
+For a valid sector \(T\), define its raw signed anchor-height measure \[
+ \delta_T=\sum_{(x,c),l\ {\rm in}}
+    p_b(x)\operatorname{tr}H_{b,c,l}\,
+           [\log E(x)+\log M_{c,l}]
+   -\sum_{(y,c),l\ {\rm out}}
+    q_b(y)\operatorname{tr}H_{b,c,l}\,
+           [\log E'(y)+\log M_{c,l}], \tag{23}
+\] where \([u]\) denotes a unit mass at \(u\), and \(H_{b,c,l}\) is the
+compressed anchor on \(W_{c,l}\). We use the same formula outside the
+valid sectors purely algebraically. For valid \(T\), if
+\(\delta_T\ne0\), its largest nonzero height \(h_T\) has a strictly
+positive coefficient, by the actual top-layer extraction and
+anchor-capacity argument. Set \(h_T=-\infty\) when \(\delta_T=0\). The
+algorithm acquires exact quantum comparisons at all heights
+\(H\ge h_T\): earlier heights matched, the final mismatch has actual top
+TNI or source-only discard, absent heights empty. If \(h_T=-\infty\),
+every height has full matched conversion.
+
+In the Cartesian graded setting, the acquired relations include EVERY
+physical occurrence paired with EVERY prefix block at such selected
+external grade and height. Indeed each occurrence's higher prefix
+heights are processed first when they are in the selected range; no
+lower prefix is acquired before higher of the same occurrence. This full
+incidence observation will permit a recursive application of Theorem 3.
+
+\subsubsection{5.4. Relative scale classes and actual metric-correct
+grade
+flags}\label{relative-scale-classes-and-actual-metric-correct-grade-flags}
+
+We now refine each acquired prefix flag to extract conserved individual
+denominator grades, without assuming commuting relatives. For \(m=1\)
+simply keep its compressed full tuple and \(\kappa_b=1\), no additional
+grade. Suppose \(m\ge2\). On a prefix block with compressed tuple
+\(H_i\), set \[
+ S_j=H_b^{1/2}T_j H_b^{-1/2}
+      =H_b^{1/2}H_j^{-1}H_b^{1/2}>0,\quad j\ne b.
+\] These are Hermitian. For an actual acquired rectangular branch from
+an input prefix to an output prefix,
+\(B=H_{b,\mathrm{in}}^{1/2}K^*H_{b,\mathrm{out}}^{-1/2}\) obeys
+\(B S_{j,\mathrm{out}}=\gamma_j S_{j,\mathrm{in}}B\). Decompose each
+prefix's finite-dimensional relative star algebra generated by all
+\(S_j\) into raw irreducible blocks and multiplicities: \[
+ S_j|_r=A_{j,r}\otimes I_{m_r}
+ \quad\text{on }\mathbb C^{d_r}\otimes\mathbb C^{m_r},\qquad
+ \mu_{j,r}=\operatorname{tr}A_{j,r}/d_r>0 .
+\] Within each prefix combine all unitarily equivalent raw irreducible
+tuples into one multiplicity block. Group raw blocks across the finitely
+many prefixes by the unitary equivalence class of their normalized tuple
+\((A_{j,r}/\mu_{j,r})_j\), and choose bases aligning each such type to a
+fixed reference tuple \((\widehat A_j)_j\).
+
+For clarity, the structure of a scaled intertwiner follows from the
+irreducibility explicitly. A matrix element \(L\) of \(B\) between
+multiplicity indices satisfies
+\(L A_{j,\mathrm{out}}=\gamma_j A_{j,\mathrm{in}}L\). Taking adjoints
+and composing shows \(L^*L\) and \(LL^*\) commute with their respective
+full irreducible algebras. If \(L\ne0\), both are positive scalar
+identities; thus \(L\) is a scalar multiple of a unitary, dimensions
+equal. Traces give \(\mu_{j,\mathrm{out}}=\gamma_j\mu_{j,\mathrm{in}}\)
+every \(j\). The normalized tuples are equivalent, so in aligned bases
+\(L\) is scalar identity by irreducibility. Hence every permitted
+nonzero raw block of \(B\) has the form \(I_{d_r}\otimes D\), with
+arbitrary multiplicity matrix \(D\). All others zero. For fixed
+\(\gamma\) and a raw input block there is at most one compatible raw
+block in the destination prefix, and conversely: same normalized type
+and all same \(\mu_j\) means the raw tuples themselves equivalent and
+already combined into multiplicity. This uniqueness is important for
+capacities.
+
+Choose one orthonormal factor basis for each normalized type, and split
+every raw block into abstract flags indexed by its individual basis
+vector \(e_\ell\) and its full multiplicity space. Write \(E_f\) for the
+corresponding orthogonal isometry selecting
+\(e_\ell\otimes\mathbb C^{m_r}\) in the prefix; all these isometries
+give an orthogonal decomposition. Every compatible \(B\) preserves that
+same factor-basis label \(\ell\). Set \[
+ V_f^\flat=H_b^{-1/2}E_f,\quad
+ W_f^\flat=H_b^{1/2}E_f,\quad
+ N_f=W_f^{\flat*} W_f^\flat>0.
+\] The two range families are dual:
+\(V_f^{\flat*}W_{f'}^\flat=\delta_{ff'}I\). The actual adjoint
+intertwiner sends \(K^*V_{f'}^\flat\) into \(V_f^\flat\) via \(D\) when
+compatible, or zero. By duality \(K W_f^\flat=W_{f'}^\flat D^*\) for the
+unique compatible block, or zero. The correct Euclidean isometries for
+testing capacity are \(W_f^\flat N_f^{-1/2}\). Thus on the abstract
+multiplicity spaces use Kraus \(N_{f'}^{1/2}D^* N_f^{-1/2}\); original
+TNI on each isometry gives TNI on the new input flag, since each
+original \(K\) has at most one compatible output flag. This does not
+treat the generally nonorthogonal dual ranges as a physical measurement.
+
+Define positive definite states on these abstract flags by \[
+ U_{i,f}=N_f^{1/2}V_f^{\flat*}H_i V_f^\flat N_f^{1/2}.
+ \tag{24}
+\] Apply \(V_{f'}^{\flat*},V_{f'}^\flat\) to each actual prefix output
+equation and conjugate by \(N_{f'}^{1/2}\); the unique-source adjoint
+intertwining gives exactly the new block equations with these Kraus and
+states for every row, including spectators. In particular
+\(U_{b,f}=N_f\), and for \(j\ne b\) \[
+ U_{j,f}=\kappa_{j,f}U_{b,f},\qquad
+ \kappa_{j,f}=\mu_{j,r}^{-1}
+             \langle e_\ell,\widehat A_j^{-1}e_\ell\rangle>0 ,
+ \tag{25}
+\] because \(V_f^{\flat*}H_j V_f^\flat=E_f^*S_j^{-1}E_f\) is that scalar
+identity on multiplicity. Put \(\kappa_{b,f}=1\). For a permitted branch
+the expectation factor is unchanged (same normalized type and basis
+label) and \(\mu_{\mathrm{out}}=\gamma_j\mu_{\mathrm{in}}\), so
+precisely \[
+ \log(p_j/p_b)(x)+\log\kappa_{j,f}
+    =\log(q_j/q_b)(y)+\log\kappa_{j,f'}.\tag{26}
+\] Thus actual conserved grades for all active denominators. Moreover \[
+ \sum_{f\text{ over prefix}}\operatorname{tr}U_{b,f}
+    =\sum_f\operatorname{tr}E_f^*H_b E_f=\operatorname{tr}H_b.
+ \tag{27}
+\] Using ALL factor basis vectors is essential here. We do NOT require
+the other rows' traces preserved under this metric splitting; their
+positive trace masses will be normalized where needed. The later
+local-glue lemma permits arbitrary trace budgets on a local slice. Only
+the anchor needs (27).
+
+The decompositions and aligning choices can be made once for all
+finitely many abstract prefixes, including unused prefixes. They then
+serve all the acquired comparisons simultaneously, since every relative
+intertwiner has the scaled block form proved above. At each acquired
+height the resulting actual relations retain the Cartesian flag
+occurrences of that prefix and split into independent classes of
+conserved grades (26).
+
+\subsubsection{5.5. Active diagnostic
+measure}\label{active-diagnostic-measure}
+
+For fixed \(\beta\), the prefix/metric flags \(f\) carry original flag
+grade and scalar harmonic score \(M_{c,l}\). Temporarily define a
+positive \emph{scalar} table on just the active hypotheses
+\(L=\{a\}\cup J\) by \[
+ d_b(f)=\operatorname{tr}U_{b,f},\qquad
+ d_j(f)=\kappa_{j,f}d_b(f),\qquad
+ d_a(f)=M_{c,l}\Big(\prod_{j\in J}\kappa_{j,f}^{u_j}\Big)d_b(f).
+ \tag{28}
+\] This diagnostic need not implement spectator rows, and no lower-state
+theorem is used to define it. Its full joint active log-likelihood
+vector relative to anchor \(b\) is determined uniquely by the joint
+height and by the individual grades (26): the apex ratio equals
+height-exponential times the weighted product of denominator ratios.
+Define \(\Delta_T^\beta\) as the signed measure (source minus target) on
+this full active log-likelihood vector, weighted by the joint anchor
+mass, over the original Cartesian flag occurrences at total EXTERNAL
+grade \(T\), now refined by all prefixes and metric flags. Formula (27)
+implies the projection of this measure onto \(\beta\)-height is exactly
+\(\delta_T\) in (23).
+
+For valid \(T\) we have \[
+ \Delta_T^\beta=0\quad\Longleftrightarrow\quad\delta_T=0 . \tag{29}
+\] One implication is just projection. Conversely if \(\delta_T=0\), all
+heights are matched, and a complete actual acquired comparison exists at
+every height. On each metric flag replace the anchor by its trace and
+use the branch trace weights
+\(\operatorname{tr}(L U_b L^*)/\operatorname{tr}U_b\) as classical
+transitions. They satisfy the exact anchor equation and TNI; combined
+anchor raw masses match, so all capacities saturate. The same
+transitions preserve all individual denominator ratios and the height,
+hence every active likelihood ratio for the diagnostic rows (28). Exact
+transport of the weighted full active likelihood vectors implies their
+signed measure zero. Spectator classicalization is not needed for this
+implication.
+
+We have therefore established, at every exterior direction and for all
+valid sectors, finite canonical prefix flags, actual full top
+comparisons preserving the individual denominator grades and height,
+exact anchor trace completeness, and a diagnostic of the equality-height
+case. In particular the first nonzero anchor-height signed coefficient
+is positive. These will be used inside the induction without a bound
+uniform over the directions.
+
+\subsection{6. Polynomial support and finite selected-grade
+padding}\label{polynomial-support-and-finite-selected-grade-padding}
+
+We next ensure that accurate nonneutrality tests can be made uniformly
+across the continuum of exterior directions. The proof uses only finite
+support geometry.
+
+\subsubsection{6.1. Newton hull and exact finite cyclic
+absorption}\label{newton-hull-and-exact-finite-cyclic-absorption}
+
+Use integer lattice coordinates for the finitely generated torsion-free
+group \(\Gamma\). For a finite nonzero Laurent polynomial with
+coefficients in any integral domain let \({\rm Newt}(f)\) be the convex
+hull of its nonzero grade support in these real lattice coordinates.
+Then \[
+ {\rm Newt}(fg)={\rm Newt}(f)+{\rm Newt}(g). \tag{30}
+\] Indeed for any real linear functional, the highest-weight initial
+forms multiply to the highest-weight initial form of the product (they
+are nonzero and their product nonzero by integral domain). Thus
+support-function equality. The assertion permits signed coefficients. It
+also applies with a Laurent group ring of a second finitely generated
+torsion-free group as coefficient domain.
+
+We need the following finite support fact. If finite sets
+\(D,B\subseteq\Gamma\) satisfy \(D\subseteq\operatorname{conv}B\),
+\(B\ne\varnothing\), there is a finite nonempty \(S\subseteq\Gamma\)
+such that \(D+S\subseteq B+S\). For each \(d\in D\), rational convex
+hull of integral points gives \(n d=b_1+\cdots+b_n\) for some positive
+integer \(n\), \(b_l\in B\) repetitions allowed. Set
+\(s_j=jd-\sum_{l\le j}b_l\), \(s_0=s_n=0\), and
+\(S_d=\{s_0,\ldots,s_{n-1}\}\); cyclic identity \(d+s_{j-1}=b_j+s_j\)
+proves \(d+S_d\subseteq B+S_d\). Sum these finite sets over all \(d\).
+Several such inclusions can be achieved simultaneously by summing their
+finite \(S\)'s, because adding common sets preserves each inclusion. We
+refer to this as finite cyclic absorption.
+
+\subsubsection{6.2. Fixed vertex sets for all needed nonneutrality
+tests}\label{fixed-vertex-sets-for-all-needed-nonneutrality-tests}
+
+Return to the data of Theorem 3, original helper grades \(C\), valid set
+\(U\). Let \(A\) be the union of physical input/output grade supports,
+and \(P_a,Q_a\) denote their raw restrictions to physical grade \(a\)
+(one side may be absent; an empty sum is zero). First consider the row
+mass gap polynomial \[
+ f_i(z)=\sum_{a\in A}z^a\,[m^P_i(a)-m^Q_i(a)]
+ \quad (m^P_i(a)=\sum_{x:a(x)=a}p_i(x)).
+\] Its product with \(h_i\) has coefficient at total \(T\) equal to the
+actual raw row trace deficit, whenever \(T\in U\). On valid sectors
+every deficit is nonnegative, and either all zero or all strict by
+faithfulness (Section 2). We make NO sign assertion outside \(U\). For
+each nonzero \(f_i\) let \(V_i\) be the vertices of
+\(\operatorname{conv}(\operatorname{supp}f_i)+\operatorname{conv}C\).
+Each such vertex has nonzero coefficient in \(f_i h_i\) by (30). If that
+vertex lies in \(U\), it has strict ALL-row defects, by positivity and
+faithful capacity dichotomy. Work separately for each row; outside \(U\)
+the product supports can differ.
+
+For each subset \(L\) of at least two hypotheses choose anchor
+\(b\in L\), and define a finite signed atomic measure on the
+log-likelihood vectors in coordinates \(L\setminus\{b\}\): \[
+ F_{a,L}=\sum_{x:a(x)=a}p_b(x)\,
+         [(\log(p_i(x)/p_b(x)))_{i\in L\setminus\{b\}}]
+       -\sum_{y:a'(y)=a}q_b(y)\,
+         [(\log(q_i(y)/q_b(y)))_{i\in L\setminus\{b\}}].
+ \tag{31}
+\] Its vanishing is independent of anchor: changing anchor reweights
+every atom positively by its corresponding ratio and changes coordinates
+invertibly. When zero, the restricted raw classical tables \(P_a,Q_a\)
+on \(L\) have equal weighted likelihood atoms, hence exact ordinary
+equivalence on these rows (merge equal ratio columns, split by anchor
+weights). In particular their raw row masses match. Conversely ordinary
+equivalence implies this equality: a forward stochastic map on
+equal-mass raw rows maps ordinary likelihood-ratio vectors (before
+taking logarithms) to conditional expectations under the anchor law;
+squared Euclidean norm is strictly convex, so equality of its sum under
+maps in both directions forces exact ratio preservation. We only need
+the direct equal-measure direction. Let \(A_L=\{a:F_{a,L}\ne0\}\). If
+\(L\supseteq\pi\) for a pair \(\pi\), then \(A_\pi\subseteq A_L\)
+(project/reweight equal full measures). For nonempty \(A_L\) let \[
+ \mathcal P_L=\operatorname{conv}A_L+\operatorname{conv}C,\qquad
+ V_L=\{\text{vertices of }\mathcal P_L\}.
+\]
+
+For a fixed exterior ray \(\beta\) with active subset \(L=\{a\}\cup J\),
+use all canonical diagnostic flags from (28) on the original helper. Its
+positive active likelihood-vector measures have grade support exactly
+\(C\), because every original flag has nonzero prefix/metric blocks, all
+positive. Denote their grade Laurent polynomial of measures by
+\(N_L^\beta(z)\). Under Cartesian products log-likelihood vectors add
+and anchor weights multiply, so the full active signed diagnostic
+measure at \(T\) is the coefficient of \[
+ \left(\sum_a z^a F_{a,L}\right)N_L^\beta(z). \tag{32}
+\] For this fixed ray all log-likelihood vectors generate a finitely
+generated torsion-free group under addition, thus its real group ring is
+an integral Laurent domain; treat these measures as coefficients of
+external grade polynomials. By (30) the external Newton hull of (32) is
+precisely \(\mathcal P_L\). Every vertex \(v\in V_L\) has nonzero
+coefficient for EVERY \(\beta\) with that same active subset \(L\), even
+though the likelihood group and the helper profile may depend on
+\(\beta\). When \(v\in U\), (29) therefore gives \(\delta_v\ne0\), with
+strictly positive highest nonzero coefficient. This argument uses no
+regularity of the canonical construction as \(\beta\) varies.
+
+For a pair \(\pi=(i,j)\), there is another consequence at each vertex
+\(v\in V_\pi\cap U\). Choose a generic \(\theta\in(0,1)\) so the signed
+physical binary moment polynomial \[
+ f_{\pi,\theta}(z)=\sum_a z^a
+ \left[\sum_{x:a}p_i(x)^\theta p_j(x)^{1-\theta}
+       -\sum_{y:a}q_i(y)^\theta q_j(y)^{1-\theta}\right]
+\] has support exactly \(A_\pi\). Such a choice exists because each
+nonzero signed finite log-likelihood measure gives a nonidentically-zero
+analytic exponential polynomial (linear independence of finitely many
+distinct real exponentials), with isolated zeros, and the list is
+finite. Quantum flag Petz moments \[
+ m_{\pi,\theta}(z)=
+          \sum_c z^{g_c}\operatorname{tr}H_{i,c}^{\theta}H_{j,c}^{1-\theta}
+\] have positive support exactly \(C\), and the product coefficient at
+\(T\) is the aggregate raw Petz moment difference of the actual
+direct-sum pair there. Each \(v\in V_\pi\) is a nonzero product
+coefficient by (30). If this vertex is valid and its total masses match,
+its actual comparator is TP. Equality of either ordered raw KL pair gap
+(after row normalization) implies recovery by Petz, hence equality of
+every pair Petz moment on \(0<\theta<1\) by forward/reverse DPI
+{[}PetzQ{]}. That contradicts the nonzero coefficient. Thus at a valid
+\(v\in V_\pi\) either the sector has strict ALL-row deficits, or equal
+masses with strict ordered KL on both orientations of \(\pi\).
+
+\subsubsection{6.3. One padded support and its valid
+sectors}\label{one-padded-support-and-its-valid-sectors}
+
+Apply cyclic absorption simultaneously to each of the finite supports
+\(\operatorname{supp}f_i+C\) into \(V_i\), and \(A_L+C\) into \(V_L\)
+(omit empty supports). This gives ONE finite nonempty dummy set
+\(S\subseteq\Gamma\) such that \[
+ \operatorname{supp}f_i+C+S\subseteq V_i+S,\qquad
+ A_L+C+S\subseteq V_L+S \tag{33}
+\] whenever the corresponding left support is nonempty. If no
+constraints use \(S=\{0\}\). Take any strictly positive
+state-independent probability weights \(w(s)\) on \(S\), and tensor the
+quantum helper with this scalar graded dummy. Its new flags are
+\((c,s)\) with grade \(g_c+s\), states \(w(s)H_{i,c}\), row grade
+polynomials \(h_i^0=h_i w\), support \(C_0=C+S\). Use notation
+\(w=\sum_s w(s)z^s\). The new valid set is \(U_0=U\ominus S\), and
+actual maps leave \(s\) fixed.
+
+The essential padding properties hold at every \(T\in U_0\), without
+reference to invalid sectors:
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \textbf{Mass.} If some participating physical grade \(a\) has a
+  nonzero \(f_i(a)\), there is a decomposition \(T=a+c+s_0=v+s_1\) with
+  \(v\in V_i\) by (33). Since \(T\in U_0\) and \(s_1\in S\), \(v\in U\).
+  This old actual sector has strict ALL-row deficits. Every other
+  fixed-dummy slice also valid in \(U\) and nonnegative deficits, so the
+  padded sector has strict deficits in every row. Consequently in an
+  equal-mass valid padded sector EVERY participating physical grade has
+  individually matched raw masses in ALL rows.
+\item
+  \textbf{Pair gaps.} If some participating grade \(a\in A_\pi\), (33)
+  supplies an old vertex slice \(v\in V_\pi\cap U\). If the new total
+  sector is equal-mass, all its old slices are equal-mass, and that
+  slice has strict ordered KL gaps on \(\pi\) by Section 6.2. Raw
+  aggregate KL gaps sum the old component gaps with positive dummy
+  weights (state-independent row scaling), so strict for both
+  orientations. Otherwise it has strict ALL-row deficits. Conversely say
+  a valid padded sector is \emph{factorwise \(\pi\)-neutral} if every
+  physical grade participating with support \(C_0\) lies outside
+  \(A_\pi\). The pair's raw masses match individually at each grade,
+  hence in total; actual faithful TNI then TP all states. By (a) every
+  participating physical grade matches all row masses. The pair
+  aggregate relative entropy gap is zero, because on each flag the raw
+  physical pair KL terms cancel by likelihood-atom equality, and memory
+  KL terms cancel by the matched individual row masses.
+\item
+  \textbf{Canonical heights.} For each \(\beta\) reuse the original
+  canonical prefix/metric flags in each dummy copy \(s\), scaling states
+  by \(w(s)\). This agrees with their homogeneity: harmonic maximum,
+  relative operators and scores unchanged, metric anchor trace
+  multiplied by \(w(s)\). Use their actual top maps independently at
+  fixed \(s\). The new signed anchor-height measure is the sum of the
+  old \(\delta_{T-s}\)'s weighted by \(w(s)\), all from valid old
+  sectors. If any nonzero, its largest nonzero height is the maximum of
+  their largest nonzero heights, with strictly positive coefficient: no
+  cancellation of the highest coefficients is possible. If all zero
+  every height is matched. Thus actual full prefix comparisons exist at
+  all heights at or above the new \(h_T\) (use those old maps at each
+  \(s\)); below not required. If any participating physical grade
+  \(a\in A_L\), absorption (33) gives an old valid vertex
+  \(v\in V_L\cap U\) in one slice, with nonzero \(\delta_v\) for EVERY
+  \(\beta\) active \(L\), so the padded \(\delta_T\) is nonzero. The
+  same statement holds when the total sector is strict-deficit because
+  the sum of all coefficients of its \(\delta_T\) is its anchor deficit.
+  All top comparisons include the full Cartesian incidence of the
+  independently copied prefix/metric flags at their selected heights.
+\end{enumerate}
+
+We rename these padded flags as the starting helper for the next step.
+The finite \(S\) is independent of \(\beta\); only its selected
+canonical comparisons and eventual local classical tables depend on the
+direction.
+
+\subsection{7. Induction proving the selected-grade
+theorem}\label{induction-proving-the-selected-grade-theorem}
+
+We prove Theorem 3, denoted \(\mathscr G(n)\), by induction on the
+number of hypotheses. For \(n=1\) replace each quantum flag by its
+positive trace and use the actual trace branch weights divided by input
+trace. This gives a classical map on each valid occupied sector,
+preserving the original grade masses. For \(n=2\), Lemma 3.1 on the
+finite family of occupied valid sectors gives the same result with exact
+flag traces; unused flags can be given one letter of their original
+traces. In both cases take \(B=\{0\}\). Assume \(\mathscr G(r)\) for all
+\(r<n\), \(n\ge3\), and fix arbitrary data of Theorem 3 with \(n\)
+states.
+
+Use Sections 5--6 on these data to obtain one padded quantum helper
+\(H_0\), with grades \(C_0=C+S\), valid set \(U_0=U\ominus S\), row
+masses \(h_i^0=h_i w\). In particular the properties (a)--(c) of Section
+6.3 hold, and every active nonneutral physical grade can be detected by
+the canonical heights for each corresponding exterior direction. We
+first construct classical local helpers with a possibly different extra
+grade support for each direction. We will align these supports by finite
+padding.
+
+\subsubsection{7.1. A local helper for a fixed exterior direction via
+fewer
+hypotheses}\label{a-local-helper-for-a-fixed-exterior-direction-via-fewer-hypotheses}
+
+Fix an exterior \(\beta=e_a-\sum_{j\in J}u_j e_j\), \(|J|=m\ge1\),
+anchor \(b\in J\), active set \(L=\{a\}\cup J\). Use the canonical
+prefix/metric flags of the padded helper in Section 6.3(c). Each such
+refined flag \(f\) (including unused ones) has external grade
+\(g_f\in C_0\), height coordinate \(z_f=\log M\) (where \(M>0\)), and
+relative-denominator charge coordinates \(w_j(f)=\log\kappa_{j,f}\),
+\(j\ne b\). The actual refined state blocks are \(U_{i,f}\) (including
+the state-identical dummy scalings). The anchor traces sum to the
+original normalized anchor row, by (27) and the orthogonal prefix
+decomposition.
+
+RETAIN only the anchor and the spectators outside \(L\), a set of
+\(r=n-m<n\) hypotheses. Drop the apex and nonanchor denominators. Give
+the physical letters and refined memory flags augmented grades
+respectively \[
+ \left(a(x),\log E(x),(\log(p_j/p_b)(x))_{j\in J\setminus\{b\}}\right),
+ \qquad
+ \left(g_f,z_f,(w_j(f))_{j\in J\setminus\{b\}}\right).
+ \tag{34}
+\] Use the analogous output physical grades. These belong to a finitely
+generated torsion-free subgroup of \(\Gamma\times\mathbb R^m\),
+generated by the indicated finite values (and a finite generating set
+for the external coordinates). The external projection, height
+projection and each charge projection are additive. Normalize each
+retained helper row by its positive total trace if needed; this scales
+both sides of every actual equation equally. The anchor row is already
+normalized.
+
+There is an actual full CARTESIAN CP TNI comparison of the retained
+\(r\) hypotheses on the selected augmented set \[
+ V_\beta=\{(T,H,\eta):T\in U_0,\ H\ge h_T,\ \eta\text{ arbitrary}\},
+ \tag{35}
+\] understood within the augmented group. Here \(h_T=-\infty\) when the
+old signed anchor-height measure is zero. Indeed Section 5.3 acquired
+every occurrence of every prefix block with these selected heights, and
+Section 5.4 refined each into all its metric flags with actual maps
+preserving the separate charges (26). Thus these relations are exactly
+all Cartesian pairings at each selected augmented grade, not an
+arbitrary incidence subset of those pairings. The dummy copies in
+\(H_0\) have actual top maps by Section 6.3(c). Source-only selected
+heights may discard. Nothing asserts a comparison at lower heights or
+invalid external grades.
+
+Apply \(\mathscr G(r)\) to this augmented problem. Its output is a
+finite positive normalized retained classical helper with exact
+augmented grade support \(C_\beta^{\rm old}+B_\beta^{\rm aug}\), exact
+row grade mass convolutions \(\widetilde h_i^\beta b_i^\beta\), where
+\(\widetilde h_i^\beta\) is the normalized refined quantum row grade
+polynomial and \(b_i^\beta\) a positive probability polynomial on
+precisely \(B_\beta^{\rm aug}\) for each retained \(i\). Actual retained
+comparisons hold on \(V_\beta\ominus B_\beta^{\rm aug}\).
+
+Restore the other hypotheses as follows. Each final helper letter \(l\)
+has an assigned external grade, height grade \(z_l\), and charge
+coordinates \(w_{j,l}\) from its augmented grade. Use its retained
+anchor row \(D_b(l)\) and define normalized rows for
+\(j\in J\setminus\{b\}\), apex \(a\), by \[
+ D_j(l)=\frac{e^{w_{j,l}}D_b(l)}{N_j},\qquad
+ D_a(l)=\frac{e^{z_l}\prod_{j\in J}D_j(l)^{u_j}}{N_a},
+ \tag{36}
+\] where the \(N\)'s are the respective positive normalization constants
+and anchor unchanged. All positive. In a valid total augmented sector
+the joint \(j/b\) physical-helper ratio is \(e^{\eta_j}/N_j\),
+conserved. The joint apex/anchor ratio is \(e^H/N_a\) times the weighted
+product of those conserved denominator ratios. Consequently the actual
+anchor output equation implies each omitted state's exact equation; the
+same converter remains TNI. Its joint \(\beta\) log score is
+\(H-\log N_a\), just a common normalization shift from the assigned
+total height.
+
+Project the finite shift support \(B_\beta^{\rm aug}\) to external
+grades, denoting its image by \(B_\beta\). If several augmented shifts
+have the same external grade, their positive masses collect. The
+all-state local helper \(D^\beta\) of (36) has exact external grade
+support \(C_0+B_\beta\). For each new external total
+\(T'\in U_0\ominus B_\beta\), all old external sectors
+\(T'-\operatorname{ext}(s)\) are valid for every augmented shift
+\(s\in B_\beta^{\rm aug}\). Because the anchor's augmentation-polynomial
+convolution is EXACT and (27) preserved its traces, its new signed raw
+height measure, summing out charge coordinates, is exactly \[
+ \delta'_{T'}=
+      \sum_{s\in B_\beta^{\rm aug}} b_b^\beta(s)\,
+        \operatorname{shift}_{\operatorname{ht}(s)}
+                 \delta_{T'-\operatorname{ext}(s)} .
+ \tag{37}
+\] Here \(\operatorname{ext},\operatorname{ht}\) denote the indicated
+projections, and all weights strictly positive. There is no
+approximation in (37).
+
+If any old measure in this sum is nonzero, its highest coefficient is
+positive by Section 6.3. Thus no cancellation of the top coefficients at
+the highest shifted height is possible. The new measure has strictly
+positive coefficient at its highest nonzero height \[
+ h'_{T'}=\max_{s:\delta_{T'-\operatorname{ext}(s)}\ne0}
+              \{h_{T'-\operatorname{ext}(s)}+\operatorname{ht}(s)\}. \tag{38}
+\] When all measures zero use \(h'=-\infty\). At this valid external
+grade, membership of an augmented total \((T',H,\eta)\) in
+\(V_\beta\ominus B_\beta^{\rm aug}\) is EXACTLY \(H\ge h'_{T'}\),
+because (35) is independent of the charge coordinate and its height
+condition is required for every shift. This is the place where
+preserving exact row grade masses, rather than merely their support, is
+indispensable.
+
+We may therefore use the resulting classical all-state maps at every
+total height \(\ge h'_{T'}\). If \(h'\) finite, the positive anchor
+surplus at that leading height leaves a positive unused source fraction
+there, with all remaining target columns strictly lower; every high
+target column is filled exactly. The unused source has positive apex as
+well (faithful positive columns), hence a true partial conversion with
+strict residual \(\beta\)-score gap. If \(h'=-\infty\), all heights have
+an exact comparison, and the matched total anchor mass forces all input
+capacity saturated, hence full conversion of the sector with no
+residual. Source-only sectors are included by discard as appropriate.
+Taking the disjoint union of charge sectors gives this local map per
+external grade; auxiliary height and charge values may be retained as
+labels of the helper.
+
+There is a crucial finite support guarantee: if some physical grade
+\(a_0\in A_L\) participates in \(T'\) with new helper support
+\(C_0+B_\beta\), then a representation \(T'=a_0+c_0+s_0\) with
+\(c_0\in C_0,s_0\in B_\beta\) gives an old valid external sector
+\(T'-s_0\) containing this active-nonneutral physical grade. Its
+\(\delta\ne0\) by Section 6.3(c). At least one augmented shift
+projecting to \(s_0\) appears positively in (37), so \(h'\) finite and
+the local gap strict. Thus, for fixed \(\beta\), we have one common
+positive local \(D^\beta\) with support \(C_0+B_\beta\), maps full or
+strict on \(U_0\ominus B_\beta\), and strict whenever the sector
+contains any physical active-\(L\)-nonneutral grade. No common per-flag
+trace requirement is imposed on \(D^\beta\).
+
+\subsubsection{7.2. One finite common grade support for all needed
+directions}\label{one-finite-common-grade-support-for-all-needed-directions}
+
+For each exterior direction of unit Euclidean norm choose its local
+\(D^\beta\) and maps just constructed. There are finitely many occupied
+valid external sectors for this fixed helper. In each, its map is either
+full or has a strict residual score gap at \(\beta\). A full map remains
+full independent of direction. A strict residual gap is stable on a
+neighborhood of \(\beta\) since it is the difference of maxima over
+fixed finite positive tables; unused common fractions and target subset
+remain unchanged. Thus we can choose one neighborhood on which all its
+strict local gaps persist. The compact direction set is covered by these
+neighborhoods. Choose finitely many centers \(\beta_m\), with
+sufficiently small radii \(r_m\), such that smaller balls of radius
+\(r_m\) cover and closed double-radius balls lie in the corresponding
+neighborhoods. These can be taken as the neighborhoods required by Lemma
+4.2's separators. Only now fix the finite collection of external shift
+sets \(B_m=B_{\beta_m}\).
+
+For each \(m\), take an arbitrary positive state-independent probability
+polynomial \(\nu_m\) on exactly \(B_m\). Pad the \emph{actual quantum
+helper}, not the already chosen local maps, by the corresponding scalar
+dummy factors. Denote it \(H_*\), with exact row grade masses, support,
+and validity \[
+ h_i^*=h_i^0\prod_m\nu_m,\qquad
+ C_*=C_0+\sum_m B_m,\qquad
+ U_*=U_0\ominus\Big(\sum_m B_m\Big).
+ \tag{39}
+\] Actual quantum maps leave all dummies fixed; every fixed slice valid
+by erosion. If desired, merge all flags of equal external memory grade
+into one direct-sum quantum block flag \(c\) per \(g_c\in C_*\); this
+remains faithful, and the exact maps exist by first dephasing subflags.
+
+At center \(m\), take
+\(D_*^m=D^{\beta_m}\otimes\bigotimes_{r\ne m}\nu_r\), and group its
+classical atoms into tables labelled by their external grades. Its
+support is exactly \(C_*\), so each such flag table has positive
+(possibly different from \(H_*\)) raw trace on every row. Consider valid
+\(T\in U_*\). Fix the other dummy labels' sum grade. The remaining
+original local \(D^{\beta_m}\) sector lies in \(U_0\ominus B_m\) by the
+erosion formula; run that local map leaving the other dummies fixed.
+Each component is full or has a nonempty strict gap throughout this
+center's chosen neighborhood, since scalar row factors multiply both
+sides identically. If \(T\) contains a physically
+active-\(L_m\)-nonneutral grade, choose a decomposition of its helper
+grade into \(C_0+B_m\) and the other dummy supports. At that
+fixed-other-dummy slice, this grade participated in the old local
+sector, guaranteeing strict residual by Section 7.1. The union across
+all fixed-dummy components then has nonempty strict residual in that
+neighborhood: any residual target belongs to a strict component with its
+own strictly higher source. Full components have no residual columns.
+This conclusion also holds when some strict components have no residual
+target.
+
+The mass and pair-gap properties of Section 6.3(a)--(b) persist for the
+actual \(H_*\) comparison on \(U_*\). Indeed any physical mass mismatch
+contribution or pair-nonneutral grade with support \(C_*\) has a
+decomposition into old \(C_0\) and dummy grades. Fix those dummy labels
+and apply the earlier property in its valid old sector. Aggregate mass
+deficits sum nonnegative old deficits, so strict old defect makes strict
+all. If equal aggregate, all old sectors equal; ordered raw KL gaps sum
+their nonnegative component gaps, positively weighted, so a strict old
+pair gap makes strict aggregate pair gap. In particular every equal-mass
+valid sector has all participating INDIVIDUAL physical grade row masses
+matched. Any factorwise pair-neutral valid sector (relative to \(C_*\))
+is equal-mass TP with this property and pair KL zero. This is precisely
+the setting for a separate lower-state equality reduction.
+
+\subsubsection{\texorpdfstring{7.3. One secondary factor for each
+neutral pair via
+\(\mathscr G(n-1)\)}{7.3. One secondary factor for each neutral pair via \textbackslash mathscr G(n-1)}}\label{one-secondary-factor-for-each-neutral-pair-via-mathscr-gn-1}
+
+Fix an unordered pair \(\pi=(i,j)\). Consider the finite occupied family
+of just those valid sectors \(T\in U_*\) whose participating physical
+grades (with support \(C_*\)) all lie outside \(A_\pi\). These are
+factorwise \(\pi\)-neutral. On each their raw pair row masses match,
+hence actual TNI is TP on ALL inputs (faithfulness and strictly positive
+coefficients). By the mass property above, for every member, the raw
+input and output physical coefficient sums match individually on each
+memory flag, in every hypothesis. The raw aggregate pair KL gap is zero:
+expand each direct-sum block, \[
+\begin{aligned}
+ &\operatorname{tr}\!\left\{p_i(x)H_{i,c}
+       [\log(p_i(x)H_{i,c})-\log(p_j(x)H_{j,c})]\right\}\\
+ &\qquad =
+ p_i(x)\operatorname{tr}H_{i,c}\log(p_i(x)/p_j(x))\\
+ &\qquad\quad 
+ +p_i(x)\operatorname{tr}H_{i,c}(\log H_{i,c}-\log H_{j,c}).
+\end{aligned}
+\] When summed, the second terms cancel by per-flag raw masses matched
+and the first by physical likelihood equality on each grade. We give the
+exact pooled algebra reduction for this family; it is independent of the
+number of spectators.
+
+For each involved flag \(c\), let \(s_{h,c}>0\) be the summed input
+physical coefficient of state \(h\) over ALL its occurrences in this
+family. Output sums match. On the direct sum of involved flag spaces
+define an averaged TP channel \(\mathcal A_h\) using every homogeneous
+branch \(K_{y,d|x,c,\nu}^{T}\) of every selected neutral member,
+weighted by \(\sqrt{p_h(x)/s_{h,c}}\). Each occurrence is TP, and
+weights sum one on each input flag. The exact outputs give its faithful
+stationary operator \(\Omega_h=\bigoplus_c s_{h,c}H_{h,c}^*\), where
+\(H_{h,c}^*\) denotes the current padded block states. Add a half
+mixture of flag dephasing \(\sum_c P_c Z P_c\), preserving the
+stationary operator. Every positive coefficient weight is nonzero, so
+the common algebra \(\mathcal A\) generated by all these Kraus and
+adjoints, including flag projections \(P_c\), is independent of \(h\).
+
+For a fixed Hermitian operator \(B\) of any \(\mathcal A_h^*\), the
+variance identity is \[
+ \mathcal A_h^*(B^2)-B^2
+     =\sum_l[B,K_l]^*[B,K_l].
+\] Pair it against the faithful stationary operator to get zero trace,
+so all commutators zero. Conversely commuting with the generated star
+algebra gives a fixed point; extend by complex linearity. Thus the fixed
+adjoint algebra is \(\mathcal A'\), its commutant. Decompose
+\(\mathcal A=\bigoplus_t M_{r_t}\otimes I_{m_t}\). Each active
+first-factor channel has a faithful unique normalized stationary state
+\(\sigma_{h,t}\): existence by compression and partial trace of
+\(\Omega_h\), uniqueness because its adjoint fixed space is scalar. The
+dual fixed space contains all \(\bigoplus_t\sigma_{h,t}\otimes Z_t\),
+arbitrary \(Z_t\); dimension \(\sum m_t^2=\dim\mathcal A'\) gives
+equality of the fixed spaces by duality. Hence \(\Omega_h\) has this
+product form without inter-block coherences. Central projections commute
+all Kraus and \(P_c\); every flag projection is on the first factor
+tensored identity within its block.
+
+Compress to a central block \(t\) and partial trace unused multiplicity;
+keep all nonzero active flag spaces. Each actual homogeneous map now
+acts on first factors; all original sector equations and TP capacities
+remain exact, and the reduced per-flag raw trace masses summed over
+\(t\) recover those of \(H_{h,c}^*\). The pair remains tight in each
+reduced sector: perflag physical masses and pair likelihood equality
+already proved and identical at every factor; the raw KL expansion above
+applies on the reduced blocks too. The reduced pooled channel in each
+active block has irreducible common star algebra (including flag
+projections) and unique normalized faithful stationary state
+proportional to its reduced \(\Omega_h\).
+
+For a faithful equal-mass TP quantum pair with zero ordered KL gap, the
+Petz equality theorem {[}Petz86, Petz88{]} implies its adjoint sends
+output relative modular unitaries \(Y_i^{it}Y_j^{-it}\) to input
+\(X_i^{it}X_j^{-it}\) for all real \(t\), with row normalization phases
+cancelling between input and output. The equality is in the
+multiplicative domain: if a unital adjoint sends a unitary to a unitary,
+summing the squared norms of \(U_{\rm out}K v-K U_{\rm in}v\) over its
+Kraus gives zero by the adjoint identity. Thus every Kraus intertwines
+the cocycles. Differentiate at zero on each exact reduced sector. For
+\(\ell(x)=\log(p_i(x)/p_j(x))\) and output \(\ell'(y)\), it yields \[
+ L_d K-K L_c=(\ell(x)-\ell'(y))K,\qquad
+ L_c=\log H_{i,c}^{\rm red}-\log H_{j,c}^{\rm red},
+ \tag{40}
+\] with the current central factor understood. Only one zero orientation
+needed since recovery gives both. The pooled reduced average is
+covariant under \(\exp(it\bigoplus_c L_c)\) for every state \(h\): each
+homogeneous Kraus acquires scalar phase from (40), flag projections
+commute with block diagonal \(L\). Its unique normalized stationary
+state is invariant under this unitary flow. Consequently
+\(H_{h,c}^{\rm red}\) commutes with \(L_c\) for EVERY state \(h\).
+
+Split each reduced flag into its orthogonal \(L_c\)-eigenspaces with
+eigenvalues \(\lambda_f\). Every state is block diagonal there; the
+omitted row has \(H_{i,f}^{\rm red}=e^{\lambda_f}H_{j,f}^{\rm red}\), by
+functional calculus of its log difference on that block. Project actual
+Kraus onto these orthogonal blocks. Capacities hold tested on each input
+block with all output projections; exact equations follow from
+block-diagonal states. Each nonzero branch conserves actual scalar total
+charge \(\ell(x)+\lambda_f=\ell'(y)+\lambda_{f'}\). Keep original
+external memory grade of each refined flag. Across central factors and
+eigenspaces the raw retained traces at each old external grade sum to
+\(h_h^*\) there.
+
+Retain all \(n-1\) states except \(i\), and assign augmented grades
+\((a(x),\ell(x))\) to physical labels and \((g_f,\lambda_f)\) to refined
+flags. Include any unused old external flag (one not involved in any
+occupied neutral sector) as a scalar flag of positive raw retained
+weights equal to its original row trace masses and scalar charge
+\(\lambda=\log(\operatorname{tr}H_{i,c}^*/\operatorname{tr}H_{j,c}^*)\).
+This adds no selected occurrence because the old flag grade is unchanged
+and it had none there. This choice makes the projected omitted-row trace
+relation true also at unused grades. All retained helper rows total one,
+and weighting the \(j\) row by \(e^\lambda\) and projecting to external
+grades gives exactly \(h_i^*\). External projection support of the
+refined helper is precisely \(C_*\).
+
+There is a genuine full Cartesian comparison of the \(n-1\) retained
+hypotheses in the resulting finitely generated augmented grade group on
+the selected set \[
+ V_\pi=\{(T,\eta): T\in U_* \text{ factorwise }\pi\text{-neutral
+                          with respect to }C_*,\ \eta\text{ arbitrary}\}.
+ \tag{41}
+\] Every pairing of a physical label with a refined flag at these
+external grades was an original selected occurrence; splitting central
+and eigenspace blocks gives the actual charge-specific maps on all of
+them. No constraint at other grades.
+
+If no occupied neutral sectors, we may instead take any positive
+classical \(R^\pi\) of exact original external grade masses \(h_h^*\),
+support \(C_*\), and shift support \(B_\pi=\{0\}\); its required neutral
+sectors will be empty. Otherwise apply \(\mathscr G(n-1)\) to (41). Let
+\(\widetilde h_h\) be the augmented grade mass polynomial of each
+retained refined row. The resulting retained classical helper has
+augmented support \(C_\pi^{\rm old}+B_\pi^{\rm aug}\), exact augmented
+mass \(\widetilde h_h b_h^\pi\), with all \(b_h^\pi\) positive
+probability polynomials of the common exact \(B_\pi^{\rm aug}\). Actual
+retained maps at \(V_\pi\ominus B_\pi^{\rm aug}\). Restore row \(i\) by
+multiplying the anchor \(j\) row at each label by \(e^\lambda\) where
+\(\lambda\) is that label's augmented memory charge, and normalize
+separately. Each actual selected branch preserves total pair charge, so
+exact omitted-row equation follows from the retained anchor on every
+such sector. Call the all-state factor \(R^\pi\), project its grades to
+the external group, and let \(B_\pi\) be the external projection of the
+shift support \(B_\pi^{\rm aug}\); its external support is exactly \[
+ C_\pi=C_*+B_\pi .
+\]
+
+We record its exact row mass polynomials; they matter when applying the
+conclusion inductively. For retained rows, external projection of the
+convolution is \(h_h^* b_h^{\pi,\mathrm{ext}}\), with
+\(b_h^{\pi,\mathrm{ext}}\) the projected positive probability polynomial
+of support \(B_\pi\). For omitted row \(i\) multiplication by
+\(e^\lambda\) is a positive multiplicative character of the augmented
+group: weighting a product convolution by this factor weights each
+factor separately. Thus BEFORE normalizing row \(i\), its external mass
+is \[
+ \operatorname{ext}(e^\lambda\widetilde h_j)\,
+                 \operatorname{ext}(e^\lambda b_j^\pi)
+       =h_i^*\operatorname{ext}(e^\lambda b_j^\pi).
+ \tag{42}
+\] The first factor is exactly \(h_i^*\) including unused flags, of
+coefficient sum one. Normalizing the second gives
+\(b_i^{\pi,\mathrm{ext}}\), a positive probability polynomial with the
+same projected support \(B_\pi\). Thus for ALL rows the factor has \[
+ h_h^{R^\pi}=h_h^* b_h^{\pi,\mathrm{ext}},
+ \quad \operatorname{supp}b_h^{\pi,\mathrm{ext}}=B_\pi.
+ \tag{43}
+\] Projection collisions collect positive coefficients, never cancel.
+
+Finally its actual all-state maps are valid on any external total \[
+ T\in U_*\ominus B_\pi
+ \quad\text{which is factorwise }\pi\text{-neutral with respect to }C_\pi .
+ \tag{44}
+\] Indeed for every augmented shift \(s\in B_\pi^{\rm aug}\),
+\(T-\operatorname{ext}(s)\in U_*\). Every physical grade contributing
+there with the OLD support \(C_*\) also contributes at \(T\) with the
+expanded \(C_\pi=C_*+B_\pi\). Hence it is \(\pi\)-neutral. This gives
+membership of every such auxiliary total in the erosion of (41),
+regardless of the secondary charge value. Use the exact maps and the
+reconstructed omitted row, and forget the auxiliary charge coordinate as
+an external constraint. If there were no occupied neutral sectors
+originally and we chose arbitrary \(B_\pi=\{0\}\), (44) is vacuous for
+occupied sectors (same external support).
+
+Perform this construction SEPARATELY for each unordered pair. Their
+replacements can differ on every flag and their expanded grade supports
+need not be disjoint. We will tensor them so that no compatibility
+between these pair-specific replacements is required.
+
+\subsubsection{7.4. Tensor separation: strict final comparisons with an
+unconstrained common
+factor}\label{tensor-separation-strict-final-comparisons-with-an-unconstrained-common-factor}
+
+Let \(R_{\rm all}=\bigotimes_{\pi}R^\pi\), the tensor over all unordered
+pairs, and put \[
+ A_R=\sum_\pi C_\pi
+\] for its grade support. Treat
+\(P'=P\otimes R_{\rm all},\,Q'=Q\otimes R_{\rm all}\) as the physical
+experiments, with grades adding their factor grades, and keep \(H_*\) as
+an actual quantum helper. On every \(T\in U_{\rm fin}:=U_*\ominus A_R\)
+there is an actual exact CP TNI map: fix the entire tuple \(r\) of
+classical factor labels, of total grade \(g_r\), and use the old \(H_*\)
+sector \(T-g_r\) leaving \(r\) unchanged. Those sectors are all valid by
+definition. Thus this is a genuine actual Cartesian graded comparison of
+\(P',Q'\) with the same quantum \(H_*\).
+
+We will replace \(H_*\) with a further classical factor \(W\) of EXACT
+external grade support \(C_*\) and original row grade masses \(h_h^*\).
+Partition the final valid total grades by physical participation: use
+ALL decompositions \[
+ T=a+\sum_\pi c_\pi+g,\qquad a\in A,\ c_\pi\in C_\pi,\ g\in C_*.
+ \tag{45}
+\] The participating \(a\)'s are actual physical grade contributions for
+these supports, not formal signed coefficients, because every factor's
+weights and every existing physical column positive in all retained
+rows. Call a sector \emph{neutral} if for some pair \(\pi\) ALL its
+participating \(a\)'s are outside \(A_\pi\); otherwise it is nonneutral
+on every pair. Empty sectors may be ignored.
+
+\textbf{Neutral sectors are solved independently of \(W\).} Fix one such
+neutral \(\pi\). On any choice of all OTHER \(R^\rho\) labels and the
+future \(W\) label of grade \(g\in C_*\), the remaining active
+\(P\otimes R^\pi\) comparison has total
+\(T_\pi=T-g-\sum_{\rho\ne\pi}c_\rho\) and is factorwise \(\pi\)-neutral
+relative to \(C_\pi\) by (45). Moreover for each \(b\in B_\pi\),
+\(g+b\in C_*+B_\pi=C_\pi\), so \[
+ T_\pi-b=T-\left(\sum_{\rho\ne\pi}c_\rho+g+b\right)\in U_*
+\] because \(T\in U_{\rm fin}\). Thus (44) applies on this remaining
+sector. Use the actual \(R^\pi\) comparator, leaving every fixed label
+including \(W\) unchanged. Each row simply gains the fixed spectator
+scalar factors on both sides. Summing over these fixed-label slices
+solves the full neutral sector for ANY positive \(W\) on \(C_*\),
+regardless of its profile or trace. If several pairs neutral choose one.
+There is no need for \(W\) to solve any neutral sector itself.
+
+\textbf{Nonneutral sectors have strict signatures.} Consider an occupied
+final valid \(T\) nonneutral on every pair, with nonempty target. Its
+actual \(P'\otimes H_*\) sector is faithful positive, so has either
+strict ALL-row deficits, or equal row masses and TP. In the latter case
+every old component at fixed \(r\) in its actual quantum map has equal
+masses (all deficits nonnegative and row weights of components
+positive). For each pair \(\pi\), choose a decomposition (45) containing
+a physically \(\pi\)-nonneutral \(a\). Fix actual positive \(R\) labels
+of those grades, available by exact supports; the old valid \(H_*\)
+sector at \(T-g_r\) contains this physically nonneutral grade. The
+property of Section 7.2 gives strict ordered KL gaps on \(\pi\) there
+(cannot be strict-deficit, since combined sector equal). Aggregate raw
+KL gap of the new sector is the sum of those old gaps with positive row
+weights \(R_i(r)\): logarithmic terms from the row scalar multipliers
+cancel in each matched old component. Hence BOTH orientations strictly
+positive for this pair, and all pairs. This is exactly the strict regime
+for Lemma 4.2 (or raw strict-deficit regime).
+
+\textbf{Common actual local partial maps in all these strict sectors.}
+At every finite center \(m\) of Section 7.2 use the SAME local flag
+tables \(D_*^m\) with external support \(C_*\). For the expanded
+physical \(P'=P\otimes R_{\rm all}\) fix each tuple \(r\) of \(R\)
+labels, and run the old actual local partial map on its valid sector
+\(T-g_r\), leaving \(r\) unchanged. A fixed row scalar factor shifts
+both source and target log scores by the same amount, hence each
+residual component remains full or strict in the center's neighborhood.
+For every nonneutral final sector and every center \(m\), choose any
+pair \(\pi\subseteq L_m\), where \(L_m\) is that center's active set.
+Some decomposition (45) contains a physically \(\pi\)-nonneutral grade,
+which lies in \(A_{L_m}\). Fixing its \(R\) labels gives an old valid
+\(H_*\) sector with active-\(L_m\)-nonneutral participation, so the
+local map \(D_*^m\) has nonempty strict residual there by Section 7.2.
+The union therefore has nonempty strict source gap throughout the center
+neighborhood: every residual target comes from a strict component with a
+strictly higher source of its own. A source-only residual is harmless.
+Thus over this finite family of nonneutral valid sectors we have the
+SAME positive raw local flag tables for each direction (choose a
+covering center), with actual exact partial converters and strict
+residual gap. Arbitrary local trace budgets are allowed, and the common
+grouping by grade matches the flags of \(H_*\).
+
+Apply Lemma 4.2 to JUST these finite nonneutral valid comparisons with
+physical tables \(P',Q'\) (arbitrary finite occurrence form (2) of their
+grade restrictions) and the actual faithful quantum flags \(H_*\). Its
+strict hypotheses were just established; no need to include the neutral
+comparisons. It gives one finite positive classical replacement \(W\) of
+these \(H_*\) flags on the original grades, exact flag trace masses, and
+full exact TNI maps in all nonneutral considered sectors. Any extra
+catalysts in that lemma are normalized and grade zero. Consequently
+\(W\) has precisely support \(C_*\) and row grade masses \(h_h^*\) as
+required. Handle source-only sectors by discard. If no nonneutral
+sectors, just choose arbitrary positive \(W\) of these trace masses.
+There is no strict approximation or compatibility needed on the neutral
+sectors, already solved irrespective of \(W\).
+
+The final helper is \(R_{\rm all}\otimes W\). On each nonneutral valid
+total grade run the \(W\)-converter on \(P'\otimes W\to Q'\otimes W\);
+on each neutral valid grade run its chosen \(R^\pi\)-converter leaving
+others and \(W\) fixed as above. The full Cartesian source/output
+occurrences partition by total grade, so the disjoint union is a genuine
+exact TNI converter preserving total grade and returning the entire
+helper product. We have made no requirement outside \(U_{\rm fin}\).
+
+Check the exact mass assertion. All factors normalized, so (39) and (43)
+give final row grade polynomial \[
+ h_h^{\rm fin}=h_h^*\prod_\pi\big(h_h^* b_h^{\pi,\mathrm{ext}}\big),
+ \qquad h_h^*=h_h w\prod_m\nu_m .
+ \tag{46}
+\] Let \(D=S+\sum_m B_m\), so \(C_*=C+D\). Set \[
+ B=D+A_R,\qquad
+ b_h^{\rm fin}=w\prod_m\nu_m
+                     \prod_\pi\big(h_h^* b_h^{\pi,\mathrm{ext}}\big).
+\] This is a probability polynomial positive precisely on \(B\) for
+every row, since each factor has positive coefficients on its stated
+support. Thus \(h_h^{\rm fin}=h_h b_h^{\rm fin}\) and final support is
+\(C+B\). Also selection erosions compose: \[
+ (U\ominus D)\ominus A_R=U\ominus(D+A_R),
+\] directly from the universal membership definition. Therefore the
+actual full selected comparison on
+\(U_{\rm fin}=U_*\ominus A_R=(U\ominus D)\ominus A_R\) is on exactly the
+required \(U\ominus B\). This proves every assertion of
+\(\mathscr G(n)\). The only uses of the induction hypothesis were
+\(\mathscr G(n-m)\) with at least one denominator removed and
+\(\mathscr G(n-1)\) with a tight pair collapsed. All strict-glue
+arguments apply to arbitrary \(n\) without invoking the theorem being
+proved. Induction is complete. \(\square\)
+
+\subsection{8. Ordinary comparisons and singular
+support}\label{ordinary-comparisons-and-singular-support}
+
+\subsubsection{8.1. Theorem 1}\label{theorem-1}
+
+Use one quantum flag for the original catalyst of (1), the trivial grade
+group \(\Gamma=\{0\}\), all grades valid. Theorem 3 gives a finite
+faithful normalized classical catalyst and actual TNI converter with
+exact product return. If raw row masses match, all capacity defects are
+zero by positivity of classical input columns (equivalently the mass
+dichotomy). This proves Theorem 1 for all finite \(k\).
+
+\subsubsection{8.2. Theorem 2 and preservation of support
+relations}\label{theorem-2-and-preservation-of-support-relations}
+
+Let \(S_i=\operatorname{supp}\tau_i\) for the normalized PSD catalyst of
+Theorem 2. The positive physical entries and (1) imply every original
+Kraus preserves \(S_i\) for each \(i\): each summand
+\(p_i(x)K\tau_iK^*\) is PSD and bounded by \(q_i(y)\tau_i\), hence its
+range lies in \(S_i\). Fix any nonempty nerve face \(L\) with
+\(V_L=\bigcap_{i\in L}S_i\ne0\). Every Kraus preserves \(V_L\), and
+their restrictions are TP on it because the sum of output squared norms
+of any vector remains its original squared norm.
+
+Ordinary orthogonal compression of the states need not preserve the
+desired exact equations. Instead, for \(i\in L\) let \(B_i\) be the
+short of \(\tau_i\) to \(V_L\): the largest PSD operator below
+\(\tau_i\) with support in \(V_L\). It exists and is positive definite
+on \(V_L\). For example, on the faithful support \(S_i\) decompose into
+\(V_L\oplus(S_i\ominus V_L)\), use the Schur complement of the lower
+block, extend by zero outside \(V_L\) (if complementary block absent use
+the original state). Equivalently its restriction is the inverse of the
+compression of \((\tau_i|_{S_i})^{-1}\) to \(V_L\). For any output
+\(y\), \[
+ \sum_{x,\nu}p_i(x)K B_i K^*
+\] is supported in \(V_L\) and bounded by \(q_i(y)\tau_i\), so by
+maximality is bounded by \(q_i(y)B_i\). Sum traces over \(y\). Since
+restricted maps TP and \(P_i,Q_i\) normalized, the two totals both equal
+\(\operatorname{tr}B_i\). Every PSD deficit is therefore zero
+separately, and the inequalities upgrade to exact \(q_i(y)B_i\).
+Normalize \(B_i\) by its trace. We have a faithful finite quantum
+catalyst for the restriction of \(P,Q\) to the hypotheses in \(L\) (the
+same physical alphabets). By Theorem 1, there is a finite faithful
+classical catalyst \(R_{i,L}\) and actual exact TP converter on these
+states, for EVERY such face \(L\).
+
+For nerve preservation alone, take the disjoint union of the helpers of
+all maximal nonempty faces of \(\mathcal N(\tau)\), labelled by their
+face tags. For the exact support-inclusion preorder as well, include
+additionally one tag for each principal upset \[
+ \uparrow i=\{j:S_i\subseteq S_j\}.
+\] It is a nerve face since its intersection contains \(S_i\ne0\), so
+the preceding shorting and faithful theorem also apply to it. Repeated
+face tags harmless. All chosen tags are upward closed in the original
+inclusion order: for a maximal face containing \(i\), adjoining any
+\(j\) with \(S_i\subseteq S_j\) preserves a nonzero intersection, so
+maximality says \(j\) already in that face; principal upsets by
+transitivity.
+
+For each state \(i\), choose arbitrary strictly positive weights
+\(\lambda_{i,L}\) on all chosen tags containing it, summing to one. Such
+tags exist since \(\operatorname{tr}\tau_i=1\). On the disjoint tagged
+alphabet set the global helper row to \(\lambda_{i,L}R_{i,L}(l)\) on tag
+\(L\) if \(i\in L\), zero otherwise. Conditional on the observed tag,
+run its exact corresponding classical comparison and keep tag. For
+active \(i\in L\) the exact output equations just scale by
+\(\lambda_{i,L}\); absent state rows have no mass. This returns the
+exact global helper product.
+
+A subset of states shares a positive letter iff it lies in some chosen
+tag, because all its internal face rows faithful. Every tag is an
+original nerve face and includes all original maximal faces among the
+tags; hence exact nerve. If \(S_i\subseteq S_j\), every tag containing
+\(i\) contains \(j\) by upward closure, and all inner letters positive,
+so the resulting classical supports are included. Conversely if
+\(S_i\not\subseteq S_j\), tag \(\uparrow i\) contains \(i\) and not
+\(j\), witnessing noninclusion. Thus exact original support-inclusion
+preorder as well. If there is nonzero total common quantum support,
+applying the shorted witness to the full face directly yields a faithful
+classical helper (this alternative need not preserve distinct original
+inclusion relations). This proves Theorem 2. \(\square\)
+
+\subsubsection{8.3. Scope of the
+constructions}\label{scope-of-the-constructions}
+
+The strict classical comparison theorem is imported only in its strictly
+ordered form. The induction explicitly isolates equality-boundary
+conversions into real finite graded maps and exact tensor factors, and
+the anchor mass convolution keeps their selected thresholds exact after
+every padding. In particular an arbitrarily small error, an asymptotic
+rate, or an additive reserve of extra physical samples is not
+substituted for exact single-comparison catalyst return. The sizes of
+the finite helpers may be large.
+
+Strictly positive physical columns matter both to the faithful capacity
+dichotomy and to the likelihood/grade formalism on finite real log
+ratios. We do not infer the stated result for arbitrary physical support
+zeros, singular unequal-mass raw witnesses, non-product or correlated
+memory return, or infinite-dimensional memory. The selected-grade
+theorem specifically uses full Cartesian occurrence incidence; no
+universal non-Cartesian multistate flag classicalization is asserted.
+Binary Lemma 3.1 has the stronger arbitrary-incidence property used as
+the base.
+
+\subsection{References}\label{references}
+
+{[}Blackwell{]} D. Blackwell, ``Equivalent comparisons of experiments,''
+\emph{Annals of Mathematical Statistics} 24(2), 265--272 (1953). DOI:
+\url{https://doi.org/10.1214/aoms/1177729032} . The binary
+convex-order/likelihood-hinge criterion is the two-hypothesis form of
+this comparison theory.
+
+{[}BN{]} G. Barbarino and V. Noferini, ``On the Rellich
+eigendecomposition of para-Hermitian matrices and the sign
+characteristics of \(*\)-palindromic matrix polynomials,'' \emph{Linear
+Algebra and its Applications} 672, 1--27 (2023), Theorem 1.1 (Rellich's
+theorem on an open real interval).
+\url{https://arxiv.org/abs/2211.15539} .
+
+{[}FFHT{]} M. U. Farooq, T. Fritz, E. Haapasalo, M. Tomamichel, ``Matrix
+majorization in large samples,'' \emph{IEEE Transactions on Information
+Theory} 70(5), 3118--3144 (2024). DOI:
+\url{https://doi.org/10.1109/TIT.2024.3352088} ;
+\url{https://arxiv.org/abs/2301.07353} (v2 Theorem 19 and Remark 21).
+The inequalities in (4) are their strictly ordered finite, tropical and
+derivation tests in the uniform-support case.
+
+{[}Petz86{]} D. Petz, ``Sufficient subalgebras and the relative entropy
+of states of a von Neumann algebra,'' \emph{Communications in
+Mathematical Physics} 105, 123--131 (1986). The relative modular cocycle
+characterization of equality.
+
+{[}Petz88{]} D. Petz, ``Sufficiency of channels over von Neumann
+algebras,'' \emph{Quarterly Journal of Mathematics} 39(1), 97--108
+(1988). DOI: \url{https://doi.org/10.1093/qmath/39.1.97} .
+Equality/recovery and channel cocycle statements invoked above.
+
+{[}PetzQ{]} D. Petz, ``Quasi-entropies for finite quantum systems,''
+\emph{Reports on Mathematical Physics} 23(1), 57--65 (1986). DOI:
+\url{https://doi.org/10.1016/0034-4877(86)90067-4} . Petz-power moment
+data processing used for \(0<\theta<1\).
+
+{[}Beigi{]} S. Beigi, ``Sandwiched Rényi divergence satisfies data
+processing inequality,'' \emph{Journal of Mathematical Physics} 54,
+122202 (2013). \url{https://arxiv.org/abs/1306.5920} .
+
+{[}Jenčová{]} A. Jenčová, ``Preservation of a quantum Rényi relative
+entropy implies existence of a recovery map,'' \emph{Journal of Physics
+A: Mathematical and Theoretical} 50, 085303 (2017). DOI:
+\url{https://doi.org/10.1088/1751-8121/aa5661} ;
+\url{https://arxiv.org/abs/1604.02831} (v4). Equality/sufficiency for
+sandwiched Rényi order \(>1\).
+
+{[}Rellich{]} F. Rellich, \emph{Perturbation Theory of Eigenvalue
+Problems}, Gordon and Breach (1969); the finite-dimensional analytic
+eigendecomposition consequence is given in {[}BN, Theorem 1.1{]}.
+
+{[}VTH{]} F. Verhagen, M. Tomamichel, E. Haapasalo, ``Matrix
+majorization in large samples with varying support restrictions,''
+\emph{IEEE Transactions on Information Theory} 71(9), 6517--6545 (2025).
+DOI: \url{https://doi.org/10.1109/TIT.2025.3585062} ;
+\url{https://arxiv.org/abs/2407.16581} .
+
+{[}Verhagen{]} F. Verhagen, \emph{Classical and Quantum Information
+Measures Characterizing Convertibility: An Axiomatic Approach} (2026).
+\url{https://arxiv.org/abs/2610.16267} .
+
+{[}Gour{]} G. Gour, ``A single physical principle determines quantum
+relative entropy,'' preprint (2026), v4, especially Proposition 10 and
+Appendices E and H. \url{https://arxiv.org/abs/2607.01712v4} .
+
+{[}Klimesh{]} M. Klimesh, ``Inequalities that collectively completely
+characterize the catalytic majorization relation,'' preprint (2007).
+\url{https://arxiv.org/abs/0709.3680} .
+
+{[}Turgut{]} S. Turgut, ``Catalytic transformations for bipartite pure
+states,'' \emph{Journal of Physics A: Mathematical and Theoretical} 40,
+12185 (2007). \url{https://arxiv.org/abs/0707.0444} .
+
+{[}Brandao{]} F. G. S. L. Brandão, M. Horodecki, N. H. Y. Ng, J.
+Oppenheim, S. Wehner, ``The second laws of quantum thermodynamics,''
+\emph{Proceedings of the National Academy of Sciences} 112(11),
+3275--3279 (2015), Appendix E of the preprint.
+\url{https://arxiv.org/abs/1305.5278} .
+
+The finite constructions and induction used in this manuscript have been
+proved above without referential dependence on unpublished notes.
+
+\subsection{Contribution and verification
+disclosure}\label{contribution-and-verification-disclosure}
+
+Erald Cala directed the research and takes responsibility for the
+manuscript. Autonomous AI research systems developed the arguments and
+written exposition, and conducted separate adversarial proof reviews and
+exact-arithmetic stress checks. These model-based reviews and the
+accompanying finite stress tests constitute internal research
+validation, not external peer review or a formal verification of the
+complete proof. This is Information Composition Release 007. The
+manuscript is licensed under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons
+Attribution 4.0 International license (CC BY 4.0)}.
+
+\end{document}
