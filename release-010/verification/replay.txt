@@ -1,0 +1,182 @@
+Python 3.12.6; SymPy 1.13.1
+
+=== verify_raw_binary_qubit.py ===
+epsilon 1/2 13 rational hypotheses: exact success product, Choi, cubic factor, spectrum at endpoint.
+epsilon 1/20 13 rational hypotheses: exact success product, Choi, cubic factor, spectrum at endpoint.
+epsilon 1/100000 13 rational hypotheses: exact success product, Choi, cubic factor, spectrum at endpoint.
+epsilon 2/3 13 rational hypotheses: exact success product, Choi, cubic factor, spectrum at endpoint.
+PASS: 1307 exact controls.
+
+=== verify_binary_cost_qubit.py ===
+PASS: exact d=2, s=4, k=5; eta =1/32, eps = 2^-27
+10 Choi blocks positive definite; 10 classical outcome blocks positive;
+25 quantum + 25 classical exact product-return identities; 3-label grouping verified.
+rank(Q)=5: dim_quantum=2, m_classical_unrestricted=3, m_classical_faithful=4.
+
+=== verify_qutrit_ternary_threshold.py ===
+delta 1/216 actual Choi and matrix product controls pass
+delta 1/4096 actual Choi and matrix product controls pass
+delta 1/4294967296 actual Choi and matrix product controls pass
+PASS: 5021 exact assertions.
+
+=== verify_qubit_faithful_growth.py ===
+delta 1/12 faithful (or full-nerve-preserving) m >= 1
+delta 1/19 faithful (or full-nerve-preserving) m >= 1
+delta 1/256 faithful (or full-nerve-preserving) m >= 1
+delta 1/281474976710656 faithful (or full-nerve-preserving) m >= 436
+delta 1/340282366920938463463374607431768211456 faithful (or full-nerve-preserving) m >= 46392957256
+PASS: 1428 exact assertions; four fixed uniformly faithful qubits, five rational deltas, full product-return and Choi margins.
+
+=== verify_unrestricted_qubit_growth.py ===
+29 independent rational functions: nonzero modular determinant 672593 mod 1000003
+Exact qubit fixture: 24 positive-definite Choi blocks, 60 product-return equations, all rows positive.
+PASS; the diverging classical cost uses the generic / explicit-node third-derivative argument.
+
+=== verify_faithful_qutrit_growth.py ===
+limiting determinant 65536/949163777325 limiting l1 coefficient bound 58008501/4096
+delta=2^(-8): faithful classical m >= 1; exact product identities pass
+delta=2^(-48): faithful classical m >= 80; exact product identities pass
+delta=2^(-128): faithful classical m >= 8441847593; exact product identities pass
+PASS: all checks used exact arithmetic; unrestricted classical labels = 2.
+
+=== independent_qubit_audit.py ===
+Published-node determinant mod 1000003: 672593
+Fresh nodes determinant mod 2147483647: 1997684352
+72 endpoint branch Choi matrices are strictly positive at three deltas; sums TP.
+36 stationary rational qubits, independent-product identities for all 72 outputs.
+Mixture-of-class loophole negative control passed.
+PASS 835 exact assertions.
+
+=== verify_qubit_faithful_independent.py ===
+delta 1/281474976710656 original lower 436 new stronger uniform lower 1593
+delta 1/340282366920938463463374607431768211456 original lower 46392957256 new stronger uniform lower 169627315606
+PASS: 3,194 exact assertions; {'strict exact Choi margins': 40, 'actual individual product outputs': 80, 'rational delta samples': 10, 'actual rooted trees': 2804, 'positive tree derivative controls': 100, 'common active class rows': 4}
+
+=== verify_raw_and_ternary_independent.py ===
+PASS: 8,401 exact assertions; {'raw exact nodes': 80, 'raw polynomial intersection controls': 20, 'raw nonclosed sources': 3, 'ternary strict Choi margins': 24, 'ternary individual product outputs': 80, 'explicit rational threshold subsets': 60}
+
+=== verify_integrated_math.py ===
+B sharp 2 quantum dimensions, 5 hypotheses, faithful 4
+B sharp 3 quantum dimensions, 10 hypotheses, faithful 9
+B algebraic controls done
+C exact controls done
+D exact controls done
+E exact determinant numerator/denominator digits 143 176
+E fresh rational determinant mod 2147483647 36513973
+E exact controls done
+F exact controls done
+TOTAL 20182 fresh exact assertions
+A: active raw source transient control 2
+A: closed class cannot witness lambda 1
+A: coprime exact specialization 4
+A: density 72
+A: each rational sample on cubic 24
+A: endpoint roots 3
+A: exact raw matrix return 96
+A: finite intersection degree 12
+A: no common root for positive parameters 3
+A: raw success bounds 24
+A: spectral polynomial, alternative real frame 1
+A: success effect lower 12
+A: success effect upper 12
+A: trace 24
+A: uniform faithfulness 24
+B: affine allowed 180
+B: classical actual branch positivity 30
+B: classical branch sums 194
+B: classical endpoint TP 26
+B: classical endpoint positivity 4
+B: constant allowed 180
+B: endpoint trace 26
+B: exact full target rank 2
+B: exact sampled affine rigidity rank 27
+B: faithful classical state 15
+B: full classical product identities 1000
+B: full quantum product identities 1000
+B: independent vector interpolation 2000
+B: ordinary paired converter nonnegative 7
+B: paired converter normalized 14
+B: perturbation sums 388
+B: quantum branch CP margin 250
+B: quantum branch sums 194
+B: quantum endpoint CP 30
+B: sector superadditivity 10000
+B: state margin 55
+B: stationary classical state 110
+B: stationary quantum state 110
+B: strict dimension monotonicity 100
+B: target row normalization 15
+C: actual Choi margin 180
+C: arbitrary explicit grid subset 16
+C: cleared degree 1
+C: cofactor annihilator 96
+C: cofactor separation 16
+C: exact distance lower 16
+C: explicit tuning 4
+C: full product identity 270
+C: integer scaling determinant 16
+C: nonquadratic coefficient independence 1
+C: normalized physical rows 15
+C: real trace signal 15
+C: resolvent coefficient 1
+C: returned direction 135
+C: scaled integer 784
+C: stationary interior equation 135
+D: all four fixed stationary states 80
+D: bias interval 20
+D: direct CP margin 100
+D: four exact constant-state pencil directions 16
+D: large m delta regime 1
+D: limiting constant 1
+D: spacing 5
+D: whole product identities 160
+E: Kronecker injective degree 680
+E: actual CP margin 360
+E: actual product identity 96
+E: cleared feature degree 28
+E: cleared signal degree 1
+E: faithfulness 36
+E: full exact rational determinant nonzero 1
+E: independent linear solve stationary 48
+E: independent rational nodes determinant 1
+E: monomial count 1
+E: normalized physical input 12
+E: positive output 24
+E: published modular residue from exact determinant 1
+E: rational determinant clear 1
+E: small tuning positivity 12
+E: uniform Bloch length 12
+F: dual trace interpolation 12
+F: faithful stationary state with strict floor 48
+F: l1 limit 1
+F: limiting determinant 1
+F: limiting inverse 4
+F: literal Choi margin 120
+F: lower bound constant 3
+F: outcome eq not trace alone 216
+F: true stationarity 108
+
+=== verify_stationary_lemmas.py ===
+TOTAL 2959 fresh exact stationary lemma assertions
+actual emitted probability 120
+actual product witness on singular supports 48
+actual symbolic stationary tree 90
+all directed rooted trees 90
+class 0 exact restricted law 6
+class 1 exact restricted law 6
+common-reference sum is faithful despite singular nonorthogonal supports 1
+complementary positive numerators 480
+faithful reference stationary 16
+overlapping nonorthogonal original supports 3
+positive input endpoints 90
+real positive tree denominator 120
+reducing sector compression 20
+scalar trace match does not imply product return 3
+singular original witness 3
+singular stationary supports 48
+stationary distribution 360
+two closed classes plus transient 15
+uniform positive polynomial derivatives 1080
+uniform quotient derivative recurrence 360
+
+PASS: all 11 exact replay scripts completed.

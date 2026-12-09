@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when referring to these results or using their exact verification examples."
+title: "Companion materials: exact memory size in catalytic statistical comparison"
+type: software
+authors:
+  - family-names: Cala
+    given-names: Erald
+    affiliation: Information Composition
+    orcid: "https://orcid.org/0009-0001-7907-8294"
+version: "1.0"
+date-released: 2026-12-09
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Cala
+      given-names: Erald
+      affiliation: Information Composition
+      orcid: "https://orcid.org/0009-0001-7907-8294"
+  title: "Exact memory size in catalytic statistical comparison: sharp physical-alphabet thresholds"
+  year: 2026
+  notes: "Information Composition, Release 010, version 1.0. Preprint."

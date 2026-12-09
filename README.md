@@ -6,6 +6,14 @@ This repository is the public archive: open preprints, complete LaTeX sources, a
 
 ## Research releases
 
+### [010 — Exact memory size in catalytic statistical comparison](https://github.com/information-composition/research/releases/tag/release-010)
+*9 December 2026 · Quantum information theory*
+
+A fixed binary-input qubit instrument permits exact product-return transformations at success probabilities arbitrarily close to one, yet matching (k) finite hypotheses requires at least ⌈k/3⌉ classical labels even with unrestricted helper supports. Failure is unreturned. The paper also establishes the sharp normalized strictly positive binary-input dimension ceiling, a three-input unrestricted size separation, and separate faithful or common-support size results. No fixed-error or computational-complexity separation is asserted.
+
+- [Paper (PDF)](release-010/catalyst_size.pdf) | [LaTeX](release-010/catalyst_size.tex) | [Verification and scope](release-010/verification/README.md) | [Exact replay](release-010/verification/replay.txt)
+- [DOI](https://doi.org/10.5281/zenodo.25009634) | [Release page](https://information-composition.com/releases/010/) | [Companion note](https://information-composition.com/notes/how-much-memory-does-a-helper-need/)
+
 ### [009 · Quantum catalysts and the support-nerve criterion](https://github.com/information-composition/research/releases/tag/release-009)
 *9 December 2026 · Quantum information theory*
 

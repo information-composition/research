@@ -1,0 +1,923 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor,microtype,hyperref,bookmark}
+\definecolor{ink}{HTML}{1D3F46}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Exact memory size in catalytic statistical comparison: sharp physical-alphabet thresholds},
+pdfauthor={Erald Cala},pdflang={en}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Choi}{Ch}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Qq}{\mathbb{Q}}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\Ner}{\mathcal{N}}
+\newcommand{\kk}{\kappa}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\title{Exact memory size in catalytic statistical comparison:\\sharp physical-alphabet thresholds}
+\author{Erald Cala\\{\small Information Composition}\\{\small\href{https://orcid.org/0009-0001-7907-8294}{ORCID 0009-0001-7907-8294}}}
+\date{9 December 2026\\[0.3em]\small Release 010 --- version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+In exact catalytic statistical comparison, a helper can depend on the hidden hypothesis but must be returned in product with the converted observation. We study how large a classical helper must be when a finite quantum one works, even allowing unrelated classical supports and deterministic hypothesis-identifying labels. For any prescribed rational loss cap \(0<\epsilon<1\), two fixed successful qubit maps produce strictly positive rational binary-input experiments with \(k\) hypotheses and a single successful outcome of probability at least \(1-\epsilon\), for which every exact classical helper requires at least \(\lceil k/3\rceil\) labels. This remains true with one fixed instrument for all \(k\); failure has no return condition. A single raw input, by contrast, always permits at most \(d^2\) classical labels for a \(d\)-dimensional quantum witness. In the strictly positive, normalized setting with two physical inputs, we prove the sharp unrestricted bound \(\lceil(d^2+1)/2\rceil\). Three inputs suffice for unbounded unrestricted classical size at fixed quantum dimension three; a separate construction achieves it with a qubit and twelve inputs. Requiring preservation of the full support-intersection nerve changes the binary-input question: four hypotheses, two inputs, two outputs and four fixed faithful qubit states already force unbounded classical size. Our lower bounds combine finite intersections of an irreducible spectral pencil with the classical peripheral-spectrum obstruction, and uniform derivatives of positive stationary tree polynomials with exact quantum outcome pencils. These are exact alphabet-size statements, not finite-precision or running-time separations.
+\end{abstract}
+
+\section{Introduction}
+A statistical experiment assigns a law of an observation to each possible hidden hypothesis. It is more informative than another if a single stochastic map turns its observation into the other's law for every hypothesis \cite{Blackwell}. In the catalytic version, a second observation or a quantum state serves as a helper. Although the helper's state may depend on the hypothesis, the converter does not receive the hypothesis as an extra input. At the end of the conversion it must return the borrowed state exactly and independently of the new observation, conditional on the hypothesis.
+
+The existence question and the size question are different. A classical helper whose label identifies the hypothesis can always implement any normalized target by sampling it and retaining its label. If the original quantum states share support, however, such revealing labels may not respect that support pattern. Our earlier positive-table comparison \cite{Cala007} gives finite faithful classical replacements for faithful quantum witnesses; the subsequent support-nerve theorem \cite{Cala009} handles arbitrary physical zeros and raw masses with preservation of literal common-support intersections. Neither supplies a uniform bound on the number of classical labels. Here we ask about the minimum such number, both with and without a requirement of common support, and find sharp thresholds in the number of physical input symbols.
+
+\paragraph{The closest spectral antecedent.}
+The peripheral-eigenvalue obstruction used in our raw theorem is known. The classical process examples go back to Fox and Rubin \cite{FR} and Dharmadhikari and Nadkarni \cite{DN}. Fanizza, Lumbreras and Winter \cite[Sec.~2.3, Theorem~1 and following discussion]{FLW} use a non-root-of-unity eigenphase on the spectral circle of a letter operator to exclude finite classical hidden-Markov realizations of certain quantum stochastic processes. They also give a noisy process-size lower bound \cite[Theorem~2]{FLW}. Their problem is realization of a probability law on observation words. Our problem instead fixes only finitely many one-step statistical rows, imposes exact product return, and permits every competing instrument and every family of unrelated classical memory laws. In that setting we use an absolutely irreducible algebraic eigenvalue factor, forced by sufficiently many finite agreements, to transport the same obstruction to a classical affine pencil. A degree count gives a linear lower bound in the finite number of hypotheses, with one fixed qubit instrument and arbitrarily high success probability. No new general Perron--Frobenius theorem is needed.
+
+More generally, positive realization theory has long shown that requiring a nonnegative realization can increase memory dimension far beyond ordinary linear dimension \cite{BF}; the corresponding completely positive realization problem has been studied by Monr\`as and Winter \cite{MW}. These are important related mathematical phenomena. The prescribed data and the allowable realizations here are different: there is no prescribed transfer function, no complete stochastic process law, and no requirement that the classical simulator realize the quantum operators themselves. Our claim is about exact returned-helper size for the stated finite conversion.
+
+\paragraph{The closest normalized antecedents.}
+The finite-memory testing bounds of Hellman and Cover \cite{HC} are classical antecedents. Leighton and Rivest's finite-memory probability estimation \cite{LR} uses the Markov chain tree theorem to control stationary statistics of classical finite-state procedures. Aaronson and Drucker \cite[Theorem~1]{AD} showed that a two-state quantum automaton (not counting the accept and reject states) can be sensitive to very small changes in prescribed coin biases, contrasting with classical finite-state bounds. They also use rational dependence of long-run quantum acceptance on the bias \cite[Lemma~12]{AD}; our sharp normalized size bound instead uses full output-vector product identities, common reducing sectors and polynomial functionals on the cyclic stationary numerator. Kindler and O'Donnell \cite{KO} distinguish that task from detecting an unknown bias via long-run acceptance. We use the classical positive tree quotient and a weak quantum stationary response, not a new finite-state estimation principle. The extra requirements are exact output-by-output product return and a lower bound against all alternative classical helpers, including revealing and reducible ones. In particular, matching the scalar output probabilities alone is not the claimed conversion.
+
+\paragraph{Other catalytic and comparison models.}
+Finite classical comparison and catalysis are studied through matrix majorization, including large-sample criteria and support restrictions \cite{FFHT,VTH,Haap}. Related raw inequalities, marginal-return and correlated-return models, and binary testing orders are treated in \cite{BV,RW,Gour}; those tasks need not specify the simultaneous exact product equations used here. Unbounded catalyst dimensions are known in entanglement catalysis \cite{DK}. Quantum and classical randomness dimensions for noisy quantum transformations have been compared in \cite{Boes,BoesErr}, and correlation generation can also exhibit quantum/classical size gaps \cite{JSWZ}. We therefore make no claim to be the first general quantum memory advantage, the first use of positive trees or peripheral spectra, or a result about computational complexity classes.
+
+\paragraph{Organization.}
+Section~\ref{sec:model} fixes the model and states all size results. Section~\ref{sec:raw} proves the raw binary-input result, including its bounded one-input side. Section~\ref{sec:class} develops the stationary classical reductions used for normalized comparisons. Section~\ref{sec:binary} proves the sharp unrestricted binary bound and matching examples. Sections~\ref{sec:ternary} and~\ref{sec:faithful} give the sharp ternary threshold and fixed-four-hypothesis faithful/full-nerve separation. Section~\ref{sec:qubit12} proves the unrestricted normalized qubit result with twelve physical inputs. Appendix~\ref{app:qutrit} contains the alternative faithful qutrit construction, a useful independent route to the four-hypothesis phenomenon.
+
+\section{Model and statements}\label{sec:model}
+Let \(I\) be a nonempty finite set of \(k\) hypotheses, and let \(X,Y\) be nonempty finite physical input and output alphabets. The nonnegative arrays \(P=(p_i(x))\) and \(Q=(q_i(y))\) are indexed by hypotheses in their rows. A quantum helper consists of density operators \(H_i\) on the same \(d\)-dimensional Hilbert space. For each physical input \(x\), the common instrument has completely positive (CP) maps \(A_{y,x}\) from matrices on that space to matrices on the same space. Exact product return means
+\begin{equation}
+\sum_{x\in X}p_i(x)A_{y,x}(H_i)=q_i(y)H_i
+\qquad(i\in I,\ y\in Y).
+\label{eq:product}
+\end{equation}
+In the normalized model \(P,Q\) have row sum one and \(T_x=\sum_y A_{y,x}\) is trace-preserving (TP). All normalized constructions in this paper have strictly positive physical entries; the normalized upper bound allows arbitrary singular quantum helpers. In the raw model, row totals \(s_i=\sum_xp_i(x)\), \(r_i=\sum_yq_i(y)\) may differ, and each \(T_x\) need only be trace-nonincreasing (TNI). Thus \(r_i\le s_i\). For \(s_i>0\), the probability of a successful outcome on normalized input is \(r_i/s_i\). Equation~\eqref{eq:product} specifies the \emph{unnormalized} successful outcomes. A failure outcome may complete the instrument, but its memory is not required to return. On those rows where success occurs, the returned state is exactly \(H_i\), independently of which successful observation occurs.
+
+A classical helper has a finite label alphabet \(Z\) of size \(m\), probability columns \(R_i\) on \(Z\), and nonnegative matrices in place of the CP maps. We use column convention, with entries indexed by destination then origin. The sum of outcome matrices at each physical input is column stochastic (TP) or column substochastic (TNI), respectively. Equation~\eqref{eq:product} becomes the corresponding vector equation. We allow all real parameters, any supports, and completely different instruments in comparing classical and quantum helpers.
+
+Denote the smallest unrestricted classical label count by \(M(P,Q)\), the smallest count with \(R_i(z)>0\) for all \(i,z\) by \(M_f(P,Q)\), and the smallest count with at least one common positive label by \(M_{\cap}(P,Q)\). Write \(D(P,Q)\), \(D_f(P,Q)\) for the minimum quantum dimensions without or with the requirement that every \(H_i\) be positive definite. A minimum over an empty set is \(+\infty\). A helper positive on every label, or positive definite on its Hilbert space, is called \emph{faithful}. The symbols for sizes refer to the model (normalized or raw) under discussion.
+
+The support-intersection nerve is the family of nonempty subsets of hypotheses whose helper-state ranges have nonzero intersection:
+\[
+\Ner(H)=\left\{J\subseteq I:\ J\ne\varnothing,\quad
+\bigcap_{i\in J}\ran(H_i)\ne\{0\}\right\}.
+\]
+For classical helpers replace ranges by positive-label sets. Intersections are literal, not defined by overlap inner products or ranks. If all \(H_i\) are faithful, their nerve is full (all nonempty subsets, including \(I\)). Preserving this full nerve classically is exactly the condition of at least one label common to all \(R_i\); it does not require every label to be common. For positive normalized input, Lemma~\ref{lem:class} below implies \(M_\cap=M_f\), a statement about minima rather than a claim that arbitrary full-nerve witnesses themselves are faithful. We use no analogous equivalence for raw or sparse input.
+
+\paragraph{Baseline bounds.}
+For any pair with \(r_i\le s_i\), \(M\le k\): use one deterministic identifying label per row, retain it, and sample the normalized-input raw target with probabilities \(q_i(y)/s_i\) when \(s_i>0\). A zero-source row necessarily has zero target and imposes no constraint. For normalized experiments \(s_i=r_i=1\). Hence unrestricted classical size cannot diverge at fixed \(k\). The lower bounds below count classical labels rather than bits; an \(m\)-label register has capacity \(\lceil\log_2 m\rceil\) bits.
+
+\begin{theorem}[Raw binary threshold]\label{thm:raw}
+For each fixed rational \(0<\epsilon<1\) there is one fixed pair of successful qubit maps and a continuum of hypotheses parametrized by \(u>1-\epsilon\). For any \(k\) distinct rational parameters in this range, the corresponding strictly positive rational physical rows have two normalized input probabilities and one raw successful output probability in \([1-\epsilon,1)\). The helper states satisfy \(H_i\succeq I_2/4\). Every unrestricted exact classical helper for these rows obeys
+\begin{equation}
+                   \left\lceil \frac{k}{3}\right\rceil\le M(P,Q)\le k.
+\label{eq:rawbound}
+\end{equation}
+With one raw physical input and any finite successful output alphabet, a working quantum helper of dimension \(d\) always implies \(M(P,Q)\le d^2\). Thus dimension two, two inputs, and one successful output are jointly minimal nontrivial sizes allowing unbounded unrestricted classical cost. The failure branch of the constructed instrument need not return the helper.
+\end{theorem}
+
+\begin{theorem}[Sharp positive normalized binary bound]\label{thm:binary}
+Suppose \(P,Q\) are strictly positive normalized tables, \(|X|=2\), with arbitrary finite hypothesis and output sets. If there is a quantum witness of dimension at most \(d\), then
+\begin{equation}
+             M(P,Q)\le F(d):=\left\lceil\frac{d^2+1}{2}\right\rceil .
+\label{eq:F}
+\end{equation}
+For every integer \(d\ge2\) there are strictly positive rational normalized tables with \(k=d^2+1\), \(|Y|=k\), attaining
+\[
+D(P,Q)=D_f(P,Q)=d,\qquad
+M(P,Q)=F(d),\qquad M_f(P,Q)=d^2 .
+\]
+Dimension one is trivial and also attains \(F(1)=1\). The last equality is specific to the extremal family, not a general faithful-size upper bound.
+\end{theorem}
+
+\begin{theorem}[Sharp normalized physical-input threshold]\label{thm:ternary}
+For every integer \(m\ge1\) there are strictly positive rational normalized tables with \(k=10m+1\) hypotheses, \(|X|=3\) and \(|Y|=2\), and a faithful three-dimensional quantum witness, for which \(m<M(P,Q)\le k\). All physical rows can be specified explicitly by rational numbers, with one tuning parameter determined by \(m\). Generic rational nodes also permit \(k=6m+1\). Together with Theorem~\ref{thm:binary}, this proves that, at fixed quantum dimension three, the smallest physical input alphabet permitting unbounded unrestricted classical size is of cardinality three. Whether three inputs already suffice with a qubit is not settled here.
+\end{theorem}
+
+\begin{theorem}[Fixed qubit and a prescribed full nerve]\label{thm:faithful}
+For every rational \(0<\delta\le1/12\), there are strictly positive rational normalized tables with four hypotheses, two inputs and two outputs. Four fixed qubit states, independent of \(\delta\), have all their eigenvalues in \([3/8,5/8]\); a common instrument (depending on \(\delta\)) gives exact product return. Set \(\kappa=1/2048\). Then
+\begin{equation}
+M(P,Q)=2,\qquad
+M_\cap(P,Q)=M_f(P,Q)<\infty,\qquad
+M_f(P,Q)^3\ \ge\ \frac{47\kappa}{1600\delta}.
+\label{eq:faithbound}
+\end{equation}
+Moreover
+\[
+\liminf_{\delta\downarrow0}\delta\,M_f(P,Q)^3
+\ \ge\ 16\kappa/27
+\]
+along the rational family. Thus the smallest unrestricted helper has constant size, whereas the minimum preserving the original full nerve diverges. Dimension two and both physical alphabet cardinalities two are minimal for this divergence in the normalized full-nerve/faithful setting. We make no minimality claim about four hypotheses.
+\end{theorem}
+
+\begin{theorem}[Normalized unrestricted qubit]\label{thm:qubit12}
+For every integer \(m\ge1\) there are strictly positive rational normalized tables on twelve physical inputs and two outputs, admitting a faithful qubit witness, for which \(M(P,Q)>m\). One may take \(k=28m+1\) at generic rational nodes, or \(k=3150m+1\) at the explicit nodes in Section~\ref{sec:qubit12}. The instrument may vary with \(m\) through a tuning parameter. Neither the classical helper nor its supports are otherwise constrained.
+\end{theorem}
+
+\begin{theorem}[Alternative four-hypothesis qutrit witness]\label{thm:qutrit}
+There is a rational family of strictly positive normalized tables with four hypotheses, two inputs and two outputs, admitting a faithful qutrit witness, for which \(M=2\) but \(M_\cap=M_f<\infty\) grows at least on the order of \(\delta^{-1/3}\) as rational \(\delta\downarrow0\). The explicit construction is in Appendix~\ref{app:qutrit}. Unlike Theorem~\ref{thm:faithful}, its stationary helper states vary with the tuning parameter; it is a different proof of that qualitative dimension gap, not a stronger bound on the quantum dimension.
+\end{theorem}
+
+Table~\ref{tab:map} summarizes the distinctions. In Theorems~\ref{thm:ternary} and~\ref{thm:qubit12}, fixed \(m\) is chosen before selecting the finite table; the constructed precision can grow. In Theorem~\ref{thm:raw}, after choosing \(\epsilon\) the same two maps work for every finite subset of the continuum. These conclusions do not compare time, gate counts, or tolerance of errors.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llcc>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\toprule
+Model & Restriction & \(d\) & \(|X|\) & Result\\
+\midrule
+Raw & unrestricted & any & 1 & \(M\le d^2\) (Thm.~\ref{thm:raw})\\
+Raw & unrestricted & 2 & 2 & \(M\ge k/3\), one successful outcome, fixed instrument (Thm.~\ref{thm:raw})\\
+Normalized & unrestricted & any & 2 & Sharp \(M\le\lceil(d^2+1)/2\rceil\) (Thm.~\ref{thm:binary})\\
+Normalized & unrestricted & 3 & 3 & Unbounded \(M\), binary output (Thm.~\ref{thm:ternary})\\
+Normalized & full nerve & 2 & 2 & Fixed \(k=4\), \(M=2\), unbounded \(M_\cap=M_f\) (Thm.~\ref{thm:faithful})\\
+Normalized & unrestricted & 2 & 12 & Unbounded \(M\), binary output (Thm.~\ref{thm:qubit12})\\
+Normalized & full nerve & 3 & 2 & Alternative fixed \(k=4\) family (Thm.~\ref{thm:qutrit})\\
+\bottomrule
+\end{tabular}
+\caption{Thresholds refer to physical observations, not to hidden hypotheses. All normalized rows in the table are strictly positive. Raw lower bound requires return on success only.}
+\label{tab:map}
+\end{table}
+
+\paragraph{Matrix conventions.}
+Use \(I_d\) (or \(I\)) for the identity matrix; \(I_{\mathrm{op}}\) for the identity linear map on the matrix space. We use the unnormalized Choi matrix \(\Choi(A)=\sum_{a,b}E_{ab}\otimes A(E_{ab})\), with \(\lvert K\rangle=\sum_a e_a\otimes Ke_a\), and write \(\|\cdot\|\) for the operator norm and \(\|\cdot\|_F\) for the Frobenius norm. The CP criterion is \(\Choi(A)\succeq0\) \cite{Choi}. In particular a reset \(Z\mapsto\sigma\tr Z\) has Choi \(I\otimes\sigma\), and \(Z\mapsto VZ+ZV^*\) has Choi \(\lvert V\rangle\langle I\rvert+\lvert I\rangle\langle V\rvert\). When using Pauli matrices \(S_0=I_2,S_1=X_{\mathrm P},S_2=Y_{\mathrm P},S_3=Z_{\mathrm P}\), a Hermitian operator has real coefficients in the convention \(Z=\frac12\sum_a v_a S_a\). (The subscript \(\mathrm P\) distinguishes Pauli matrices from physical alphabets.) A linear map \(B\) given by its real Pauli-coordinate matrix \((B_{ab})\) is extended complex-linearly. Its Choi matrix satisfies
+\begin{equation}
+\Choi(B)=\tfrac12\sum_{a,b}B_{ab}\,S_b^T\otimes S_a,\qquad
+\|\Choi(B)\|\le\tfrac12\sum_{a,b}|B_{ab}|.
+\label{eq:paulicho}
+\end{equation}
+All rational quantum data below mean rational real and imaginary entries of densities or superoperators, not rational square roots in their Kraus decompositions.
+
+
+\section{Raw success-only return: a fixed binary qubit pencil}\label{sec:raw}
+
+This section proves Theorem~\ref{thm:raw}. We will identify a cubic relation satisfied by the positive returned-state eigenvalue. The key is that a bounded classical realization can agree with it at only finitely many input parameters, even if the classical realization uses different active classes at different hypotheses.
+
+\subsection{Two fixed successful maps and rational rows}
+Fix \(0<\epsilon<1\) rational and put
+\[
+a=1-\epsilon,\quad e=1-\epsilon/2,\quad
+\nu=\epsilon/4,\quad E=eI_2+\nu X_{\mathrm P}.
+\]
+Then \(aI_2\preceq E\prec I_2\). Choose the unitary and reset density
+\[
+\zeta=(3+4i)/5,\qquad U=\diag(1,\zeta),\qquad
+\sigma=(I_2+X_{\mathrm P}/2)/2 \succeq I_2/4.
+\]
+For physical inputs 0 and 1, respectively, define their single successful maps
+\begin{equation}
+A_0(Z)=aUZU^*,\qquad A_1(Z)=\tr(EZ)\,\sigma .
+\label{eq:rawmaps}
+\end{equation}
+These are CP and TNI: their adjoint effects are \(aI_2\) and \(E\). In particular each admits a CP failure completion, for example a reset multiplied by the trace of the remaining effect. We impose no equation for that failure completion.
+
+For \(u>a\) let
+\[
+R(u)=(u I_{\mathrm{op}}-A_0)^{-1},\qquad
+\Phi(u)=\tr(E R(u)\sigma).
+\]
+The resolvent expansion
+\[
+R(u)\sigma=\sum_{n\ge0}\frac{a^n}{u^{n+1}}U^n\sigma(U^*)^n
+\]
+is positive term by term. The function \(\Phi\) is continuous and strictly decreasing, since the scalar coefficients strictly decrease and each trace of \(E\) against a conjugate of \(\sigma\) is positive. The bounds \(a/(u-a)\le\Phi(u)\le1/(u-a)\) give limits \(+\infty\) at \(a\) from the right and 0 at infinity. Therefore
+\begin{equation}
+v=\frac1{\Phi(u)},\qquad t=\frac{v}{1+v},\qquad
+H_u=(u-a)R(u)\sigma,\qquad \lambda(t)=\frac{u}{1+v}
+\label{eq:rawparam}
+\end{equation}
+define a continuous strictly increasing bijection \(u\mapsto t\) onto \(0<t<1\) (we use its inverse in denoting \(\lambda\) by a function of \(t\)). The trace of \(H_u\) is one because the geometric coefficients sum to one after multiplication by \(u-a\). It is a convex combination of unitary conjugates of \(\sigma\), so \(H_u\succeq I_2/4\).
+
+By the resolvent equation and the choice of \(v\),
+\[
+(uI_{\mathrm{op}}-A_0)H_u=(u-a)\sigma
+=vA_1(H_u).
+\]
+Consequently
+\begin{equation}
+\big((1-t)A_0+t A_1\big)(H_u)=\lambda(t)H_u.
+\label{eq:raweigen}
+\end{equation}
+Take \(p_u=(1-t,t)\) and \(q_u=(\lambda(t))\). Taking traces in \eqref{eq:raweigen} gives
+\[
+\lambda(t)=(1-t)a+t\tr(EH_u)\in[a,1).
+\]
+The formulae involve a rational linear inverse and rational operations on Gaussian-rational entries, hence all physical probabilities, and the real and imaginary entries of \(H_u\), are rational for rational \(u>a\). The quantum instrument itself is unchanged as \(u\) or the chosen number of hypotheses changes.
+
+\subsection{An irreducible cubic and its forbidden endpoint phase}
+On the complex matrix subspace \(\operatorname{span}\{I_2,E_{01},E_{10}\}\), \(A_0\) has the three distinct eigenvalues \(a,a\zeta,a\bar\zeta\) (the order of the last two is irrelevant). The rank-one update \(A_1=\sigma\tr(E\,\cdot\,)\) acts on this subspace. Its diagonal couplings in an eigenbasis of \(A_0\) are \(e,\nu/4,\nu/4\): the identity part of \(\sigma\) is \(I_2/2\) and each off-diagonal entry is \(1/4\). Write \(c=\nu/4>0\), and set
+\begin{align}
+p_0(u)&=(u-a)(u^2-(6a/5)u+a^2),\nonumber\\
+p_1(u)&=e(u^2-(6a/5)u+a^2)+c(u-a)(2u-6a/5).
+\label{eq:rawpolys}
+\end{align}
+The matrix determinant lemma applied to the rank-one update gives the characteristic factor \(p_0(u)-v p_1(u)\) on this three-dimensional subspace; equivalently its resolvent trace is \(\Phi(u)=p_1(u)/p_0(u)\). This last identity also follows by summing the three simple fractions with the displayed diagonal couplings. The complementary traceless diagonal direction is an eigenvector of \(A_0\) with eigenvalue \(a\) and is killed by \(A_1\).
+
+The three roots of \(p_0\) are distinct; at each one, \(p_1\) is the corresponding nonzero diagonal coupling times the product of the two nonzero spectral differences. Thus \(p_0,p_1\) are coprime over \(\C[u]\). The polynomial \(p_0(u)-v p_1(u)\) is primitive and linear in \(v\), hence irreducible in \(\C[u,v]\) by Gauss's lemma over \(\C(u)\). It is monic in \(u\), so is also irreducible in \(\C(v)[u]\). The field \(\C\), rather than only \(\Qq\), is important because the competing classical parameters are arbitrary real numbers.
+
+In physical coordinates define
+\begin{equation}
+\mathcal P(x,t)=(1-t)^3\left[
+p_0\!\left(\frac{x}{1-t}\right)
+-\frac{t}{1-t}p_1\!\left(\frac{x}{1-t}\right)\right].
+\label{eq:rawP}
+\end{equation}
+This is a monic polynomial of degree three in \(x\), of total degree at most three in \((x,t)\). The fractional substitution \(v=t/(1-t)\), \(u=x/(1-t)\) is invertible over the respective rational-function fields, so \(\mathcal P\) is irreducible over \(\C(t)\). It gives the exact characteristic identity
+\[
+\det\!\left(x I_{\mathrm{op}}-\big((1-t)A_0+tA_1\big)\right)
+=(x-(1-t)a)\mathcal P(x,t).
+\]
+The return eigenvalue \(\lambda(t)\) is a root of \(\mathcal P(x,t)\), since \(v=p_0(u)/p_1(u)\) in \eqref{eq:rawparam}; \(\lambda(t)\to a\) as \(t\downarrow0\). At \(t=0\), \(\mathcal P(x,0)=p_0(x)\) includes the two phases \(a\zeta,a\bar\zeta\) of modulus \(a\). Neither is a root of unity times \(a\): if \(\zeta\) were a root of unity then \(\zeta+\zeta^{-1}=6/5\) would be an algebraic integer, impossible for a rational noninteger.
+
+\subsection{All classical supports: use source components, not recurrent classes}
+Let \(B_0,B_1\) be the nonnegative substochastic matrices of an arbitrary classical successful simulator on \(m\) labels. At each sampled \(t\) it has a nonnegative probability column \(R_t\) satisfying
+\begin{equation}
+B(t)R_t=\lambda(t)R_t,\qquad B(t)=(1-t)B_0+t B_1 .
+\label{eq:classraweigen}
+\end{equation}
+For all \(0<t<1\), \(B(t)\) has the same pattern of positive entries. Regard this pattern as a directed graph, with edge from label \(j\) to label \(\ell\) when the corresponding nonnegative matrix entry at \((\ell,j)\) is positive. Its strongly connected components (SCCs) are thus fixed. Collapse them to the directed acyclic condensation graph.
+
+Since \(\lambda(t)>0\), positivity of \(R_t\) at one vertex propagates along each directed edge by \eqref{eq:classraweigen}. Each component has either all its coordinates positive in \(R_t\) or all zero. Among the active components (those with positive coordinates), choose one with no incoming edge from any other active component; such a source exists in a finite acyclic graph. Restricted to it, equation~\eqref{eq:classraweigen} has no off-block contribution, since all other incoming columns carry zero mass. Thus the chosen component \(C\) has
+\[
+B_C(t)(R_t|_C)=\lambda(t)(R_t|_C),\qquad R_t|_C>0.
+\]
+Here \(B_C(t)\) denotes the diagonal block on \(C\). Perron--Frobenius implies \(\lambda(t)=\rho(B_C(t))\), its spectral radius; for a singleton this follows directly from its positive scalar equation. The block may have \emph{outgoing} flow into another active component. Raw substochastic eigenvectors need not live on closed recurrent classes, so a closed-class restriction would not be justified.
+
+For each sample assign one such source component \(C\) and let \(b_C\) be its number of labels. Define
+\[
+\mathcal Q_C(x,t)=\det(xI_{b_C}-B_C(t)).
+\]
+It is monic in \(x\) with polynomial coefficients in \(t\), of total degree at most \(b_C\). At any sample assigned to this component \(\mathcal P,\mathcal Q_C\) share their positive eigenvalue.
+
+\subsection{No assigned component can contain the cubic factor}
+Suppose \(C\) is assigned at least one sample and \(\mathcal P\) divides \(\mathcal Q_C\) in \(\C(t)[x]\). Polynomial division by the monic \(\mathcal P\) can be performed in \(\C[t][x]\); zero remainder in the fraction field implies zero remainder there. The factor identity thus holds for all \(t\), including \(0\).
+
+It follows that the continuous positive function \(\lambda(t)\) is an eigenvalue of \(B_C(t)\) throughout the interior. It equals the spectral radius at the assigned sample. The equality with the spectral radius defines a relatively closed set within \((0,1)\) by continuity of both functions. It is also relatively open: at an equality, the positive Perron eigenvalue of the irreducible nonnegative block is algebraically simple, even if the block is periodic, so in a sufficiently small neighborhood exactly one eigenvalue stays near that root. Both continuous functions must follow it. The singleton case is immediate. Connectedness gives \(\rho(B_C(t))=\lambda(t)\) on the entire interior.
+
+Taking \(t\downarrow0\) proves \(\rho(B_C(0))=a\). But the factor identity at zero includes \(a\zeta\), of modulus \(a>0\). In a finite nonnegative matrix, every eigenvalue on a nonzero spectral circle is the spectral radius times a root of unity. Indeed, putting the matrix in SCC block form, such an eigenvalue belongs to a diagonal block having that same radius, and the irreducible Perron--Frobenius peripheral-spectrum theorem applies to the block (a positive singleton is again immediate). This remains true when the endpoint becomes reducible. It contradicts the choice of \(\zeta\). This is precisely the known type of spectral-circle obstruction highlighted in \cite[Sec.~2.3]{FLW}, now forced in the finite statistical comparison. Therefore \(\mathcal P\nmid\mathcal Q_C\) for every assigned component.
+
+\subsection{A finite polynomial intersection count}
+Using \(v=p_0/p_1\) instead of eliminating \(x,t\) by an abstract resultant gives a direct count. In the one real parameter \(u>a\),
+\[
+t=\frac{p_0(u)}{p_0(u)+p_1(u)},\qquad
+\lambda(t)=\frac{u p_1(u)}{p_0(u)+p_1(u)}.
+\]
+The denominators are nonzero there: \(p_0(u)>0\) and \(p_1(u)=p_0(u)\Phi(u)>0\). Every sample \(u\) assigned to \(C\) is therefore a zero of
+\begin{equation}
+G_C(u)=\det\!\big(u p_1(u)I_{b_C}
+-p_1(u) B_{0,C}-p_0(u) B_{1,C}\big).
+\label{eq:rawG}
+\end{equation}
+Its degree is at most \(3b_C\) since each entry has degree at most three.
+
+Write \(\widetilde{\mathcal Q}_C(u,v)=\det(uI_{b_C}-B_{0,C}-vB_{1,C})\). Equation~\eqref{eq:rawG} is precisely
+\[
+G_C(u)=p_1(u)^{b_C}\widetilde{\mathcal Q}_C(u,p_0(u)/p_1(u)).
+\]
+If \(G_C\) were identically zero, then \(\widetilde{\mathcal Q}_C\) would vanish identically on this rational substitution. Over \(\C(u)[v]\), this is equivalent to divisibility by the linear \(p_0-vp_1\); primitivity and Gauss's lemma give divisibility already in \(\C[u,v]\). Under the inverse fractional variables \(u=x/(1-t)\), \(v=t/(1-t)\) we have
+\[
+\mathcal Q_C(x,t)=(1-t)^{b_C}\widetilde{\mathcal Q}_C(x/(1-t),t/(1-t)),
+\]
+and the factor \(p_0-vp_1\) transforms to \((1-t)^{-3}\mathcal P(x,t)\). Thus \(\mathcal P\mid\mathcal Q_C\) in \(\C(t)[x]\), just excluded. Thus \(G_C\) is nonzero for every assigned component. It can vanish at at most \(3b_C\) distinct real parameters. All \(k\) chosen parameters are distinct and the assigned components are disjoint, so
+\[
+                        k\le\sum_C 3b_C\le3m .
+\]
+This proves the lower bound of \eqref{eq:rawbound}. The upper bound follows from identifying labels. For example the choice \(u_j=a+j/(k+1)\), \(j=1,\ldots,k\), explicitly gives rational rows for each \(k\). There is no \(k\)-dependent change to \eqref{eq:rawmaps}. The same-full-nerve existence result of \cite{Cala009} applies as well, and the lower bound holds against those competitors too.
+
+\subsection{Bounding one raw input}
+For completeness take one physical input, arbitrary finite successful output alphabet, and raw mass \(s_i=p_i(x)\). If \(s_i>0\), every returned \(H_i\) is a simultaneous nonzero eigenvector of the linear maps \(A_{y,x}\), with real eigenvalue tuple \((q_i(y)/s_i)_{y\in Y}\). Pick a real linear combination of the maps whose coefficients avoid the finitely many hyperplanes equating two different tuples. Representatives of distinct tuples then have distinct eigenvalues for that one linear map on the real \(d^2\)-dimensional Hermitian space, so are linearly independent. There are at most \(d^2\) distinct tuples. A deterministic classical label for each tuple reproduces it and returns that label on success; each tuple is nonnegative with sum at most one by TNI. Zero-input rows have zero output and need no new label. If all rows vanish, one label suffices. Hence \(M\le d^2\).
+
+Quantum dimension one is already classical, and one successful output is the smallest nontrivial raw output alphabet. This proves the asserted joint minimality. It says nothing about a failure branch also returning the quantum memory, or about approximation tolerances. In particular, loss probability at most \(\epsilon\) is \emph{not} the same comparison as exactly normalized return. \qed
+
+
+\section{Classical tools for normalized return}\label{sec:class}
+The proof for raw return used active source components of an eigenvector. For normalized return we have genuine stationarity and can use closed classes instead. The distinction is essential.
+
+\begin{lemma}[Class restriction and a full nerve]\label{lem:class}
+Suppose the physical input rows are strictly positive and normalized, with normalized output rows. For any \(m\)-label exact classical helper, the directed graph of its averaged total memory transition is the same for every strictly positive input law. Each active closed irreducible class at a hypothesis, with its memory law restricted and renormalized, still satisfies every individual output equation at that hypothesis. A common positive label in all hypotheses gives a single such class valid for all of them. In particular \(M_\cap=M_f\) in this model.
+\end{lemma}
+\begin{proof}
+Let \(T_x\) be the sum of classical outcome matrices at input \(x\), so \(T_x\) is column stochastic. Sum the output equations to obtain \(T(p_i)R_i=R_i\) for \(T(p)=\sum_xp(x)T_x\). Strict positivity of each \(p(x)\) makes its positive-entry graph the union of the graphs of all the \(T_x\). A finite stationary law gives zero mass to transient vertices; its restriction to each closed irreducible class is either zero or a positive multiple of the unique stationary probability column of that class. This follows from the standard finite-chain decomposition and irreducible Perron--Frobenius theorem, without aperiodicity.
+
+If \(C\) is closed, no positive entry of any \(T_x\) leaves it, and therefore none of an individual outcome matrix does. Other closed classes cannot send mass into \(C\), and transient vertices have zero stationary mass. Restricting every individual equation to an active \(C\) and dividing by the law's positive mass there proves the first assertion. If a label \(z\) is positive in all rows, its class is active in every row and the same restriction works for all hypotheses. The resulting helper is faithful on \(C\). Conversely every faithful helper has a common positive label. These implications prove the equality of minima, including the case of nonexistence.
+\end{proof}
+
+For a normalized classical helper, Lemma~\ref{lem:class} allows assignment of every hypothesis to any one active closed class. There are at most \(m\) classes. Even for a singular helper that mixes several conserved labels, the specified target output law must agree with that of each active class separately, rather than merely with the probability obtained by averaging their different outputs.
+
+\begin{lemma}[Uniform stationary derivatives]\label{lem:trees}
+Fix an irreducible class of size \(b\le m\) of a family of column-stochastic transitions \(T_x\) as in Lemma~\ref{lem:class}. For a physical output of interest, write \(g(p)\) for its probability starting with the unique stationary law on the class at \(T(p)\), defined for every strictly positive normalized input \(p\). Along any line \(p+sv\) in this simplex whose coordinates are at least \(\alpha>0\), one has
+\[
+ |g^{(j)}(p+sv)|\le C_j (m\|v\|_\infty/\alpha)^j,\qquad
+ (C_0,C_1,C_2,C_3)=(1,2,6,26),
+\]
+where the derivatives are with respect to \(s\). The constants are uniform over all the transition and emission probabilities, even when different instruments have arbitrarily small positive entries.
+\end{lemma}
+\begin{proof}
+By the Markov chain tree formula (see Leighton--Rivest \cite{LR}), write the stationary weight of label \(z\) as \(U_z(p)/D(p)\), where \(U_z\) is the sum of products of the \(b-1\) transition entries along directed trees rooted toward \(z\), and \(D=\sum_z U_z>0\). For one label the empty tree has product one. This is the directed matrix-tree expansion of the stationary cofactors. Each \(U_z\) has nonnegative coefficients and is homogeneous of degree \(b-1\) in the physical probabilities. Let \(e_{x,z}\in[0,1]\) denote the probability of the chosen output at input \(x\) and label \(z\), summed over the destination labels. Then
+\begin{equation}
+g(p)=\frac{N(p)}{D(p)},\qquad
+N(p)=\sum_z U_z(p)\sum_x p(x)e_{x,z},\qquad 0\le g(p)\le1 .
+\label{eq:treeformula}
+\end{equation}
+The denominator is positive on the entire positive simplex and \(N\) has nonnegative coefficients and degree \(b\). No catalytic equation is assumed at an unsampled input law; this function is defined by stationary memory plus ordinary output emissions.
+
+For any polynomial \(F\) with nonnegative coefficients of degree at most \(m\) in the coordinates of \(p+sv\), the product rule gives
+\begin{equation}
+ |F^{(j)}|\le B^j F,\qquad B=m\|v\|_\infty/\alpha .
+\label{eq:positivepoly}
+\end{equation}
+Indeed each differentiated monomial selects at most \(m^j\) ordered factors and replaces each selected factor by a derivative of magnitude at most \(\|v\|_\infty\), relative to a factor originally at least \(\alpha\). Sum with nonnegative coefficients; zero terms cause no difficulty. Differentiate \(gD=N\), bound lower derivatives inductively and cancel \(D>0\). The recurrence is \(C_j=1+\sum_{\ell<j}\binom{j}{\ell}C_\ell\) for \(j\ge1\) with \(C_0=1\), giving the displayed constants.
+\end{proof}
+
+In particular with \(p(t)=(1-t,t)\), \(t\in[1/4,3/4]\), the bound is
+\begin{equation}
+|g'''(t)|\le1664\,m^3.
+\label{eq:thirdbinary}
+\end{equation}
+The third forward difference at four equally spaced points a distance \(\Delta>0\) apart is the integral of \(g'''\) over the cube \([0,\Delta]^3\) (translate its argument by the first point and the sum of the integration coordinates). This will also be used for a signed difference of complementary numerators. The derivative bound at a fixed positive center controls the first and second Taylor forms uniformly on bounded tangent directions. For a bound on a mixed second derivative, apply polarization to the second directional derivative of \(g\) at directions \(v+w\) and \(v-w\). Taylor remainders of order three are bounded on a segment by \(C_3 B^3 |s|^3/6\).
+
+\section{The normalized binary-input rigidity and its sharp examples}\label{sec:binary}
+Here the hypothesis count and the physical output count are arbitrary. We first reduce even singular quantum helpers to common irreducible sectors, then bound the number of sample points on which a non-affine output law can occur on each sector.
+
+\subsection{Common irreducible quantum sectors}
+Write \(p_i=(1-t_i,t_i)\), \(0<t_i<1\), and \(T(t)=(1-t)T_0+tT_1\), \(A_y(t)=(1-t)A_{y,0}+tA_{y,1}\). Equation~\eqref{eq:product} gives both \(T(t_i)H_i=H_i\) and \(A_y(t_i)H_i=q_i(y)H_i\). Fix finite Kraus families of every \(A_{y,x}\).
+
+Each support \(S_i=\ran H_i\) is invariant under every one of these Kraus operators: a positive sum of terms has support \(S_i\) by stationarity, so every term's support lies in \(S_i\), and both physical weights are positive. The span \(S\) of the \(S_i\) is also invariant; we may restrict to it. All the total channels on each invariant space remain TP.
+
+We use the following elementary observation. Suppose a positively weighted TP average of a Kraus family has a faithful stationary density on a space. Every subspace \(W\) invariant under the whole family is then reducing (its orthogonal complement is also invariant). Let \(\Pi_W\) be its orthogonal projection. For this average \(\mathcal T\), positivity and TP give \(0\preceq\mathcal T^*(\Pi_W)\preceq I\), with compression equal to \(I\) on \(W\) by invariance. The positive matrix \(I-\mathcal T^*(\Pi_W)\) must then have zero off-diagonal blocks along \(W\); hence \(\mathcal T^*(\Pi_W)\succeq\Pi_W\). Its positive excess has trace zero against the faithful stationary density, and so vanishes. The compression on \(W^\perp\) expresses this zero as a sum with positive weights of the positive squares \((\Pi_W K\Pi_{W^\perp})^*(\Pi_W K\Pi_{W^\perp})\). Each is zero, proving reduction.
+
+Apply this observation on \(S_i\), where \(H_i\) is faithful and the weights of the average at \(t_i\) are positive. Split \(S_i\) orthogonally, by dimension induction, into subspaces irreducible for the restricted common Kraus family. Fix any one \(t_*\in(0,1)\). On each such subspace a \(T(t_*)\)-stationary density exists (for example by Ces\`aro averages of the iterates on a density); its support is common invariant and hence full by irreducibility. The sum, normalized, of these stationary densities over all the decompositions of the different \(S_i\) is stationary and faithful on \(S\). This does \emph{not} assume the \(S_i\) themselves are orthogonal or that \(H_i\) is stationary at \(t_*\).
+
+Now apply the observation on \(S\) to split it into a single orthogonal sum of common irreducible reducing sectors, say of dimensions \(d_j\) with \(\sum_j d_j\le d\). For each hypothesis choose a sector where the diagonal compression of \(H_i\) has positive trace, and normalize that compression. Because every Kraus operator is block diagonal for this decomposition, the compression of each individual outcome equation remains exact. Its state is faithful on its sector by irreducibility and stationarity, so this assigns every hypothesis to an independently usable irreducible sector. Quantum coherences between the sectors are not needed for the assignment.
+
+\subsection{One sector: a degree obstruction for non-affine outputs}\label{subsec:krylov}
+Consider a sector of Hilbert dimension \(b\). On its real Hermitian vector space \(V\) of dimension \(b^2\), \(T(t)\) has a unique stationary density \(v(t)\) for every \(0<t<1\). Existence follows from averaging, and any stationary density is faithful because its support is invariant. A nonzero traceless Hermitian fixed vector would let one displace a faithful stationary density in its direction to the boundary of the positive cone, producing a nonfaithful stationary density of trace one. Thus the real traceless fixed space is zero, and uniqueness follows.
+
+Fix the same \(t_*\) and any Hermitian \(u\) of trace one. The map
+\[
+M(t)z=z-T(t)z+u\tr z
+\]
+is invertible: a kernel vector has trace zero and then is a traceless fixed vector. Therefore \(v(t)=M(t)^{-1}u\). Write \(w=t-t_*\), \(L=M(t_*)^{-1}(T_1-T_0)\) and \(v_*=v(t_*)\). Factoring \(M(t)=M(t_*)(I_{\mathrm{op}}-wL)\) gives \(v(t)=(I_{\mathrm{op}}-wL)^{-1}v_*\). The space spanned by \(v_*,Lv_*,L^2v_*,\ldots\) is \(L\)-invariant, of dimension \(r\le b^2\), with the first \(r\) of these vectors as a basis. On this space define
+\[
+D_0(w)=\det(I_{\mathrm{op}}-wL),\qquad
+n(w)=\adj(I_{\mathrm{op}}-wL)v_* .
+\]
+We have \(v(t)=n(w)/D_0(w)\), \(D_0(w)\ne0\) throughout the physical interior, and \(\deg n\le r-1\). The coefficient vectors of \(n\) form a basis of the cyclic space: in the power series \(D_0(w)\sum_{\ell\ge0}w^\ell L^\ell v_*\), the coefficient at order \(j<r\) is \(L^j v_*\) plus a linear combination of earlier vectors, since \(D_0(0)=1\). Consequently as a real linear functional \(\ell\) on \(V\) varies, \(\ell(n(w))\) ranges over all polynomials of degree at most \(r-1\).
+
+All assigned hypotheses with the same bias \(t\) have the same compressed stationary density and therefore the same output law. Group them by distinct bias. At each assigned bias,
+\[
+A_y(t_i)n(w_i)=q_i(y)n(w_i).
+\]
+Taking functionals of both sides shows that for every polynomial \(f\) of degree at most \(r-1\), the samples \(q_i(y) f(w_i)\) agree with a polynomial of degree at most \(r\), since \(A_y(t)\) is affine in \(t\).
+
+Suppose at least \(r+2\) distinct biases are assigned to this sector. Taking \(f=1\) supplies a polynomial \(a_y(w)\), \(\deg a_y\le r\), giving the sampled output \(q_i(y)\). If its degree \(e\ge2\), take \(f(w)=w^{r+1-e}\), of allowed degree. The product \(a_y f\) has degree \(r+1\) and cannot agree with a polynomial of degree \(\le r\) at \(r+2\) distinct points. This rules out \(e\ge2\); the polynomial \(a_y\) is affine (or constant). The vector polynomial \(A_y(t)n(w)-a_y(w)n(w)\) now has degree at most \(r\), vanishes at the assigned nodes and is identically zero. In particular \(a_y(w)=\tr(A_y(t)v(t))\) for the entire interior, so these affine functions are nonnegative there and sum to one. Their endpoint limits at \(t=0,1\) give two normalized probability vectors. This proves a single ordinary stochastic converter for all assigned rows. Extending nonnegative sampled data affinely without this vector-polynomial identity would not suffice to guarantee endpoint nonnegativity.
+
+\subsection{A pair of hypotheses on one faithful sector}
+When there are few distinct biases, we exploit a two-row fact. Consider any two distinct assigned biases with their faithful sector states \(v_i,v_j\). Let \(c=\max_x p_i(x)/p_j(x)\), and let \(h\) be the smallest positive scalar such that \(v_i\preceq h v_j\), finite by faithfulness. Then \(p_i(x)v_i\preceq ch p_j(x)v_j\) for both \(x\). Positivity of the common outcome maps and the product identities imply
+\[
+q_i(y)v_i\preceq ch q_j(y)v_j .
+\]
+By minimality of \(h\) this gives \(q_i(y)/q_j(y)\le c\). Interchanging \(i,j\) gives the lower likelihood-ratio bound \(\min_x p_i(x)/p_j(x)\le q_i(y)/q_j(y)\). All physical probabilities are positive. Thus each pair-output column \((q_i(y),q_j(y))^T\) lies in the cone of the two input columns \(((1-t_i),(1-t_j))^T,(t_i,t_j)^T\): the allowed ratios are exactly the interval between the two column ratios. Inverting the \(2\times2\) matrix of input columns gives the corresponding two nonnegative coefficients. Summing them over outputs must give \((1,1)^T\), by row normalization and invertibility. Hence a single ordinary stochastic converter for both rows, producing all output symbols at once, exists. For equal biases the identical output rows may be grouped; for a singleton use a constant sampler.
+
+If the sector has at most \(r+1\) distinct biases, partition them into pairs and possibly a singleton. Use one deterministic classical label per group, return it unchanged, and apply that group's converter. The label count is at most \(\lceil(r+1)/2\rceil\). In the many-bias case of Section~\ref{subsec:krylov} just one label suffices. Summing the counts across the disjoint chosen-sector tags gives
+\[
+M(P,Q)\le\sum_j F(d_j)\le F(d).
+\]
+For the last step, \(F(a)+F(b)\le(a^2+b^2+4)/2\le F(a+b)\) for positive integers with \(ab\ge2\); for \(a=b=1\), check \(2\le3\). Iteration and monotonicity prove the assertion. This establishes the upper bound of Theorem~\ref{thm:binary}. It uses revealing labels and does not prove a faithful bound.
+
+\subsection{An exact interpolation instrument attaining the bound}
+Let \(d\ge2\), \(s=d^2\), \(k=s+1\), and set \(t_i=i/(k+1)\), \(1\le i\le k\). For output labels \(y=1,\ldots,k\), choose a sufficiently small rational \(\eta_{\rm out}>0\), less than one, and prescribe
+\begin{equation}
+q_i(y)=1/k+\eta_{\rm out}(\mathbf1_{i=y}-1/k).
+\label{eq:binarytarget}
+\end{equation}
+The square matrix \(Q\) has eigenvalues 1 and \(\eta_{\rm out}\) (multiplicity \(k-1\)), so \(\rank Q=k\). We will realize these weak but exactly distinct rows with positive instruments and faithful states.
+
+Choose a Hermitian basis \(H_0,H_1,\ldots,H_{s-1}\) with Gaussian-rational entries, \(H_0=I_d/d\) and all other basis vectors traceless. For example use real symmetric and imaginary skew off-diagonal matrices together with diagonal differences. Let \(\mathcal D(Z)=H_0\tr Z\), and define the nilpotent shift \(\mathcal S(H_j)=H_{j+1}\) for \(j<s-1\), \(\mathcal S(H_{s-1})=0\), complex-linearly extended. For a sufficiently small rational \(\eta>0\), \(T_0=\mathcal D\) and \(T_1=\mathcal D+\eta\mathcal S\) are TP with positive definite Choi matrices: the shift is trace-annihilating and the depolarizer's Choi \(I_d\otimes H_0\) is positive definite. The stationary density of their mixture is
+\[
+v(t)=\sum_{j=0}^{s-1}(\eta t)^jH_j.
+\]
+Stationarity follows by the shift and \(\tr v=1\). It is faithful on \(0\le t\le1\) if \(\sum_{j\ge1}\eta^j\|H_j\|<1/d\).
+
+For each \(y\), interpolate the vectors \((\mathbf1_{i=y}-1/k)v(t_i)\) at the \(s+1\) distinct nodes by a Hermitian-vector polynomial \(W_y(t)=\sum_{j=0}^s t^j W_{y,j}\), of degree at most \(s\). Each coefficient is rational in the real/Gaussian-rational sense. The sum over \(y\) is the zero vector polynomial, by vanishing at all those nodes. Construct a Hermiticity-preserving affine map \(B_y(t)=B_{y,0}+t L_y\) by
+\[
+\begin{aligned}
+B_{y,0}(H_j)&=\eta^{-j}W_{y,j}\quad(0\le j<s),\\
+L_y(H_j)&=0\quad(0\le j<s-1),\\
+L_y(H_{s-1})&=\eta^{-(s-1)}W_{y,s}.
+\end{aligned}
+\]
+Then \(B_y(t)v(t)=W_y(t)\), and both coefficient maps sum to zero over \(y\). Set \(A_{y,x}=T_x/k+\eta_{\rm out} B_y(x)\), \(x=0,1\). Choose a sufficiently small positive rational \(\eta_{\rm out}\) so all finitely many Choi matrices remain positive definite. Their sums are \(T_x\), so they form a genuine instrument, and at every row the averaged branch equals \(q_i(y)v(t_i)\) as a matrix. It is an exact faithful quantum witness of dimension \(d\).
+
+The same basis-and-shift construction in the real column space \(\R^s\), with \(H_0\) uniform on \(s\) labels and \(H_j\) a basis of the zero-sum subspace, gives a faithful classical realization. The depolarizer is now the matrix \(H_0\one^T\); choose its shift size small enough to keep every endpoint transition entry strictly positive, and the stationary column positive uniformly. Interpolate and perturb all the branches as before, using positive entries in place of Choi interiors. Choose one common sufficiently small output parameter \(\eta_{\rm out}\) that works for both constructions. This makes \(M_f\le s\) for the same \(P,Q\). All choices can be effective, e.g. rational successive halving with exact finite positivity tests for the matrices and the stated uniform state margin.
+
+For converses, any classical helper with \(m\) labels, even singular, gives
+\[
+q_i(y)=\sum_{x,z}p_i(x)R_i(z)e_{y\mid x,z}
+\]
+on summing the output-memory coordinates, where \(e_{y\mid x,z}\) are the conditional emission probabilities. Thus \(Q\) factors through \(2m\) coordinates; \(\rank Q\le2m\). Equation~\eqref{eq:binarytarget} yields \(M\ge\lceil k/2\rceil=F(d)\), matching the upper bound. The strict increase of \(F(d)\) then rules out every quantum dimension smaller than \(d\), even for singular witnesses. Therefore \(D=D_f=d\).
+
+For a faithful classical helper, Lemma~\ref{lem:class} gives one common irreducible class of size \(b\le m\) covering all rows. Formula~\eqref{eq:treeformula} for each output gives \(q_i(y)=N_y(t_i)/D_0(t_i)\), with a single nonzero denominator independent of \(y\) and numerator polynomial in \(t\) of degree at most \(b\). Its evaluation matrix \(Q\) factors through the \(b+1\) monomials (each row multiplied by the reciprocal of its denominator), so \(\rank Q\le b+1\le m+1\). Since \(Q\) has rank \(k=s+1\), faithful cost satisfies \(M_f\ge s\), proving \(M_f=s=d^2\). Also \(M_\cap=M_f\) by Lemma~\ref{lem:class}. This completes Theorem~\ref{thm:binary}. \qed
+
+
+\section{Three normalized inputs suffice at dimension three}\label{sec:ternary}
+We prove Theorem~\ref{thm:ternary}. A bounded-size classical stationary response is uniformly approximated near a positive input row by its second-order Taylor polynomial. The quantum instrument below instead has an exact second-order signal that is not a quadratic in the available first-order input features.
+
+\subsection{A stationary rational qutrit and an exact outcome pencil}
+Work on \(\C^3\) with \(D=\diag(-1,0,1)\), \(\mathcal L(Z)=-i[D,Z]\), and \(\sigma=(I_3+\one\one^T)/6\succeq I_3/6\), where \(\one\) is the all-ones column of length three. This reset has trace one. On the matrix units with index difference \(g=a-b\), the generator eigenvalue is \(z_g=-ig\). For \(0\le t\le1\) put
+\[
+f_g(t)=(1-z_g t)^{-1},\qquad (H_t)_{ab}=\sigma_{ab}f_{a-b}(t).
+\]
+Then \(H_t-t\mathcal L(H_t)=\sigma\). The resolvent formula
+\[
+H_t=\int_0^\infty e^{-u}e^{ut\mathcal L}(\sigma)\,du
+\]
+is obtained by integrating each eigenbasis coordinate; \(e^{ut\mathcal L}\) is conjugation by a unitary. Thus \(H_t\) is a density with \(H_t\succeq I_3/6\). Its entries are Gaussian rational for rational \(t\).
+
+Define the two real rational functions
+\begin{align}
+ c(t)&=\sum_{g\in\{-2,-1,1,2\}} f_g(t)
+       =\frac{2}{1+t^2}+\frac{2}{1+4t^2},\nonumber\\
+ h(t)&=\sum_{g\in\{-2,-1,1,2\}}z_g f_g(t)
+       =-\frac{2t}{1+t^2}-\frac{8t}{1+4t^2}.
+\label{eq:ternarych}
+\end{align}
+They satisfy \(c(t)-4=t h(t)\). Let the Hermitian observable \(F\) have the only nonzero entries
+\[
+F_{01}=-6i,\quad F_{10}=6i,\quad F_{02}=-12i,\quad F_{20}=12i
+\]
+with indices \(0,1,2\). Since the off-diagonal entries of \(\sigma\) are \(1/6\), \(\tr(FH_t)=h(t)\). Each gap type \(\pm1,\pm2\) is counted precisely once. Form the Hermiticity-preserving linear map \(B_0(Z)=\tr(FZ)\,\sigma-4\mathcal L(Z)\). By the resolvent equation,
+\begin{equation}
+ (B_0+c(t)\mathcal L)(H_t)
+ =h(t)\sigma+(c(t)-4)\mathcal L(H_t)
+ =h(t)H_t .
+\label{eq:ternarymatrix}
+\end{equation}
+This is an exact matrix identity on a continuum, not merely an interpolation of expectation values.
+
+\subsection{Three physical inputs, two outcomes}
+Set \(\mu=1/64\), \(\kappa=1/4096\), and \(0<\delta\le1/216\) rational. On \(X=\{+,-,0\}\) use
+\begin{equation}
+p_t=
+\begin{pmatrix}
+ 1/3+\delta(t/(2\mu)+c(t))\\
+ 1/3+\delta(-t/(2\mu)+c(t))\\
+ 1/3-2\delta c(t)
+\end{pmatrix}^{T}
+\label{eq:ternaryp}
+\end{equation}
+as the physical row. All entries are at least \(1/6\): \(0\le t\le1\), \(0<c(t)\le4\), and the largest absolute offset before multiplication by \(\delta\) is at most 36. They sum to one. Set \(s_x=(\mu,-\mu,0)_x\) and \(e_x=(1/6,1/6,-1/3)_x\) in the order \(+,-,0\). Define endpoint total and outcome maps by
+\begin{align}
+T_x(Z)&=(1-\delta^2)Z+\delta^2\sigma \tr Z+\delta s_x\mathcal L(Z),\nonumber\\
+A_{\pm,x}&=\tfrac12 T_x\ \pm\kappa\delta^2 B_0\ \pm\kappa\delta e_x\mathcal L .
+\label{eq:ternaryA}
+\end{align}
+Their sum \(T_x\) is trace-preserving since the commutator has trace zero. The averages \(\sum_x p_t(x)s_x=\delta t\) and \(\sum_xp_t(x)e_x=\delta c(t)\) are immediate from \eqref{eq:ternaryp}. The resolvent equation then gives \(T(p_t)(H_t)=H_t\), and \eqref{eq:ternarymatrix} gives
+\begin{equation}
+\sum_x p_t(x)A_{\pm,x}(H_t)=q_t(\pm)H_t,\qquad
+q_t(\pm)=1/2\pm\kappa\delta^2 h(t).
+\label{eq:ternaryq}
+\end{equation}
+These rows are strictly positive and normalized because \(|h(t)|\le3\) (each gap pair contributes at most its absolute gap). For rational \(t,\delta\) all probabilities are rational.
+
+We check CP at every individual physical branch, not just at its averages. Let \(V=-iD\), so that \(\mathcal L(Z)=VZ+ZV^*\). The Choi matrix of the identity/reset part of \eqref{eq:ternaryA} is bounded below by
+\[
+\tfrac{1-\delta^2}{2}\lvert I\rangle\langle I\rvert
++\tfrac{\delta^2}{2}(I\otimes\sigma)
+\succeq\tfrac{1-\delta^2}{2}\lvert I\rangle\langle I\rvert
++\tfrac{\delta^2}{12} I_9 .
+\]
+The coefficient of \(\Choi(\mathcal L)=\lvert V\rangle\langle I\rvert+\lvert I\rangle\langle V\rvert\) is \(\delta a\), \(a=s_x/2\pm\kappa e_x\), with \(|a|<1/64\). For any vector \(\xi\), the absolute quadratic form of this term is at most
+\[
+\tfrac18|\langle I,\xi\rangle|^2
+ +8a^2\delta^2\|V\|_F^2\|\xi\|^2
+ \ \le\ \tfrac18|\langle I,\xi\rangle|^2
+ +16(1/64)^2\delta^2\|\xi\|^2
+\]
+by Young's inequality and \(\|V\|_F^2=2\). The remaining perturbation has Choi norm at most \(\kappa\delta^2\|\Choi(B_0)\|\). The row-sum bound gives \(\|F\|\le18\), while \(\|\sigma\|=2/3\). Using \(\|\Choi(\mathcal L)\|\le2\sqrt6<5\) and the Choi formula \(F^T\otimes\sigma\) for the trace-and-prepare map, one obtains \(\|\Choi(B_0)\|<36\). The total isotropic floor cost is less than
+\[
+ \delta^2\left(16(1/64)^2+36/4096\right)<\delta^2/24 .
+\]
+The leading rank-one coefficient exceeds \(1/8\). Therefore every \(\Choi(A_{\pm,x})\succeq \delta^2 I_9/24\). These are CP instruments summing to TP, not merely formal Hermiticity-preserving outcome perturbations.
+
+\subsection{A nonquadratic signal at all sufficiently large subsets of rational nodes}
+Let \(W\) be the real linear span of \(1,t,c(t),t^2,tc(t),c(t)^2\). We show that these six rational functions and \(h(t)\) are linearly independent. The four simple poles of \(c\) are \(t_g=1/z_g\) for \(z_g\in\{\pm i,\pm 2i\}\), and have nonzero residues. At \(t_g\) the ratio of the residues of \(h\) to \(c\) is \(z_g\). If
+\[
+h=A+Bt+Ct^2+(E+Ft)c+G c^2
+\]
+as a rational identity, double poles give \(G=0\). Comparing the residues at the four poles then gives \(z_g=E+F/z_g\), impossible because these four distinct numbers cannot all solve the monic quadratic \(z^2-Ez-F=0\). Applying the same comparison to a zero representation of the six base functions shows \(G=E=F=0\), then \(A=B=C=0\). This proves independence over the reals.
+
+Let \(D_0(t)=(1+t^2)(1+4t^2)\). Clearing \(D_0(t)^2\) from any combination of the seven functions yields a polynomial of degree at most 10: the numerators of \(c\) and \(h\) over \(D_0\) have degrees two and three. If the combination is nontrivial the polynomial is nonzero by independence. Thus on any eleven distinct real nodes the seven evaluation columns have full rank. For \(k=10m+1\), take the explicit nodes \(t_i=i/(k+1)\), \(1\le i\le k\). On every eleven-node subset the vector of \(h\)-values is outside the evaluated space \(W\). Alternatively, at generic rational nodes every seven-node subset already has full rank. To justify that existence, independence implies a nonzero seven-node evaluation determinant on the interval: the evaluation functionals span the dual of the seven-dimensional function space, or a nonzero rational function would vanish identically there. The product of the finitely many determinants for all seven-subsets is a nonzero rational function of the whole list of nodes, nonvanishing at some rational points in the open interval. Choosing \(k=6m+1\) generically gives the same obstruction.
+
+\subsection{No bounded classical helper can reproduce the signal}
+Fix \(m\) and either of these finite node sets. Suppose a classical helper on at most \(m\) labels works. By Lemma~\ref{lem:class}, assign each hypothesis to an active closed irreducible class separately. If \(k=10m+1\), some class receives at least eleven nodes; the generic version assigns at least seven to one class.
+
+For that class, use its stationary plus-output function \(g(p)\) from Lemma~\ref{lem:trees}, with the fixed center \(p_*=(1/3,1/3,1/3)\) and directions
+\[
+v(t)=(32t+c(t),-32t+c(t),-2c(t)).
+\]
+For \(0\le s\le\delta\) all \(p_*+sv(t)\) are at least \(1/6\) coordinatewise and \(\|v(t)\|_\infty\le36\). The uniform third derivative bound is \(26(216m)^3\). The second-order Taylor polynomial at the same \(p_*\) for this class is a polynomial of degree at most two in the two features \(t,c(t)\), since the first Taylor form is linear and the second bilinear in the input direction. By Taylor's theorem its error at each node is at most
+\[
+ C_m\delta^3,\qquad C_m=(26/6)(216m)^3.
+\]
+Since \eqref{eq:ternaryq} specifies the exact sampled outputs, subtract \(1/2\) from that Taylor polynomial and divide by \(\kappa\delta^2\). We obtain a vector in the evaluated space \(W\) whose distance from the \(h\)-vector on the assigned subset is at most \(C_m\delta/\kappa\) in the maximum norm. For each fixed finite node set, every such subset has positive distance because \(W\) is a finite-dimensional closed linear subspace and does not contain the \(h\)-vector. There are finitely many subsets, so their minimum distance is positive. Thus sufficiently small positive rational \(\delta\) excludes every \(m\)-label helper. This argument is uniform even as the helper, its classes, and all transition probabilities depend on \(\delta\).
+
+For the explicit grid we can give a single rational tuning without searching all subsets. Put \(N=k+1\) and
+\begin{equation}
+ L_*=(100N^{10})^7\,7\cdot6!\cdot16^6 .
+\label{eq:Lstar}
+\end{equation}
+In any eleven-node subset choose a nonzero \(7\times7\) minor of the seven evaluation columns. Multiplying its row at \(t\) by \(N^{10}D_0(t)^2\) gives integers (the cleared polynomials have integer coefficients of degree at most 10). We have \(D_0(t)\le10\) on \([0,1]\), so each scaling factor is at most \(100N^{10}\). The unscaled minor has absolute determinant at least \((100N^{10})^{-7}\). Take the cofactors of its \(h\)-column, extended by zeros on the unchosen rows, as a real left annihilator \(y\) of \(W\). The entries of the other six columns have magnitude at most 16, yielding \(\|y\|_1\le7\cdot6!\cdot16^6\) by the determinant expansion. Hence
+\[
+\dist_\infty(h,W)\ \ge\ \frac{|y\cdot h|}{\|y\|_1}\ \ge\ 1/L_*
+\]
+on every eleven-node subset. Choose
+\begin{equation}
+ \delta=\min\{1/216,\ \kappa/(2C_m L_*)\}.
+\label{eq:ternaryDelta}
+\end{equation}
+It is strictly positive rational, and the Taylor error after scaling is at most \(1/(2L_*)\), impossible. This proves the explicit statement of Theorem~\ref{thm:ternary}. The minimum can nevertheless never exceed \(k\) for unrestricted helpers, and the faithful quantum states and positive tables imply existence of a finite faithful classical helper by \cite{Cala007}.
+
+The binary bound of Theorem~\ref{thm:binary}, or the trivial bounded alternative of one physical input in Theorem~\ref{thm:raw}, proves the sharp input-alphabet threshold at fixed dimension three. One physical output is trivial for normalized experiments. The construction uses two distinct conjugate frequency pairs in the qutrit's stationary pencil; it does not rule out a different ternary construction with a qubit. \qed
+
+
+\section{Four fixed qubit states and an unbounded full-nerve cost}\label{sec:faithful}
+Theorem~\ref{thm:binary} is a bound on unrestricted classical size; it does not ensure a common positive label. We prove Theorem~\ref{thm:faithful} using just four hypotheses, with states that stay the same as the physical biases become close.
+
+\subsection{Four stationary states with a common varying instrument}
+Let \(0<\delta\le1/12\) and
+\[
+\Delta=\frac{\delta(3-\delta^2)}{4(1-\delta^2)},\qquad
+t_j=\tfrac12+j\Delta\quad(j=0,1,2,3),\qquad
+p_j=(1-t_j,t_j).
+\]
+Then \(\delta/2<\Delta\le\delta\), and all the input probabilities lie in \([1/4,3/4]\). With the Pauli matrices from Section~\ref{sec:model} set
+\[
+\begin{aligned}
+U_x&=(I_2+i(2x-1)\delta X_{\mathrm P})/\sqrt{1+\delta^2},\\
+\sigma&=\tfrac12\left(I_2+\frac{3-\delta^2}{4(1+\delta^2)}Z_{\mathrm P}\right),\\
+T_x(B)&=(1-\delta^2)U_x B U_x^*+\delta^2\sigma\tr B,\qquad x=0,1.
+\end{aligned}
+\]
+The \(\sigma\) here is a density with \(\sigma\succeq I_2/8\). These are TP channels. Define the four densities
+\begin{equation}
+ H_j=\tfrac12\left(I_2+\frac{jY_{\mathrm P}+Z_{\mathrm P}}{4(1+j^2)}\right).
+\label{eq:fixedH}
+\end{equation}
+Their Bloch lengths equal \(1/(4\sqrt{1+j^2})\le1/4\), so their eigenvalues lie in \([3/8,5/8]\). They are independent of \(\delta\).
+
+To check stationarity, on the two Pauli coefficient directions \(Y_{\mathrm P},Z_{\mathrm P}\) write \(R(y,z)=(-z,y)\), \(c=(1-\delta^2)/(1+\delta^2)\) and \(s=2\delta/(1+\delta^2)\). Conjugation by \(U_x\) acts as \(c I_2-(2x-1)sR\) on this coefficient plane, by the Pauli multiplication rules. The mixture at \(t_j\) thus gives the stationary equation on that plane
+\[
+ A(I_2+jR)(y,z)^T=(0,A/4)^T,\qquad
+ A=1-(1-\delta^2)c=\frac{\delta^2(3-\delta^2)}{1+\delta^2},
+\]
+since \((1-\delta^2)(2t_j-1)s=jA\) and the reset injection equals the displayed right side. Its solution is \((y,z)=(j,1)/(4(1+j^2))\); the \(X_{\mathrm P}\)-coefficient is zero. Therefore \(T(t_j)(H_j)=H_j\) exactly.
+
+\subsection{A positive instrument implementing the four outcome identities}
+Define the real Pauli-coordinate matrix of a Hermiticity-preserving map \(B_0\) (in order \(v_0,v_x,v_y,v_z\)) to be
+\[
+ B_0=\begin{pmatrix}
+ -161/32&0&53/8&161/8\\
+ 0&0&0&0\\
+ -19/24&0&1/2&19/6\\
+ -1/8&0&-3/2&1/2
+ \end{pmatrix}.
+\]
+Define \(J(B)=VB+BV^*\) with
+\[
+ V=\tfrac12\big((5/3)I_2+(1/8)Y_{\mathrm P}+(1/24)Z_{\mathrm P}\big).
+\]
+If \(a=5/3,b=1/8,c_1=1/24\), the real Pauli-coordinate map of \(J\) is
+\[
+ (v_0,v_x,v_y,v_z)\longmapsto
+ (av_0+bv_y+c_1v_z,\ av_x,\ av_y+bv_0,\ av_z+c_1v_0).
+\]
+Substituting \((1,0,j/(4(1+j^2)),1/(4(1+j^2)))\) into \(B_0+jJ\) gives the four output coefficient vectors \(0,0,0,(1,0,3/40,1/40)\), respectively; the last is the coefficient vector of \(H_3\). Hence
+\begin{equation}
+       (B_0+jJ)(H_j)=\mathbf1_{j=3}H_j .
+\label{eq:fixedpencil}
+\end{equation}
+This is the entire matrix identity, not just the trace.
+
+Take \(\kappa=1/2048\). For signs \(s_0=\pm1\), define the two outcome maps at each input by
+\[
+ A_{s_0,x}=\tfrac12 T_x+
+ s_0\kappa\delta^2\left(B_0+\frac{2x-1}{2\Delta}J\right).
+\]
+Their sum is \(T_x\); the average coefficient on \(J\) at \(t_j\) inside the parentheses is \(j\). Using \eqref{eq:fixedpencil} and stationarity,
+\begin{equation}
+\sum_x p_j(x)A_{s_0,x}(H_j)
+ =\big(\tfrac12+s_0\kappa\delta^2\mathbf1_{j=3}\big)H_j .
+\label{eq:fixedq}
+\end{equation}
+Both output probabilities are strictly positive. All physical probabilities, state entries and branch superoperator entries are rational or Gaussian rational when \(\delta\) is rational.
+
+Here is the positivity argument for each branch. The base Choi matrix has the lower bound
+\[
+ \Choi(T_x/2)\succeq
+ \tfrac{1-\delta^2}{2}\lvert U_x\rangle\langle U_x\rvert
+ +\tfrac{\delta^2}{16} I_4 .
+\]
+By \eqref{eq:paulicho} the Choi norm of \(B_0\) is less than 20. We have \(\|V\|_F<2\), \(\|I_2-U_x\|_F\le2\delta\), since the squared latter distance equals \(4(1-(1+\delta^2)^{-1/2})\le2\delta^2\). The Choi contribution of \(J\) is the cross term \(\lvert V\rangle\langle I\rvert+\lvert I\rangle\langle V\rvert\) with coefficient of magnitude at most \(\kappa\delta^2/(2\Delta)\le\kappa\delta\). Replace \(I\) in its cross term by \(U_x\); this incurs norm at most \(2\kappa\delta\|V\|_F\|I_2-U_x\|_F\le8\kappa\delta^2\). The absolute main cross term's quadratic form is bounded by
+\[
+2\kappa\delta|\langle U_x,\xi\rangle|\,|\langle V,\xi\rangle|
+ \le\tfrac18|\langle U_x,\xi\rangle|^2
+     +32\kappa^2\delta^2\|\xi\|^2 .
+\]
+The original rank-one coefficient exceeds \(1/8\), while the sum of isotropic costs is at most \(\delta^2(28\kappa+32\kappa^2)<\delta^2/32\). Thus \(\Choi(A_{s_0,x})\succeq\delta^2 I_4/32>0\) for every \(x,s_0\). This certifies a CP instrument with the exact product returns in \eqref{eq:fixedq}.
+
+\subsection{A strengthened third-difference lower bound}
+Suppose a classical exact helper on \(m\) labels preserves the full nerve of \eqref{eq:fixedH}. Lemma~\ref{lem:class} restricts it to one common active closed class, of size at most \(m\), for all four hypotheses. Let \(g(t)=N_+(t)/D_0(t)\) be its stationary plus-output function in the notation of Lemma~\ref{lem:trees}. The complementary output has numerator \(N_-(t)\); both numerators have nonnegative coefficients in \(t,1-t\), degree at most \(m\), and their sum is \(D_0(t)\) on the input interval. (A denominator can be homogenized by \(t+(1-t)=1\).)
+
+The basic derivative estimate \eqref{eq:thirdbinary} already gives \(1664 m^3\Delta^3\ge\kappa\delta^2\). We use the three equal initial output values to strengthen the constant. Let
+\[
+F(t)=(N_+(t)-N_-(t))/2=N_+(t)-D_0(t)/2 .
+\]
+Equation~\eqref{eq:fixedq} implies \(F(t_0)=F(t_1)=F(t_2)=0\) and \(F(t_3)=\kappa\delta^2 D_0(t_3)\). Using the positive polynomial derivative estimate \eqref{eq:positivepoly} on the complementary numerators,
+\[
+|F'''(t)|\le\tfrac12(4m)^3(N_+(t)+N_-(t))
+          =32m^3 D_0(t).
+\]
+The third forward difference of \(F\) is exactly its last value, and its integral representation therefore gives
+\begin{equation}
+ \kappa\delta^2
+ \le 32m^3\Delta^3\max_{t\in[t_0,t_3]}\frac{D_0(t)}{D_0(t_3)}.
+\label{eq:fixedlower}
+\end{equation}
+Each positive monomial of \(D_0(t)\) is a product of at most \(m-1\) factors \(t,1-t\). On this interval \(t/t_3\le1\) and \((1-t)/(1-t_3)\le1+12\Delta\), as \(1-t_3\ge1/4\). The ratio of the denominators is consequently bounded by \((1+12\Delta)^{m-1}\). If \(m\delta\le1/200\), the binomial expansion bounded by a geometric series yields
+\[
+\max D_0(t)/D_0(t_3)\le (1-12m\Delta)^{-1}\le 50/47 .
+\]
+Since \(\Delta\le\delta\), \eqref{eq:fixedlower} then implies \(m^3\ge47\kappa/(1600\delta)\). If \(m\delta>1/200\), already \(m^3>1/(200^3\delta^3)\ge47\kappa/(1600\delta)\); the last inequality follows from
+\(\delta^2\le(1/12)^2<1600\cdot2048/(47\cdot200^3)\).
+Thus the strengthened lower bound holds over the whole parameter range.
+
+For the asymptotic constant, on the interval \([t_0,t_3]\) both factors are at least \(1/2-3\Delta\). Replacing \(4m\) by \(m/(1/2-3\Delta)\) in the bound for \(F'''\) gives
+\[
+\delta m^3\ \ge\
+\frac{2\kappa(1/2-3\Delta)^3}
+ {(\Delta/\delta)^3\ \max_{[t_0,t_3]}D_0(t)/D_0(t_3)}.
+\]
+Along any sequence with \(\delta m^3\) bounded as \(\delta\downarrow0\), we have \(m\delta\to0\) and the denominator ratio tends to one (it is at least one). Also \(\Delta/\delta\to3/4\). Taking the lower limit gives \(16\kappa/27\). If no bounded subsequence exists the inequality is immediate. This applies in particular to minimal \(m=M_f=M_\cap\). Their finiteness at each positive \(\delta\) follows from the faithful-replacement theorem on strictly positive tables \cite{Cala007}.
+
+By contrast, two unrestricted deterministic labels suffice: one identifying the group \(j=0,1,2\) and one identifying \(j=3\). Ignore the physical input and produce the corresponding target law, retaining the label. One label cannot work because its output probability would be affine in the binary input bias, constant at three distinct biases and nonconstant at the fourth. This proves \(M=2\), not an unrestricted fixed-\(k\) separation.
+
+\subsection{Minimal nontrivial dimension and physical alphabets}
+Dimension one is classical. If there is only one physical output, in normalized comparison the output row is always one, so a trivial sampler with one common label suffices. With one physical input and a full quantum nerve, there is likewise a one-label full-nerve comparator. Indeed, if all density states are faithful, the equations \(A_y(H_i)=q_i(y)H_i\) and positivity imply \(q_i(y)\le q_j(y)\) by applying \(H_i\preceq h H_j\) at the minimal \(h>0\), then using the minimality (a zero \(q_j(y)\) forces \(q_i(y)=0\)). Swapping \(i,j\) proves equality of the output rows.
+
+For singular states with full nerve, let \(W=\bigcap_i\ran H_i\ne\{0\}\). Each Kraus operator of every outcome preserves the support of every \(H_i\) by the positive output equation; if \(q_i(y)=0\), that outcome's Kraus operators annihilate the support. Thus \(W\) is common invariant. For each \(i\), let \(L_i\) be the largest PSD operator supported on \(W\) with \(L_i\preceq H_i\), the shorted operator \cite{AT}. It exists and is faithful on \(W\): in the orthogonal splitting within \(\ran H_i\) into \(W\) and its complement, write \(H_i=\left(\begin{smallmatrix}A&B\\ B^*&C\end{smallmatrix}\right)\); the short on \(W\) is \(A-BC^{-1}B^*\), positive by the Schur complement (omit the complementary block when empty). The same block criterion proves maximality. Positivity shows \(A_y(L_i)\preceq q_i(y)H_i\); by invariance it is supported on \(W\), hence \(A_y(L_i)\preceq q_i(y)L_i\) using maximality. Summing over \(y\) and taking traces gives equality of the sums because the total map is TP and \(\sum_y q_i(y)=1\). All these PSD inequalities must therefore be equalities. Normalize the shorts to trace one and apply the faithful comparison on \(W\). Again all \(q_i\) agree, and one common label suffices. This proves the minimality statement for the full-nerve/faithful problem, not for arbitrary prescribed non-full nerves. Neither minimum dimension nor number of physical inputs/outputs can be reduced below the nontrivial values in the construction. No claim about a minimal number of hypotheses is required. \qed
+
+
+\section{A normalized unrestricted separation using a qubit}\label{sec:qubit12}
+The ternary construction minimizes the number of physical inputs at fixed dimension three. There is also a construction at the smallest nontrivial quantum dimension, two, with a larger but still fixed physical input alphabet. We prove Theorem~\ref{thm:qubit12}, using an exact modular certificate for a nonquadratic function of all six available input features.
+
+\subsection{Stationary qubit directions}
+Use the Pauli matrices \(S_a\), \(a=1,2,3\), and fix
+\[
+b=1/12,\quad \phi=5/12,\quad \gamma=1/1024,\qquad
+\sigma=(I_2+(5/9)Z_{\mathrm P})/2\succeq (2/9)I_2 .
+\]
+Let \(0<\delta\le1/2\), rational and ultimately sufficiently small. The twelve physical input symbols are \(\mathsf H_{a,\pm}\) and \(\mathsf C_{a,\pm}\), \(a=1,2,3\). For \(\mathsf H\) choose unitaries \(U_{a,\pm}=(I_2\mp i\delta S_a)/\sqrt{1+\delta^2}\), and for \(\mathsf C\) take identity unitaries. The total maps are
+\[
+T_x(B)=(1-\delta^2)U_x B U_x^*+\delta^2\sigma\tr B .
+\]
+Let the input row associated to a vector \(z\in\R^3\) have coordinates
+\[
+p(\mathsf H_{a,\pm})=b\pm\delta\phi z_a,\qquad
+p(\mathsf C_{a,\pm})=b\pm\delta c_a
+\]
+for controls \(c\) to be defined shortly. These coordinates sum to one and are positive for all sufficiently small \(\delta\) on any fixed finite set of nodes.
+
+On Bloch coordinates, conjugation by \(U_{a,\pm}\) rotates about axis \(a\) by \(\pm2\arctan\delta\). Write the cosine and sine of the positive angle as \(c_\theta=(1-\delta^2)/(1+\delta^2)\), \(s_\theta=2\delta/(1+\delta^2)\), and \([z]_\times r=z\times r\). The averaged conjugation has Bloch matrix
+\[
+\big(1-4b(1-c_\theta)\big)I_3+2\phi\delta s_\theta[z]_\times .
+\]
+Indeed the even part arises by summing \(-2b(1-c_\theta)(I_3-e_a e_a^T)\) across axes, and the odd part from the opposite signs in each pair. The \(\mathsf C\) controls do not affect this average. Accounting for the reset, its stationary Bloch vector solves
+\begin{align*}
+(\alpha_\delta I_3-\beta_\delta[z]_\times)r&=v_\sigma,\qquad
+v_\sigma=(0,0,5/9)^T,\\
+\alpha_\delta&=1+8b(1-\delta^2)/(1+\delta^2),\\
+\beta_\delta&=4\phi(1-\delta^2)/(1+\delta^2).
+\end{align*}
+Writing \(u=(\beta_\delta/\alpha_\delta)z\) and \(w=v_\sigma/\alpha_\delta\), the solution is
+\begin{equation}
+r_\delta(z)=\frac{w+u\times w+(w\cdot u)u}{1+u\cdot u}.
+\label{eq:qubitcurve}
+\end{equation}
+This follows by multiplying by \(I_3-[u]_\times\). Its inverse has norm at most one because \((I_3-[u]_\times)^T(I_3-[u]_\times)\succeq I_3\). Thus \(\|r\|\le5/9\). The state \(\rho_z=(I_2+r_\delta(z)\cdot S)/2\) is uniformly faithful and stationary for the average total channel (once the input row is positive). The \(\delta\)-dependence is even and rational near zero: \(u=z,\ w=(0,0,1/3)^T\) at zero, and \(r_\delta=r_0+O(\delta^2)\) at each fixed \(z\).
+
+\subsection{Physical outcome branches}
+Let \(B_0\) now be the Hermiticity-preserving map with Pauli-coordinate matrix
+\[
+\begin{pmatrix}
+ 6&3&0&0\\
+ 0&6&4&0\\
+ 5&5&0&0\\
+ 6&2&1&0
+\end{pmatrix}.
+\]
+Write its coefficient vector evaluated on \(\rho_z\) as \((a,b')^T\), with \(b'\in\R^3\). Choose
+\[
+h_\delta(z)=\frac{a-b'\cdot r_\delta(z)}{1-r_\delta(z)\cdot r_\delta(z)},
+\qquad c_\delta(z)=h_\delta(z)r_\delta(z)-b' .
+\]
+They are rational and even-analytic near zero, with denominators separated from zero because \(\|r\|\le5/9\). Use these three controls \(c_\delta\) in the input row. Define \(J_a(B)=(S_a B+B S_a)/2\). The Pauli anticommutator implies that \(J_a(\rho_z)\) has coefficient pair \((r_a,e_a)\). Consequently
+\[
+\left(B_0+\sum_a c_{\delta,a}(z)J_a\right)(\rho_z)
+  =h_\delta(z)\rho_z ,
+\]
+because \(a+c_\delta\cdot r=h_\delta\) and \(b'+c_\delta=h_\delta r\). This gives the exact returned-state direction.
+
+For each input \(x\) and sign \(s_0=\pm1\), define
+\[
+ A_{s_0,x}=T_x/2+s_0\gamma\delta^2 B_0+
+ \begin{cases}
+ s_0\,\operatorname{sign}(x)\,\gamma\delta J_a/2,
+                &x=\mathsf C_{a,\pm},\\
+ 0,             &x=\mathsf H_{a,\pm}.
+ \end{cases}
+\]
+Their sum over \(s_0\) is \(T_x\). We verify that the maps themselves are CP. The Choi matrix of \(T_x/2\) has rank-one coefficient \((1-\delta^2)/2\ge3/8\) on \(\lvert U_x\rangle\langle U_x\rvert\) and reset floor \(\delta^2 I_4/9\). By \eqref{eq:paulicho}, \(\|\Choi(B_0)\|\le19\) using half the absolute entry sum of its matrix. For \(\mathsf C\) inputs \(U_x=I_2\), and \(\Choi(J_a)=(\lvert S_a\rangle\langle I\rvert+\lvert I\rangle\langle S_a\rvert)/2\). The corresponding cross term has absolute quadratic form bounded by
+\[
+\frac{\gamma\delta}{2}|\langle I,\xi\rangle|\,|\langle S_a,\xi\rangle|
+\le \tfrac18|\langle I,\xi\rangle|^2
+ +\tfrac{\gamma^2\delta^2}{2}|\langle S_a,\xi\rangle|^2
+\le \tfrac18|\langle I,\xi\rangle|^2+\gamma^2\delta^2\|\xi\|^2.
+\]
+Here \(\|S_a\|_F^2=2\). The leading rank-one part absorbs the first term. The isotropic cost of the perturbations is at most \((19\gamma+\gamma^2)\delta^2<\delta^2/18\). For \(\mathsf H\) inputs there is no cross term. Thus all 24 actual outcome Choi matrices are strictly positive, with margin at least \(\delta^2 I_4/18\). This proves CP, and the sums already give TP.
+
+Under the input row at \(z\), each opposite \(\mathsf C\) pair has difference \(2\delta c_{\delta,a}(z)\). Averaging the two-outcome instrument and applying stationarity therefore yields
+\begin{equation}
+\sum_xp_z(x)A_{s_0,x}(\rho_z)
+=\big(1/2+s_0\gamma\delta^2 h_\delta(z)\big)\rho_z .
+\label{eq:qubit12q}
+\end{equation}
+These brackets, as output probabilities, are strictly positive for small rational \(\delta\). All data are rational or Gaussian rational at rational nodes and tuning, including the actual linear maps. The two outcome laws return the full original state.
+
+\subsection{The nonquadratic certificate uses all six physical features}
+Set \(f(z)=(z_1,z_2,z_3,c_{0,1}(z),c_{0,2}(z),c_{0,3}(z))\), and let \(W\) be the span of the 28 degree-at-most-two monomials in these six features, including the constant. We need that \(h_0\notin W\). The following small exact determinant is a certificate, and an accompanying Python script reproduces it.
+
+Form the \(29\times29\) matrix whose first 28 columns are \(F_i F_j\), \(0\le i\le j\le6\), in lexicographic pair order, for \(F=(1,f)\), and whose last column is \(h_0\). Evaluate at the ordered integer nodes
+\[
+\begin{array}{ll}
+(1,1,j),(1,2,j),(1,3,j)&\text{in the three successive groups, }j=1,\ldots,6;\\
+(1,4,j)&j=1,\ldots,4;\\
+(2,1,j)&j=1,\ldots,5;\\
+(2,2,1),(3,1,1).&
+\end{array}
+\]
+Using \eqref{eq:qubitcurve} at zero and the displayed formulae for \(h,c\), all entries are rational. Their reduced denominators are invertible modulo the prime \(1000003\). With arithmetic in that field, the determinant is
+\begin{equation}
+                            672593\pmod{1000003}.
+\label{eq:modcert}
+\end{equation}
+For reproducibility, it can be calculated by reducing each numerator times the modular inverse of its denominator, then successively selecting the first nonzero pivot in the current column among remaining rows, swapping it into place (negating the determinant for a swap), multiplying the determinant by the pivot, and eliminating entries below with the pivot inverse. The nonzero residue implies the actual rational determinant is nonzero. In particular the 29 rational functions are linearly independent over \(\R\); a hypothetical real linear relation would also vanish at these nodes. Including the three \(c\) features is essential, since the classical simulator observes all twelve physical symbols, not just the parameters \(z\).
+
+For \(k=28m+1\), select rational \(z_1,\ldots,z_k\) so that all 29-subset evaluation determinants are nonzero. Such a choice exists because each determinant is a nonzero rational function by \eqref{eq:modcert}, and the product of this finite family is nonzero. There are no real poles at zero tuning, and rational points are dense in open sets. This also gives an effective rational enumeration if desired.
+
+There is an explicit, larger construction that avoids generic selection: take \(k=3150m+1\) and \(z_i=(t_i,t_i^{15},t_i^{225})\) with \(t_i=i/(k+1)\). To see why it works, write \(r_0(z)=N(z)/D(z)\), \(D(z)=1+z\cdot z\), with all numerator degrees at most two. The entries \(a,b'\) are likewise rational with denominator \(D\) and numerator degrees at most two. Hence \(h_0=H/E\) for \(E=D^2-N\cdot N>0\) with numerator and denominator degrees at most four; the \(c_{0,a}\) have denominator \(DE\) and numerator degrees at most six. Clearing \((DE)^2\) from any expression \(h_0-w\), \(w\in W\), gives a nonzero polynomial of total degree at most 14, by \eqref{eq:modcert}. Each variable's degree is at most 14, so the substitution \((z_1,z_2,z_3)=(t,t^{15},t^{225})\) assigns distinct powers of \(t\) to distinct monomials. The resulting nonzero univariate polynomial has degree at most \(14\cdot225=3150\). Thus \(h_0\) cannot agree with an evaluated quadratic from \(W\) on any subset of 3151 nodes in this explicit construction.
+
+\subsection{Uniform obstruction to every bounded classical realization}
+Fix \(m\) and either chosen finite node set. Let \(f_\delta=(z,c_\delta)\); then \(f_\delta=f+O(\delta^2)\) and \(h_\delta=h_0+O(\delta^2)\) uniformly on the fixed finite set as \(\delta\downarrow0\). The input rows are of the form \(p_*+\delta L f_\delta(z_i)\), where \(p_*\) is uniform on the 12 symbols and \(L\) is the fixed opposite-pair linear embedding (including the factor \(\phi\) on \(z\)). For all sufficiently small \(\delta\) the entire segments from \(p_*\) to these rows have coordinates at least \(1/24\).
+
+For any classical helper of at most \(m\) labels, assign each hypothesis to an active closed class using Lemma~\ref{lem:class}. One class receives at least 29 nodes in the generic construction, or 3151 in the explicit one. With its stationary plus-output function \(g\), Lemma~\ref{lem:trees} yields uniformly bounded first and second directional Taylor forms at \(p_*\) on the bounded feature directions and uniformly bounded third-order remainders on the stated segments. More explicitly, for bounded \(v=L f_\delta(z_i)\), take \(B=24 m\|v\|_\infty\) in that lemma. Polarization bounds mixed second derivatives on pairs of such bounded tangent directions. Replacing \(f_\delta\) by \(f\) in the linear term costs \(O_m(\delta^3)\) and in the quadratic term \(O_m(\delta^4)\); the constants can depend on the fixed finite node set but not on the transition parameters. Thus at every assigned node,
+\[
+g(p_z)=a_C+\delta \ell_C(f(z))+\delta^2 b_C(f(z),f(z))+O_m(\delta^3)
+\]
+for a single constant, linear form and bilinear form for that class, even if the class/model varies with \(\delta\). The explicit third derivative bound controls the Taylor remainder; it is not assumed that the converter's mixing rate stays bounded away from zero.
+
+Equate this to the plus-output probability in \eqref{eq:qubit12q}, subtract \(1/2\) and divide by \(\gamma\delta^2\). The \(h_0\)-vector on the assigned subset is within \(O_m(\delta)\) of the fixed vector space consisting of evaluations of \(W\) on that subset. Since there are finitely many possible subsets of the requisite size and none contains \(h_0\) in its evaluated space, their minimum distance is positive. This is a distance to a finite-dimensional closed linear space, irrespective of possible divergence in the coefficients of the approximating quadratics. For all sufficiently small positive rational \(\delta\) it contradicts the existence of the classical helper. No limit of transition matrices or supports is taken. This proves Theorem~\ref{thm:qubit12}; the construction guarantees an exact quantum witness and all finite comparisons also admit a finite faithful classical replacement by \cite{Cala007}. \qed
+
+
+\section{What is and is not separated}
+There are three distinct boundaries. First, exact success-only return does not imply exact return on an added failure branch. In the raw construction the probability of success can be as close to one as desired, but may vary by hypothesis. The two-input unrestricted upper bound in the normalized setting applies to an exact normalized comparison, with all output branches returned in product. Taking the loss cap to zero is not a normalized counterexample. Second, preserving the original full support-intersection nerve is an extra restriction on the classical competitor, even at strictly positive physical inputs; the common-class lemma happens to equate its minimum size with faithful size in this normalized domain. It does not preserve arbitrary inclusion preorders or imply that the existing support-nerve theorem gives faithful replacement for arbitrary raw or sparse data. Third, fixing the quantum dimension and physical alphabets need not fix the number of hidden hypotheses. The unrestricted separations require the latter to grow, whereas the four-hypothesis result holds only for the common-support requirement and its unrestricted minimum is two.
+
+\paragraph{Exactness matters.}
+Suppose input rows are normalized and the finite physical output alphabet is fixed. For any fixed positive absolute tolerance on output probabilities, every target family admits an unrestricted approximate converter with a number of labels depending on that alphabet and tolerance alone, not on the number of hypotheses. Indeed cover the compact target probability simplex by a finite net. For raw outputs use the subprobability simplex, or append a scalar loss coordinate to obtain normalized vectors. Give each hypothesis a deterministic label identifying a nearby net point, ignore the physical input, and generate that chosen law, returning the label exactly. This gives an exact product equation for the approximated target rows and uniform output approximation. No support restriction need be preserved, so it says nothing comparable about faithful approximation. In the normalized examples above with binary output the observed output perturbations shrink quadratically in tuning, and an ordinary fair coin approximates them. In the raw example a loss cap is not an allowance for errors in the prescribed successful probabilities.
+
+\paragraph{Unresolved sizes.}
+The normalized ternary threshold is exact as a physical-input threshold at dimension three, but whether a qubit suffices with three inputs is not proved. The smallest number of hypotheses needed for unbounded faithful size and the optimal growth constant in the raw interval \(k/3\le M\le k\) remain open here. The statements are about minimal returned-memory alphabet/dimension; they neither bound the number of bits or gates needed by a channel implementation beyond the stated register dimension nor compare computational times. They do not assert a general impossibility of classical simulation of quantum computation.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{verification/} directory contains eleven exact arithmetic scripts: checks for all six constructions and five additional independent suites of the stationary, spectral and integrated proof calculations. They reproduce finite rational examples, check individual CP margins, full branchwise product identities, the interpolation fixture, the modular determinant \eqref{eq:modcert}, rational minor bounds, and negative controls that distinguish raw source components from stationary recurrent classes. The proofs above, not the sampled tests, give the dimension inequalities for arbitrary competitors. There is no claim of full formal proof in Lean or of external peer review. The tools use only finite arithmetic for the checks; the continuous and polynomial arguments in this paper supply the universal steps.
+
+\appendix
+\section{An alternative faithful qutrit construction}\label{app:qutrit}
+This appendix proves Theorem~\ref{thm:qutrit}. It uses direct four-point interpolation of qutrit stationary states instead of the fixed qubit outcome pencil of Section~\ref{sec:faithful}.
+
+Take a sufficiently small rational \(0<\delta\le1/12\), biases \(t_j=1/2+j\delta\) for \(j=0,1,2,3\), and \(p_j=(1-t_j,t_j)\). Let
+\[
+ v=\frac{1+i\delta}{1-i\delta},\quad
+ U=\diag(1,v,v^2),\quad \sigma=(I_3+\one\one^T)/6 .
+\]
+For \(x=0,1\) the channels
+\[
+ T_x(Z)=(1-\delta^2)U^{2x-1} Z U^{-(2x-1)}+\delta^2\sigma\tr Z
+\]
+are TP. The average \(T(t_j)\) is a mixture with strict reset, and its stationary density \(\tau_j\) is given by the geometric series of the unitary mixture applied to \(\sigma\), with coefficients \(\delta^2(1-\delta^2)^n\). In particular it is faithful. Its entries for \(g=a-b\), \(a,b=0,1,2\), are
+\[
+(\tau_j)_{ab}=
+\frac{\delta^2\sigma_{ab}}
+ {1-(1-\delta^2)[(1-t_j)v^{-g}+t_j v^{g}]} .
+\]
+These denominators are nonzero since the expression in brackets has modulus at most one. For rational \(\delta\) the entries are Gaussian rational.
+
+Let \(L(Z)=(\tr Z,\Re Z_{01},\Im Z_{01},\Re Z_{02})\) be four real linear functionals on Hermitian matrices. The \(4\times4\) matrix \(B_\delta\) with rows \(L(\tau_j)\) has a nonsingular limit as \(\delta\downarrow0\). In fact \(v=1+2i\delta-2\delta^2+O(\delta^3)\); for upper gap \(\ell=1,2\), the displayed stationary entries tend to \(\sigma_{0\ell}/(1+2\ell^2+4ij\ell)\). Thus the limiting rows are
+\[
+(1,\ \Re[1/(3+4ij)]/6,\ \Im[1/(3+4ij)]/6,\ \Re[1/(9+8ij)]/6).
+\]
+Their determinant is \(65536/949163777325\), and the last column of their inverse is
+\[
+ (-30879/4096,\ 1674693/512,\ -5913/4,\ -19262583/2048)^T.
+\]
+These are rational determinant/inverse values of the explicit four rows; they can be verified by elementary elimination. In particular for all sufficiently small positive \(\delta\), \(B_\delta\) is invertible and \(a(\delta)=B_\delta^{-1}(0,0,0,1)^T\) stays bounded. Write \(L_\delta=\sum_{\ell=0}^3|a_\ell(\delta)|\), so \(L_\delta\to58008501/4096\).
+
+Choose the Hermitian trace-functional representative
+\[
+F=a_0 I_3+a_1(E_{01}+E_{10})/2
++a_2 i(E_{01}-E_{10})/2+a_3(E_{02}+E_{20})/2 .
+\]
+Then \(\tr(F\tau_j)=\mathbf1_{j=3}\), and \(\|F\|\le L_\delta\). Define \(B(Z)=\tr(FZ)\tau_3\) and \(\eta_\delta=\delta^2/[24(1+L_\delta)]\). Let
+\[
+A_{\pm,x}=T_x/2\ \pm \eta_\delta B .
+\]
+Their sum is TP. The Choi matrix of \(T_x/2\) has reset floor at least \(\delta^2 I_9/12\) while \(\Choi(B)=F^T\otimes\tau_3\) has norm at most \(L_\delta\). Thus all four actual branch Choi matrices are at least \(\delta^2 I_9/24\). Averaging at \(t_j\) and using the exact trace functional yields the product equation
+\[
+ A_\pm(t_j)(\tau_j)
+ = (1/2\pm\eta_\delta\mathbf1_{j=3})\,\tau_j.
+\]
+Notice that the perturbation output is zero at the first three hypotheses and equals \(\tau_3\) at the fourth, exactly as required. The physical tables and densities are strictly positive in their appropriate senses, and all physical numbers rational. The small-\(\delta\) limit was used only to show this dual functional stays bounded, not to approximate the exact product equation.
+
+For any full-nerve classical competitor on \(m\) labels, use Lemma~\ref{lem:class} to select one common irreducible class. Its plus-output function has third forward difference \(\eta_\delta\) on these four equally spaced biases. By \eqref{eq:thirdbinary},
+\[
+1664m^3\delta^3\ge\eta_\delta,\qquad
+m^3\ge\frac{1}{39936(1+L_\delta)\delta}.
+\]
+Since \(L_\delta\) is bounded, this implies the desired divergence. Faithful finiteness follows from the positive-table theorem \cite{Cala007}. An unrestricted two-label simulator uses one constant target law for the first three rows and another for the fourth; one label would have to give an affine bias law, impossible. Thus \(M=2\) and \(M_f=M_\cap\) as stated. This alternative qutrit construction does not claim to improve the quantum dimension of the fixed qubit theorem. \qed
+
+\paragraph{Contributions and edition.}
+Erald Cala directs the independently supported Information Composition research project. Autonomous AI research systems developed the arguments, drafted the manuscript, conducted separate adversarial mathematical checks and implemented the exact arithmetic tests. The six constituent results and the assembled mathematical argument have been independently checked internally; these checks are not external peer review, complete Lean verification or an exhaustive priority determination. This edition contains the full mathematical arguments and a portable exact arithmetic suite. Manuscript and accompanying original materials: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{99}
+\footnotesize\raggedright\setlength{\itemsep}{0.12em}
+\bibitem{Blackwell}D. Blackwell, \emph{Equivalent comparisons of experiments}, Ann. Math. Statist. 24 (1953), 265--272.
+\href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{Cala007}E. Cala, \emph{Finite quantum catalysts give no exact advantage in positive classical statistical comparison}, Information Composition, Release 007 (2026). Original: \href{https://doi.org/10.5281/zenodo.24963138}{doi:10.5281/zenodo.24963138}; version 1.1 with its own formal supplement: \href{https://doi.org/10.5281/zenodo.24978050}{doi:10.5281/zenodo.24978050}.
+\bibitem{Cala009}E. Cala, \emph{Finite quantum and classical catalysts in exact statistical comparison: the support-nerve criterion}, Information Composition, Release 009 (2026). \href{https://doi.org/10.5281/zenodo.24997400}{doi:10.5281/zenodo.24997400}.
+\bibitem{FR}M. Fox and H. Rubin, \emph{Functions of processes with Markovian states}, Ann. Math. Statist. 39 (1968), 938--946.
+\href{https://doi.org/10.1214/aoms/1177698326}{doi:10.1214/aoms/1177698326}.
+\bibitem{DN}S. W. Dharmadhikari and M. G. Nadkarni, \emph{Some regular and non-regular functions of finite Markov chains}, Ann. Math. Statist. 41 (1970), 207--213.
+\href{https://doi.org/10.1214/aoms/1177697202}{doi:10.1214/aoms/1177697202}.
+\bibitem{FLW}M. Fanizza, J. Lumbreras and A. Winter, \emph{Quantum theory in finite dimension cannot explain every general process with finite memory}, Commun. Math. Phys. 405, 50 (2024).
+\href{https://doi.org/10.1007/s00220-023-04913-4}{doi:10.1007/s00220-023-04913-4}; \href{https://arxiv.org/abs/2209.11225}{arXiv:2209.11225}.
+\bibitem{BF}L. Benvenuti and L. Farina, \emph{An example of how positivity may force realizations of `large' dimension}, Systems Control Lett. 36 (1999), 261--266.
+\href{https://doi.org/10.1016/S0167-6911(98)00098-X}{doi:10.1016/S0167-6911(98)00098-X}.
+\bibitem{MW}A. Monr\`as and A. Winter, \emph{Quantum learning of classical stochastic processes: the completely positive realization problem}, J. Math. Phys. 57 (2016), 015219.
+\href{https://doi.org/10.1063/1.4936935}{doi:10.1063/1.4936935}; \href{https://arxiv.org/abs/1412.3634}{arXiv:1412.3634} (2014).
+\bibitem{HC}M. E. Hellman and T. M. Cover, \emph{Learning with finite memory}, Ann. Math. Statist. 41 (1970), 765--782.
+\href{https://doi.org/10.1214/aoms/1177696958}{doi:10.1214/aoms/1177696958}.
+\bibitem{LR}F. T. Leighton and R. L. Rivest, \emph{Estimating a probability using finite memory}, IEEE Trans. Inform. Theory 32 (1986), 733--742.
+\href{https://doi.org/10.1109/TIT.1986.1057250}{doi:10.1109/TIT.1986.1057250}.
+\bibitem{AD}S. Aaronson and A. Drucker, \emph{Advice coins for classical and quantum computation}, \href{https://arxiv.org/abs/1101.5355}{arXiv:1101.5355} (2011).
+\bibitem{KO}G. Kindler and R. O'Donnell, \emph{Quantum automata cannot detect biased coins, even in the limit}, \href{https://arxiv.org/abs/1610.03543}{arXiv:1610.03543} (2016).
+\bibitem{FFHT}M. U. Farooq, T. Fritz, E. Haapasalo and M. Tomamichel, \emph{Matrix majorization in large samples}, IEEE Trans. Inform. Theory 70 (2024), 3118--3144.
+\href{https://doi.org/10.1109/TIT.2024.3352088}{doi:10.1109/TIT.2024.3352088}; \href{https://arxiv.org/abs/2301.07353v2}{arXiv:2301.07353v2}.
+\bibitem{VTH}F. Verhagen, M. Tomamichel and E. Haapasalo, \emph{Matrix majorization in large samples with varying support restrictions}, IEEE Trans. Inform. Theory 71 (2025), 6517--6545.
+\href{https://doi.org/10.1109/TIT.2025.3585062}{doi:10.1109/TIT.2025.3585062}; \href{https://arxiv.org/abs/2407.16581v2}{arXiv:2407.16581v2}.
+\bibitem{Haap}E. Haapasalo, \emph{Multivariate majorization of continuous statistical experiments}, \href{https://arxiv.org/abs/2606.31296}{arXiv:2606.31296} (2026).
+\bibitem{BV}G. Bunth and P. Vrana, \emph{Asymptotic relative submajorization of multiple-state boxes}, Lett. Math. Phys. 111, 94 (2021).
+\href{https://doi.org/10.1007/s11005-021-01430-0}{doi:10.1007/s11005-021-01430-0}.
+\bibitem{RW}S. Rethinasamy and M. M. Wilde, \emph{Relative entropy and catalytic relative majorization}, Phys. Rev. Research 2, 033455 (2020).
+\href{https://doi.org/10.1103/PhysRevResearch.2.033455}{doi:10.1103/PhysRevResearch.2.033455}.
+\bibitem{Gour}G. Gour, \emph{A single physical principle determines quantum relative entropy}, \href{https://arxiv.org/abs/2607.01712v4}{arXiv:2607.01712v4} (2026).
+\bibitem{DK}S. Daftuar and M. Klimesh, \emph{Mathematical structure of entanglement catalysis}, Phys. Rev. A 64, 042314 (2001).
+\href{https://doi.org/10.1103/PhysRevA.64.042314}{doi:10.1103/PhysRevA.64.042314}.
+\bibitem{Boes}P. Boes, H. Wilming, R. Gallego and J. Eisert, \emph{Catalytic quantum randomness}, Phys. Rev. X 8, 041016 (2018).
+\href{https://doi.org/10.1103/PhysRevX.8.041016}{doi:10.1103/PhysRevX.8.041016}.
+\bibitem{BoesErr}P. Boes, H. Wilming, R. Gallego and J. Eisert, \emph{Erratum: Catalytic quantum randomness}, Phys. Rev. X 10, 029901 (2020).
+\href{https://doi.org/10.1103/PhysRevX.10.029901}{doi:10.1103/PhysRevX.10.029901}.
+\bibitem{JSWZ}R. Jain, Y. Shi, Z. Wei and S. Zhang, \emph{Correlation/communication complexity of generating bipartite states}, \href{https://arxiv.org/abs/1203.1153}{arXiv:1203.1153} (2012).
+\bibitem{Choi}M.-D. Choi, \emph{Completely positive linear maps on complex matrices}, Linear Algebra Appl. 10 (1975), 285--290.
+\href{https://doi.org/10.1016/0024-3795(75)90075-0}{doi:10.1016/0024-3795(75)90075-0}.
+\bibitem{AT}W. N. Anderson, Jr. and G. E. Trapp, \emph{Shorted operators. II}, SIAM J. Appl. Math. 28 (1975), 60--71.
+\href{https://doi.org/10.1137/0128007}{doi:10.1137/0128007}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,41 @@
+{
+  "title": "Exact memory size in catalytic statistical comparison: sharp physical-alphabet thresholds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For exact catalytic statistical comparison, we study the minimum size of a classical returned helper when a finite quantum one works. For any prescribed rational loss cap, one fixed binary-input qubit instrument realizes a family of finite tasks with k distinct rational hypotheses requiring at least ceil(k/3) classical labels, even allowing revealing labels and arbitrary alternative classical supports. Failure is not returned; successful probabilities may vary by hypothesis. For strictly positive normalized binary comparisons, the sharp unrestricted bound on classical labels for quantum dimension d is ceil((d²+1)/2). Three inputs suffice for unbounded unrestricted size with a qutrit and twelve suffice with a qubit. A separate strictly positive normalized binary family with four fixed faithful qubit states and four hypotheses has unbounded common-support/faithful classical size, but unrestricted minimum two. The paper contains complete proofs of six related results and eleven exact reproducibility suites. No general approximate or computational-complexity separation, full Lean formalization, or external peer-review verdict is claimed.</p>",
+  "creators": [
+    {
+      "name": "Cala, Erald",
+      "affiliation": "Information Composition",
+      "orcid": "0009-0001-7907-8294"
+    }
+  ],
+  "keywords": [
+    "statistical comparison",
+    "quantum catalysis",
+    "classical memory size",
+    "matrix majorization",
+    "positive realization",
+    "finite-state processes",
+    "Perron eigenvalues"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24963138",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24978050",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24997400",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

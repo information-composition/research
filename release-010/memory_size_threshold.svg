@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 442" role="img" aria-labelledby="title desc">
+<title id="title">Two exact return rules with a qubit and two physical inputs</title>
+<desc id="desc">In the success-only example, a qubit and two physical inputs work for thirty hypotheses. Every classical alternative requires at least ten labels, with failure unreturned. Under the different, strictly positive normalized rule, every quantum qubit witness on two physical inputs has an unrestricted classical replacement using at most three labels. The three dots are a maximum count, not an assertion that all examples attain it.</desc>
+<rect width="560" height="442" rx="12" fill="#f8f6ee"/>
+<g font-family="Georgia,serif" fill="#1f3a3b">
+<text x="28" y="39" font-size="25">The cost of returning the helper</text>
+<text x="28" y="111" font-size="23">Success only</text>
+<text x="28" y="286" font-size="23">Every outcome returned</text>
+</g>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#415656">
+<text x="28" y="68">One qubit · two physical input symbols</text>
+<text x="28" y="139">30 hidden hypotheses, fixed instrument</text>
+<text x="28" y="311">Positive normalized binary tables</text>
+</g>
+<path d="M28 236H532" stroke="#c5cec4" stroke-width="1.5"/>
+<g fill="#a5463a">
+<circle cx="45" cy="172" r="9"/><circle cx="74" cy="172" r="9"/><circle cx="103" cy="172" r="9"/><circle cx="132" cy="172" r="9"/><circle cx="161" cy="172" r="9"/>
+<circle cx="45" cy="201" r="9"/><circle cx="74" cy="201" r="9"/><circle cx="103" cy="201" r="9"/><circle cx="132" cy="201" r="9"/><circle cx="161" cy="201" r="9"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#1f3a3b">
+<text x="198" y="181" font-size="27" font-weight="600">At least 10 labels</text>
+<text x="198" y="208" font-size="16" fill="#415656">Failure is not returned.</text>
+</g>
+<g fill="#3d6e91">
+<circle cx="45" cy="354" r="9"/><circle cx="74" cy="354" r="9"/><circle cx="103" cy="354" r="9"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#1f3a3b">
+<text x="198" y="364" font-size="27" font-weight="600">At most 3 labels</text>
+<text x="198" y="390" font-size="16" fill="#415656">A sharp universal ceiling.</text>
+</g>
+<text x="28" y="420" font-family="system-ui,sans-serif" font-size="15" fill="#415656">Unrestricted labels; separate return conditions.</text>
+</svg>
