@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when referring to the theorem or using its exact regression examples."
+title: "Companion materials: finite quantum and classical catalysts in exact statistical comparison"
+type: software
+authors:
+  - family-names: Cala
+    given-names: Erald
+    affiliation: Information Composition
+    orcid: "https://orcid.org/0009-0001-7907-8294"
+version: "1.0"
+date-released: 2026-12-09
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Cala
+      given-names: Erald
+      affiliation: Information Composition
+      orcid: "https://orcid.org/0009-0001-7907-8294"
+  title: "Finite quantum and classical catalysts in exact statistical comparison: the support-nerve criterion"
+  year: 2026
+  notes: "Information Composition, Release 009, version 1.0. Preprint."
+

@@ -1,0 +1,35 @@
+{
+  "title": "Finite quantum and classical catalysts in exact statistical comparison: the support-nerve criterion",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For exact successful transformations of finite classical statistical experiments, the possible literal support-intersection nerves of finite quantum catalysts and of finite classical catalysts coincide. This holds for any finite number of hypotheses, arbitrary zeros in both physical tables, singular quantum witnesses and trace-nonincreasing successful conversion of unequal raw row masses. The catalyst is returned exactly and independently of each successful physical output. No memory return on failure, size bound, arbitrary-zero faithfulness or preservation of the full support-inclusion preorder is asserted. The article contains complete technical appendices, accessible citations to the prior positive-case theorem and portable exact regression tests. No Lean formalization of this sequel or external peer-review verdict is claimed.</p>",
+  "creators": [
+    {
+      "name": "Cala, Erald",
+      "affiliation": "Information Composition",
+      "orcid": "0009-0001-7907-8294"
+    }
+  ],
+  "keywords": [
+    "statistical comparison",
+    "quantum catalysis",
+    "matrix majorization",
+    "classical experiments",
+    "support intersections",
+    "trace-nonincreasing maps"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24963138",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24978050",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

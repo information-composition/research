@@ -6,6 +6,14 @@ This repository is the public archive: open preprints, complete LaTeX sources, a
 
 ## Research releases
 
+### [009 · Quantum catalysts and the support-nerve criterion](https://github.com/information-composition/research/releases/tag/release-009)
+*9 December 2026 · Quantum information theory*
+
+For exact successful transformations between any finite classical statistical experiments, the possible patterns of shared helper support are identical for finite quantum and classical catalysts. Arbitrary zero probabilities in both physical tables, singular witnesses and unequal raw row masses are allowed; the helper is returned exactly and independently on success. This separate sequel to Release 007 preserves literal common-support intersections, but does not assert full support-preorder preservation, faithful replacement for arbitrary zeros or a helper-size bound.
+
+- [Paper (PDF)](release-009/support_nerve.pdf) | [LaTeX](release-009/support_nerve.tex) | [Verification and scope](release-009/verification/README.md) | [Exact replay](release-009/verification/replay.txt)
+- [DOI](https://doi.org/10.5281/zenodo.24997400) | [Release page](https://information-composition.com/releases/009/) | [Companion note](https://information-composition.com/notes/a-label-all-three-can-share/)
+
 ### [008 · All-cut Schmidt-rank stability](https://github.com/information-composition/research/releases/tag/release-008)
 *8 December 2026 · Quantum information theory*
 
@@ -82,6 +90,7 @@ Each paper includes the complete LaTeX source. Python verification scripts and L
 Build the papers using Tectonic or a suitable LaTeX distribution:
 
 ```sh
+tectonic release-009/support_nerve.tex
 tectonic release-007/positive_quantum_catalysis.tex
 tectonic release-006/conjecture630_sigma2.tex
 tectonic release-006/companion/point_cleaving_connected_sums.tex

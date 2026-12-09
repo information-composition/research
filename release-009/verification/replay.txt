@@ -1,0 +1,45 @@
+Python 3.12.6 SymPy 1.13.1
+
+verify_raw_face_coordinate.py
+LF-normalized SHA-256: 81250b1cabf132c3f7f0e173f9d5cf92bc701193c796ba326350926ff0b4386c
+PASS raw evaluation-coordinate necessity: identical values on physical points/axes, g1(d)=1 vs g2(d)=2; least dominance multiplier exactly L=2; explicit TNI product return.
+
+verify_sequel_second.py
+LF-normalized SHA-256: abdfc54cea8fe38cf6240f738d7764d7cea835346f6672d46babac7e0e41a387
+mate-exact/positive-donor cases, mixed old-slice traps (28, 7)
+success weights [Fraction(1, 6), Fraction(2, 19), Fraction(1, 21)] exact maximal quantum and classical faces [(0, 1, 3, 4), (0, 2, 3, 4), (1, 2, 3, 4)]
+PASS {'non-Helly raw quantum/classical': 531, 'proper-support telescope': 885, 'proper exposed transfer only': 18, 'selected-grade routing and real budget': 9547} (not a proof by enumeration)
+
+verify_general_implication_inherited_transfer.py
+LF-normalized SHA-256: e16a416d8561f70a7a77836373c79d50686e317c566df4e93c126cc345e18e30
+PASS 2795 exact assertions; actual 7D enlarged pair, original rank-one partially exposed canonical mate and unmatched debt, surjective nonorthogonal metric output congruence with true branch factorization/TNI and inherited exact transfer on noncoordinate exposure; noncommuting 3-relative ordered free-word annihilation to full invariant span.
+
+verify_raw_tni_nerve_completion.py
+LF-normalized SHA-256: e5c6ac3fd5feeaa3dc24e9a3a2331dbcc262fcc98ba860620d54e4616e0b3c3c
+PASS exact assertions 5211 actual singular noncommuting mixed TNI, normalized trash-return obstruction, unsupported surplus masks, raw scalar trash and disjoint maximal nerve faces
+
+verify_raw_tni_restricted_tight_gluing.py
+LF-normalized SHA-256: 1ef543fcc30c44b3a9f13df4642b3a052baeb69c3425bcd2d3d58d1c47aac2ba
+PASS exact assertions 4423 negative surplus-only deficits 32 nonzero virtual interaction examples 173 actual restricted union/grade scopes, raw Mobius and protected tight lower triple
+
+verify_general_implication_local_cutoff.py
+LF-normalized SHA-256: c3810f1cd4dc2bfd0a17e72252436e2b8686590501458ffccfa72c5c364d731f
+PASS 2277 exact assertions; actual six-row positive-real TP outer, retained-width-four selected TNI inner, matched/strict active height and charge grades, three nonzero augmented shifts, 8 new strict and 4 all-neutral full sectors, exact anchor convolution/cutoff, simultaneous virtual spectator-upset debts and real positive capacity reserve.
+
+verify_general_implication_tni_secondary.py
+LF-normalized SHA-256: e1af482344d8dde59909a8b6127486b4de1dc3851e0eb197a5f4f8d7f468f06e
+PASS 152045 exact assertions; actual five-row real graded TNI+TP underfill, transitive implication graph, long contiguous mate-exact strict TNI with canonical a,c,d mismatches and distinct transferred laws, 4 explicit positive shifted secondary factors, 218 final valid sectors, routes [116, 29, 87, 65, 37] (extra exact/strict/TP, main TP/TNI), arbitrary main flag split and exact eta-c-l focal completion budgets.
+
+verify_six_conditional_scope_top.py
+LF-normalized SHA-256: 8948e3d6af244b4d286471b8e1e618441baf393115f8e9db4d789d6bc5a1b1ef
+PASS 1162817 exact assertions; actual normalized six-row nonordinary 24D singular witness, two reversible CONDITIONAL proper triples but globally strict pairs, shared free mate and extra tight paired leaf, noncommuting oblique original charges, retained width4 joint path lift, exact direct metric PSD decomposition (absent-compatible terms included), explicit simultaneous compatible full top underfill.
+
+verify_finite_joint_path_grade_lift.py
+LF-normalized SHA-256: e907be91a78d7c0c62c553e5aebd696f259dfcd2dceb0655a5a044b30d64d0e8
+PASS 1108671 exact assertions; actual 24D all-loose, 8D common W and two noncommuting oblique reversible weak pair charge projections; 9 finite reachable path-shift space copies, 16 positive joint-grade labels, exact short underfill and simultaneous pair nonlinear debt payments.
+
+verify_graded_two_arrow_alignment.py
+LF-normalized SHA-256: e37eb39b6eb272a074b9353c717727431a5658267cf6c2f9b8fe27ab8d3d5f78
+PASS 2762 exact assertions; two simultaneous arrows a->b,c->b with actual old CP pair families, distinct transferred trace polynomials [1,1],[2,1], canonical mismatches in the SAME mate-tight sectors, one finite Newton support padding, zero/full/slack-subset grades, focal-upset budgets and passive stability.
+
+All ten finite regression suites passed.

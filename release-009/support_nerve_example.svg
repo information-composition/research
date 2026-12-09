@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 335" role="img" aria-labelledby="title desc">
+<title id="title">Every pair shares a label. The triple does not.</title>
+<desc id="desc">A table has columns Red, Blue, and Gold. A can see red and blue; B can see red and gold; C can see blue and gold. Each column has two filled marks and one dash. The three pairs AB, AC, and BC share a possible label but there is no label shared by all three.</desc>
+<rect width="640" height="335" rx="12" fill="#f8f6ee"/>
+<g font-family="Georgia,serif" fill="#1f3a3b"><text x="32" y="44" font-size="23">Every pair shares a label</text>
+<text x="32" y="286" font-size="20">The triple doesn't</text></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#415656">
+<text x="32" y="77">Which slips could you see?</text>
+<text x="32" y="315">No column has a mark in all three rows.</text>
+<text x="72" y="136">A</text><text x="72" y="182">B</text><text x="72" y="228">C</text>
+<g text-anchor="middle"><text x="235" y="93">Red</text><text x="370" y="93">Blue</text><text x="505" y="93">Gold</text></g></g>
+<g stroke="#c5cec4"><path d="M32 105H608M32 150H608M32 196H608M32 242H608"/></g>
+<g fill="#a5463a"><circle cx="235" cy="130" r="8"/><circle cx="235" cy="176" r="8"/></g>
+<g fill="#3d6e91"><circle cx="370" cy="130" r="8"/><circle cx="370" cy="222" r="8"/></g>
+<g fill="#8a6a12"><circle cx="505" cy="176" r="8"/><circle cx="505" cy="222" r="8"/></g>
+<g stroke="#727e79" stroke-width="2" stroke-linecap="round"><path d="M498 130h14M363 176h14M228 222h14"/></g>
+</svg>
