@@ -13,7 +13,8 @@ Both proofs reuse Release 010's own tools unchanged: the closed-class restrictio
 ### Scope
 
 - Universal statements rest on the written proofs. The verification scripts check the displayed algebraic fixtures exactly (rational / Gaussian-rational arithmetic); they do not test all classical helpers.
-- Not formalized in Lean, and not externally peer reviewed.
+- Theorem 1 is formalized in Lean 4 (Mathlib v4.28.0): `Release010.Ternary.ternary_qubit_unbounded` in [`formal/`](formal/README.md), no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only. The explicit tuning formula and Theorem 2 are covered by the exact verification scripts, not Lean.
+- Not externally peer reviewed.
 - The raw growth constant and the minimal faithful hypothesis count remain open, as in Release 010.
 
 See [`verification/README.md`](verification/README.md) to replay.
