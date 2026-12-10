@@ -1,0 +1,32 @@
+Python 3.12.3; SymPy 1.14.0
+
+=== verify_ternary_qubit.py ===
+Symbolic stationary equation, outcome pencil, full product identities and rank: OK
+Choi margins and trace preservation at the upper tuning endpoint: OK
+m=1: 9 hypotheses, 18 exact product returns, six Choi margins, 1 exact nine-node distance certificate
+m=2: 17 hypotheses, 34 exact product returns, six Choi margins, 3 exact nine-node distance certificates
+m=5: 41 hypotheses, 82 exact product returns, six Choi margins, 3 exact nine-node distance certificates
+
+=== verify_ternary_exact_cost.py ===
+ternary k=1: exact M=1
+ternary k=3: exact M=1
+ternary k=4: exact M=2
+ternary k=7: exact M=3
+ternary k=10: exact M=4
+ternary k=13: exact M=5
+ternary k=16: exact M=6
+
+=== verify_ternary_alt_construction.py ===
+PASS: exact symbolic stationarity and whole-product identities
+PASS: exact rational bounds and 24 Gaussian-rational Choi margin checks
+PASS: exact products at 34 tuned rational rows and six nine-node minor checks
+
+=== independent_check.py ===
+rank of 7 functions: 7
+delta 1/216 min Choi eig / delta^2 over 6 branches: 0.12496725695765003
+product return exact, rows positive, H>=I/4 at sample t: OK
+delta 1/5000 min Choi eig / delta^2 over 6 branches: 0.12496724094628298
+product return exact, rows positive, H>=I/4 at sample t: OK
+negative control (no B1) fails as expected
+
+ALL PASS
