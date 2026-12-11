@@ -19,7 +19,11 @@
 \newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
 \title{Three physical inputs suffice for an unbounded classical memory cost with a faithful qubit\\[2mm]
 \large An addendum to \emph{Exact memory size in catalytic statistical comparison}}
-\author{Dan Burke\thanks{Provisional byline for author review; confirm publication name, affiliations, acknowledgments, and AI disclosure before release.}}
+\author{Daniel Burke\\[1mm]
+\small ORCID: \href{https://orcid.org/0009-0004-9223-5655}{0009-0004-9223-5655}\\
+\small Correspondence: \href{mailto:dan@information-composition.com}{dan@information-composition.com}}
+\hypersetup{pdfauthor={Daniel Burke},
+ pdftitle={Three physical inputs suffice for an unbounded classical memory cost with a faithful qubit}}
 \date{Author-review draft --- 10 December 2026}
 
 \begin{document}
@@ -303,8 +307,10 @@ The pinned Lean 4/Mathlib v4.28.0 supplement defines the model over rational phy
 \end{center}
 states that for every integer $m\ge1$ there are rational positive normalized tables on $8m+1$ hypotheses, three inputs and two outputs, with a faithful qubit witness, no classical witness of any size at most $m$, and a classical witness of size $8m+1$. An independent lab rebuild of the pinned source verified all 14 submitted Lean modules byte-for-byte, completing 2459 build jobs; a separate trust-zero kernel recheck reported 48 axiom audits containing only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorryAx}. This is internal formal verification, not an external peer-review outcome. The state-floor lemma is also formalized. This formalization proves the existential tuning via positive separation and rational density; it does not prove the explicit cofactor constant, the stated quantitative Choi floor $\delta^2I_4/16$, Theorem \ref{thm:two}, or the complete original binary-input theorem. None of these distinctions is changed by successful replay of finite fixtures. The supplied replay entry points are \texttt{python -I -B run\_all.py} in the addendum's \texttt{verification/} subdirectory (with the listed requirements installed) and \texttt{lake build} in its \texttt{formal/} subdirectory using the pinned Lean toolchain.
 
-\paragraph{Attribution and release status (author-review placeholder).}
-The new constructions, exact-cost proof and accompanying formal and computational materials were submitted by Dan Burke in the cited pull request in response to the question explicitly stated by Erald Cala in Release 010. This draft is a mathematical exposition of those submitted results, prepared for the contributor's review. Confirm the contributor's preferred name and affiliations, authorship, contribution statements and disclosure of automated tools for the original work and subsequent drafting; obtain author approval and replace this paragraph before any deposit or publication. No external peer-review or exhaustive independent priority claim is made.
+\paragraph{Contributions, AI use and license.}
+Daniel Burke contributed the original proof and Lean formalization in submission \href{https://github.com/information-composition/research/pull/1}{PR \#1}, addressing the question explicitly stated by Erald Cala in Release 010. The author supplied the following declaration for the original contribution in the \href{https://github.com/information-composition/research/pull/2\#issuecomment-7595754580}{author-review discussion}: \textquotedblleft AI assistants were used to help draft and check the Lean formalization and edit the text. The author reviewed and takes responsibility for all results.\textquotedblright{} License: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+This revised manuscript is prepared for the author's review and retains the previously reviewed mathematical content. Approval of these final manuscript files and publication remain pending. No external peer-review or exhaustive independent priority claim is made.
 
 \begin{thebibliography}{9}
 \bibitem{cala010}
