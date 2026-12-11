@@ -1,5 +1,6 @@
 import CatalystSize.BinaryAgreement
 import CatalystSize.ClassicalTreeResponse
+import CatalystSize.FixedInstrument
 import CatalystSize.Normalized
 import CatalystSize.RawIntersection
 import CatalystSize.RawPhase

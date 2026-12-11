@@ -23,6 +23,20 @@ def TernaryQubitUnbounded : Prop :=
 
 The unconditional theorem `Release010.Ternary.ternary_qubit_unbounded : TernaryQubitUnbounded` proves the proposition defined in [Normalized.lean](CatalystSize/Normalized.lean) for [Addendum Theorem 1](../note.md). The construction's uniform state floor and explicit tuning are additional claims about its particular witness. The theorem's axiom audit reports `propext`, `Classical.choice`, and `Quot.sound`.
 
+## Fixed instrument extension
+
+`Release010.fixed_instrument_unbounded : FixedInstrumentUnbounded` quantifies
+one family of outcome maps with positive-semidefinite Choi branches and
+trace-preserving totals before every label budget $m \ge 1$. The same maps
+give a faithful qubit witness for the rational rows on `Fin (3 * m + 1)`,
+with no classical witness on any `Fin n` for $n \le m$ and a classical
+witness on `Fin (3 * m + 1)`.
+
+`Release010.FixedInstrument.rational_experiment` gives the stronger pointwise
+claim for every choice of $k$ distinct rational nodes above $1/4$. It
+includes the $I_2/4$ state floor, the inequality $k \le 3n$ for every
+classical witness on `Fin n`, and a witness on `Fin k`.
+
 ## Coverage
 
 | Source | Scope |
@@ -40,6 +54,12 @@ The unconditional theorem `Release010.Ternary.ternary_qubit_unbounded : TernaryQ
 | [StationaryTaylor.lean](CatalystSize/StationaryTaylor.lean) | `affine_product_derivative_bound` and `derivative_bound_of_positive_sum` prove the numerator and denominator estimates used in Release 010, Lemma 4.2. `quotient_derivative_bounds` proves the constants 2, 6, and 26. `common_quadratic_of_third_bound` proves the Taylor argument of Addendum Theorem 1, §4, with one quadratic in the two controls. |
 | [StationaryCofactors.lean](CatalystSize/StationaryCofactors.lean) | `stationary_diagonalCofactors` proves that the diagonal cofactors of the column Laplacian are nonzero and form a stationary vector on an irreducible block. `det_rootedColumn` and `emission_cofactor_expansion` give the directed-tree expansion of each cofactor times an output emission. |
 | [ClassicalTreeResponse.lean](CatalystSize/ClassicalTreeResponse.lean) | `class_polynomial_response` proves `ClassPolynomialResponse` by identifying the normalized cofactors with the returned law on the active class and grouping the emission terms into nonnegative word polynomials. `positive_quotient_quadratic` gives the uniform constant `(26/6)(198m)^3`. `ternary_qubit_unbounded` proves the addendum's arbitrary-budget claim unconditionally. |
+| [FixedInstrumentRows.lean](CatalystSize/FixedInstrumentRows.lean) | Strict positivity and normalization for the rational and real physical rows, and the explicit rational grid. |
+| [FixedInstrumentPolynomial.lean](CatalystSize/FixedInstrumentPolynomial.lean) | Cleared input weights, stationary cofactors of degree at most $3(b-1)$, and coordinate return polynomials of degree at most $3b$. |
+| [FixedInstrumentSpectral.lean](CatalystSize/FixedInstrumentSpectral.lean) | The signed matrix phase exclusion at absolute row sums at most one, and its sequence form. |
+| [FixedInstrumentEndpoint.lean](CatalystSize/FixedInstrumentEndpoint.lean) | The complex specialization and real endpoint comparison exclude a positive eigenvector family for the classical plus pencil. |
+| [FixedInstrumentClassical.lean](CatalystSize/FixedInstrumentClassical.lean) | Active closed-class restriction and polynomial interpolation give $k \le 3n$ for every classical witness on $n$ labels at $k$ distinct real nodes. |
+| [FixedInstrument.lean](CatalystSize/FixedInstrument.lean) | Six fixed Choi-PSD branches, trace-preserving totals, the state floor and both exact product equations, and the unconditional fixed-instrument theorem. |
 
 ## Remaining proof steps
 
