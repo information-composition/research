@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Mcl}{M(P,Q)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\title{A fixed qubit instrument with unbounded classical label cost\\[2mm]
+\large An addendum to \emph{Exact memory size in catalytic statistical comparison}}
+\author{Daniel Burke\\[1mm]
+\small ORCID: \href{https://orcid.org/0009-0004-9223-5655}{0009-0004-9223-5655}\\
+\small Correspondence: \href{mailto:dan@information-composition.com}{dan@information-composition.com}}
+\hypersetup{pdfauthor={Daniel Burke},
+ pdftitle={A fixed qubit instrument with unbounded classical label cost}}
+\date{11 December 2026}
+
+\begin{document}
+\pagestyle{myheadings}
+\markboth{D. Burke}{A fixed qubit instrument with unbounded classical label cost}
+\maketitle
+
+\begin{abstract}
+A single qubit instrument with three physical inputs and two outputs can realize normalized classical experiments for which the number of classical helper labels is unbounded. The instrument is chosen once; only the hypotheses and their faithful qubit states vary. For every selection of $k$ distinct real parameters in the construction, the minimum classical label count lies between $\lceil k/3\rceil$ and $k$; rational parameters give strictly positive rational tables. Both output branches return the helper in its original state, independent of the output. Together with the known binary-input upper bound, this makes three the sharp physical input threshold. We also give two tuned constructions: one has a strictly positive Choi margin on every physical branch; the other has minimum classical cost exactly $\lceil k/3\rceil$ on its specified rational family. The fixed-instrument lower bound uses a peripheral-eigenvalue obstruction; the tuned examples use a stationary-class approximation. No lower bound assumes deterministic or faithful classical helpers.
+\end{abstract}
+
+\section{Introduction and model}
+
+For a finite set of hypotheses $I$ and finite nonempty physical input and output alphabets $X,Y$, let $P=(p_i(x))$ and $Q=(q_i(y))$ be strictly positive real tables whose rows are probability laws. A quantum helper of dimension $d$ uses density matrices $H_i$ on $\C^d$ and a common family of completely positive (CP) maps $A_{y,x}$, with $\sum_y A_{y,x}$ trace preserving for each $x$. Exact product return requires the entire matrix equation
+\begin{equation}\label{eq:qr}
+ \sum_x p_i(x)A_{y,x}(H_i)=q_i(y)H_i
+ \qquad (i\in I,\ y\in Y).
+\end{equation}
+A faithful quantum helper has $H_i$ positive definite at every hypothesis. A qubit means $d=2$.
+
+A classical helper on $Z$ uses probability columns $R_i$ and nonnegative matrices $B_{y,x}$, with destination rows and origin columns, such that $\sum_yB_{y,x}$ is column stochastic for each $x$. Its exact equations are
+\begin{equation}\label{eq:cr}
+ \sum_xp_i(x)B_{y,x}R_i=q_i(y)R_i .
+\end{equation}
+Let $\Mcl$ be the minimum size of $Z$ over all classical helpers satisfying these equations with real parameters. We impose no support or faithfulness restriction and no relation between the competing instrument and the quantum one. The bound $\Mcl\le |I|$ follows by giving every hypothesis a deterministic label, returning that label and sampling its target law.
+
+For strictly positive normalized tables, the sharp binary-input bound from Cala \cite{cala010} is $\Mcl\le\lceil(d^2+1)/2\rceil$ for a $d$-dimensional quantum witness. For a qubit this is $3$. The same paper constructed unbounded unrestricted label cost on three physical inputs with a qutrit, and on twelve inputs with a qubit. It left open whether a qubit suffices with three inputs. We resolve that question and show that a single instrument suffices. Two different optimization problems will be kept separate: how few \emph{physical input letters} permit an unbounded separation, and how many \emph{classical helper labels} a particular table requires.
+
+\begin{theorem}[A fixed normalized instrument]\label{thm:fixed}
+There is one array of six qubit outcome maps with three physical inputs and two outputs, independent of $k$, and a family $(p_u,q_u,H_u)$ for every real $u>1/4$. All physical probabilities are strictly positive, both rows are normalized, and the maps return $q_u(y)H_u$ on each output, with $H_u\succeq I_2/4$. For any $k\ge1$ distinct such parameters the resulting tables satisfy
+\[
+  \lceil k/3\rceil\ \le\ \Mcl\ \le\ k.
+\]
+At rational parameters the tables are rational and the states have Gaussian-rational entries. In particular, for every $m\ge1$, the rational parameters $u_j=3/4+j/[2(k+1)]$ for $1\le j\le k=3m+1$ exclude every classical witness with at most $m$ labels.
+\end{theorem}
+
+Classical transition probabilities may be arbitrary real numbers. The result says neither that a fixed finite experiment requires infinitely many labels, nor that a single catalyst state works for all hypotheses. The minimum of three physical inputs follows by comparison with the binary result above (one input can be duplicated and then averaged).
+
+The next two results address what can be achieved by allowing the instrument to depend on the experiment.
+
+\begin{theorem}\label{thm:one}
+For each integer $m\ge1$, there are explicit strictly positive rational normalized tables with $k=8m+1$ hypotheses, $|X|=3$ and $|Y|=2$, admitting a faithful qubit witness with $H_i\succeq I_2/4$ such that
+\[
+ m<\Mcl\le k.
+\]
+The common instrument may depend on $m$ through a positive rational tuning parameter. Three is the smallest physical input alphabet allowing this unbounded unrestricted classical cost at dimension two.
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+For every integer $k\ge1$, there are explicit strictly positive rational normalized tables with $k$ hypotheses, three physical inputs and two outputs, admitting a faithful qubit witness with $H_i\succeq I_2/4$, for which
+\[
+ \Mcl=\left\lceil \frac{k}{3}\right\rceil .
+\]
+\end{theorem}
+
+The equality in Theorem~\ref{thm:two} describes its particular tuned family; it is not a growth law for arbitrary experiments. In Theorem~\ref{thm:fixed} the two-sided bounds hold for every choice of distinct parameters in its domain, without an equality assertion. Its instrument has a zero physical branch; Theorems~\ref{thm:one} and~\ref{thm:two} instead permit tuning and have a positive Choi margin at every physical branch. All three theorems concern exact product return, not an approximation-error guarantee.
+
+\section{A fixed instrument and its classical obstruction}
+
+\subsection{The two returns}
+Put $a=1/4$, $\zeta=(3+4i)/5$, $U=\diag(1,\zeta)$, and $\mathcal U(Z)=UZU^*$. Write $X_{\rm P}$ for the Pauli $X$ matrix, set $E=\sigma=(I_2+X_{\rm P}/2)/2$ and let $R_F(Z)=\tr(FZ)\sigma$. Define a single instrument by
+\[
+\begin{array}{c|ccc}
+ &x=0&x=1&x=2\\ \hline
+ +&a\mathcal U&R_E&0\\
+ -&(1-a)\id&R_{I_2-E}&\mathcal U .
+\end{array}
+\]
+The Choi matrix of $R_F$ is $F^{\mathsf T}\otimes\sigma$; the effects $E$ and $I_2-E$ have eigenvalues $1/4,3/4$. The other branches are scaled unitary channels or zero. The three sums are trace preserving: respectively a mixture of two channels, the preparation $R_{I_2}$, and $\mathcal U$. No map depends on the number or placement of hypotheses.
+
+For $u>a$, put $H_u=(u-a)(u\id-a\mathcal U)^{-1}\sigma$. The geometric series is a convex mixture of $\mathcal U^j(\sigma)$, proving $\tr H_u=1$ and $H_u\succeq I_2/4$. Define
+\[
+ f=\tr(EH_u),\quad v=(u-a)/f,\quad w=a(1/f-1),\quad \ell=1+v+w,
+\]
+\[
+ p_u=(1,v,w)/\ell,\qquad q_u=(u,1-a+wu/a)/\ell .
+\]
+We have $1/4\le f\le3/4$, hence $v,w>0$. The identity $v=(u-a)(1+w/a)$ normalizes the output; the ratios $v,w$ in the input recover $u=a+av/(a+w)$. For the plus branch, $a\mathcal U(H_u)+vf\sigma=uH_u$ by the resolvent. For the minus branch substitute $\mathcal U(H_u)=(u/a)H_u-(u-a)\sigma/a$; the $\sigma$ term cancels because $v(1-f)=w(u-a)/a$. After division by $\ell$ these are precisely \eqref{eq:qr} for both outcomes. The third physical input supplies this cancellation on the complementary branch; exact return only on the selected outcome, as in the raw binary construction of \cite{cala010}, would not suffice. Matrix inversion and the displayed formulas preserve $\Q(i)$ at rational $u$, with real-valued entries of $p_u,q_u$ rational. The stated rational grid even has $p_u(x)\ge1/69$ and $q_u(y)\ge3/23$: $2/3\le v\le4$, $1/12\le w\le3/4$, $\ell\le23/4$ on that grid.
+
+\subsection{One component can explain at most three rows per label}
+In any competing witness with $n\ge1$ labels let $B_x=B_{+,x}$. The plus equations imply
+\[
+ (B_0+v(u)B_1+w(u)B_2)R_u=uR_u.
+\]
+All three coefficients are positive on the real parameter interval, so the union of the positive-entry digraphs of the $B_x$ is fixed (edges run from origin to destination). Positivity of $R_u$ propagates along each outgoing edge. Its support is therefore a union of strongly connected components. Assign this row to a source component $C$ in the directed acyclic graph of the \emph{active} components. Incoming coordinates from outside the active set contribute zero, so the restricted block has a strictly positive eigenvector for $u$. Its spectral radius is $u$.
+
+To bound the number of rows assigned to $C$, abbreviate
+\[
+ D=(u-a\zeta)(u-a\bar\zeta),\quad P_0=(u-a)D,\quad
+ P_1=D/2+(u-a)(2u-6a/5)/16 .
+\]
+Diagonalizing $\mathcal U$ on the two off-diagonal matrix units gives
+$f=P_1/D$, $v=P_0/P_1$, and $w=a(D-P_1)/P_1$. At $u=a$ these rational functions give $(v,w)=(0,a)$, and at $u=a\zeta$ they give $(0,-a)$; $P_1$ does not vanish at either point. Write $b=|C|$ and restrict all three matrices to the indicated diagonal block. Every assigned node is a zero of
+\[
+ G_C(u)=\det\bigl(uP_1 I_b-P_1 B_{0,C}-P_0 B_{1,C}
+                       -a(D-P_1)B_{2,C}\bigr),
+ \qquad \deg G_C\le3b
+\]
+unless the polynomial is identically zero. We rule out that possibility for any component with an assigned node.
+
+If $G_C\equiv0$, $u$ remains an eigenvalue of $F_C(u)=B_{0,C}+v B_{1,C}+w B_{2,C}$ throughout $u>a$. At an assigned point it is the Perron root. For an irreducible block the Perron root is simple, so near a point of equality it and $u$ must be the unique eigenvalue in a small disc. The equality set is open and closed in the interval. A singleton has just one eigenvalue. Consequently $\rho(F_C(u))=u$ everywhere there. At the real endpoint continuity gives $\rho(B_{0,C}+aB_{2,C})=a$. At the complex endpoint $S=B_{0,C}-aB_{2,C}$ has eigenvalue $a\zeta$. The absolute-value matrix $|S|$ is bounded entrywise by $B_{0,C}+aB_{2,C}$, so $\rho(S)\le\rho(|S|)\le a$. Splitting $S=S^+-S^-$ into its nonnegative parts gives a nonnegative matrix
+\[
+ W=\begin{pmatrix}S^+&S^-\\S^-&S^+\end{pmatrix}
+ \ \sim\ \diag(|S|,S).
+\]
+Thus $a\zeta$ is a peripheral eigenvalue of $W$ of radius $a>0$. Every peripheral eigenvalue of a finite nonnegative matrix is its radius times a root of unity: for a reducible matrix apply the irreducible theorem to a diagonal block attaining that radius. But $\zeta+\zeta^{-1}=6/5$ is rational and not an integer, so $\zeta$ cannot be a root of unity. This contradiction proves that $G_C$ is nonzero.
+
+There are now at most $3b$ distinct assigned nodes per component. Summing over disjoint components gives $k\le3n$, without any restriction on the competing stochastic instrument or its supports. The identifying-label construction gives the upper bound and finishes Theorem~\ref{thm:fixed}. The spectral mechanism has antecedents in positive realizations of sequential processes \cite{flw}; here it excludes arbitrary finite-label competitors on prescribed normalized \emph{one-step} experiments with product return.
+
+\section{Tools for the tuned constructions}
+
+We first record the classical argument from \cite{cala010} in the form needed here. Write
+\[
+ p(t)=p_*+\delta v(t),\qquad p_*=(1/3,1/3,1/3),
+ \qquad v(t)=(32t+c(t),-32t+c(t),-2c(t)).
+\]
+The branch output probability will be $q(t,+)=1/2+\kappa\delta^2 h(t)$, where $c,h$ are rational functions of $t$ and $\kappa>0$ is fixed. Denote by
+\[
+ W_2=\operatorname{span}_{\R}\{1,t,c,t^2,tc,c^2\}
+\]
+the space of quadratic features of the two input directions.
+
+\begin{lemma}[Uniform stationary approximation]\label{lem:class}
+Suppose that each segment $p_*+u v(t_i)$, $0\le u\le\delta$, lies in the simplex with coordinates at least $1/6$, and $\|v(t_i)\|_\infty\le V$. For every classical helper on at most $m$ labels, each hypothesis can be assigned to a closed irreducible class of the common positive-input transition graph. On the nodes assigned to one class, the plus-output function differs from a single member of the evaluated space $W_2$ by at most
+\[
+ C_m\delta^3,\qquad C_m=\frac{26}{6}(6Vm)^3.
+\]
+If on every set of $r$ distinct sample nodes the vector of $h$-values has max-norm distance at least $1/L$ from the evaluated $W_2$, then $k>(r-1)m$ and $C_m\delta/\kappa<1/L$ rule out every such helper.
+\end{lemma}
+
+\begin{proof}
+Let $T_x=\sum_y B_{y,x}$. Summing \eqref{eq:cr} makes $R_i$ stationary for $T(p_i)=\sum_xp_i(x)T_x$. Positivity of $p_i$ makes the graph of $T(p_i)$ independent of $i$: it is the union of the graphs of the physical totals. A stationary probability column is supported on closed irreducible classes, and on each active class it is proportional to the unique stationary column there. No physical total, and hence no individual nonnegative outcome branch, can leave a closed class. Other closed classes cannot enter it, and transient vertices bear zero stationary mass. Restricting \eqref{eq:cr} to any active class and dividing by the positive mass there gives the same $q_i(y)$ on that class alone. Assign one active class to every hypothesis. There are at most $m$ classes.
+
+For a class of size $b\le m$, the directed matrix-tree formula gives stationary coordinates $U_z(p)/D_C(p)$, where $U_z$ sums products of $b-1$ transition entries along directed trees rooted at $z$, and $D_C=\sum_zU_z>0$ on the positive simplex. For $b=1$ the empty tree has weight one. The plus-output function is $g=N_C/D_C$, with
+\[
+ N_C(p)=\sum_zU_z(p)\sum_xp(x)e_{x,z},\qquad 0\le e_{x,z}\le1.
+\]
+Both numerator and denominator have nonnegative coefficients and degree at most $m$, and $0\le N_C\le D_C$ on the simplex.
+
+Along one of the stated segments every monomial differentiation chooses at most $m$ factors, each contributing at most $6V$ times its original value in absolute value. Thus any nonnegative-coefficient polynomial $F$ of degree at most $m$ has $|F^{(j)}|\le(6Vm)^jF$. Differentiating $gD_C=N_C$ gives the successive constants $1,2,6,26$ for the bounds on $|g^{(j)}|/(6Vm)^j$ for $0\le j\le3$. Taylor's theorem at the common center gives the asserted error. Its second-order polynomial is a quadratic in $t,c(t)$ because $v(t)$ is linear in those controls. On assigned nodes, subtracting $1/2$ and dividing that polynomial by $\kappa\delta^2$ gives a member of $W_2$ whose distance to $h$ is at most $C_m\delta/\kappa$. If $k>(r-1)m$, some class receives $r$ nodes, contradicting the distance hypothesis. This argument does not assume any positive lower bound on the competing transition entries or a faithful competing helper.
+\end{proof}
+
+We will use an elementary cofactor certificate for the separation hypothesis in this lemma. Let $\Phi$ be the evaluation matrix with the first six feature columns and last column $h$. Suppose on every set of $r$ nodes there is a nonzero $7$ by $7$ minor, whose rows can each be multiplied by positive factors bounded by $S$ to make them integral. If the first six columns have absolute entries at most $K$, this gives
+\begin{equation}\label{eq:cof}
+ \dist_\infty(h,W_2)\ge\frac{1}{S^7\,7\cdot6!\,K^6}.
+\end{equation}
+Indeed the cofactor vector of the last column, extended by zero outside the minor, annihilates the first six columns, has $\ell^1$ norm at most $7\cdot6!K^6$, and pairs with $h$ to give a determinant of magnitude at least $S^{-7}$.
+
+For quantum positivity, use Pauli matrices $S_0=I_2,S_1=X_{\rm P},S_2=Y_{\rm P},S_3=Z_{\rm P}$ and coordinates $H(v)=\sum_{j=0}^3v_jS_j/2$. Hermiticity-preserving coordinate maps are extended complex-linearly. The unnormalized Choi matrix is $\Ch(A)=\sum_{a,b}E_{ab}\otimes A(E_{ab})$. If $B$ is the Pauli-coordinate matrix of a map, then
+\begin{equation}\label{eq:paulicho}
+ \Ch(B)=\tfrac12\sum_{j,l}B_{jl}S_l^T\otimes S_j,
+ \qquad
+ \|\Ch(B)\|\le\tfrac12\sum_{j,l}|B_{jl}|.
+\end{equation}
+Write $|V\rangle=\sum_a e_a\otimes Ve_a$. The map $Z\mapsto VZ+ZV^*$ has Choi matrix $\ketbra VI+\ketbra IV$. We will repeatedly use the quadratic form estimate
+\begin{equation}\label{eq:young}
+ 2\delta|\langle I,\xi\rangle|\,|\langle V,\xi\rangle|
+ \le \tfrac18|\langle I,\xi\rangle|^2+
+ 8\delta^2\|V\|_F^2\|\xi\|^2 .
+\end{equation}
+In particular a sufficiently small cross term can be absorbed by a rank-one identity Choi term and a positive isotropic reset floor. This verifies CP separately for each physical input and each outcome.
+
+\section{A tuned instrument with positive Choi margin}
+
+\subsection{Stationary density and outcome pencil}
+
+Put $a=1/2$, $\sigma=(I_2+aS_1)/2$, and $K(Z)=-(i/2)[S_3,Z]$. On $(v_1,v_2)$, $K$ acts as $(-v_2,v_1)$, annihilating the other coordinates. For $0\le t\le1$ let
+\[
+ D=1+t^2,\quad n=(D,a,at,0)^T,\quad H_t=H(n/D),
+ \quad c(t)=\frac{t^4}{D},\qquad h(t)=\frac{t^3}{D}.
+\]
+The Bloch length is $a/\sqrt D\le1/2$, hence $H_t\succeq I_2/4$, and direct substitution gives $H_t-tK(H_t)=\sigma$.
+
+Consider the coordinate maps
+\[
+ B_0=
+ \begin{pmatrix}
+ 0&0&-(1+a^2)/a&0\\
+ 0&0&-2&0\\
+ -a&1&0&0\\
+ 0&0&0&0
+ \end{pmatrix},
+ \qquad
+ B_1=\id+aJ_1,\qquad J_1(Z)=(S_1Z+ZS_1)/2.
+\]
+In these coordinates $(B_0+tB_1)n=t^3(1,a,0,0)^T$ and $Kn=(0,-at,a,0)^T$. Consequently
+\begin{equation}\label{eq:pencil1}
+ (B_0+tB_1+c(t)K)(H_t)=h(t)H_t,
+\end{equation}
+because $hD=t^3$, $t^3-tc=h$, $c=th$.
+
+\subsection{Physical instrument and complete positivity}
+
+Set $\mu=1/64$, $\kappa=1/1024$, and choose rational $0<\delta\le1/216$. For the three inputs set
+\[
+ s=(\mu,-\mu,0),\qquad e=(1/6,1/6,-1/3),
+ \qquad
+ p_t=(1/3,1/3,1/3)+\delta v(t).
+\]
+Since $0\le c(t)\le1$, one has $\|v(t)\|_\infty\le33$ and each coordinate along the segment from $p_*$ to $p_t$ is at least $1/6$. Moreover $p_t\cdot s=\delta t$, $p_t\cdot e=\delta c(t)$ and $p_t$ has sum one. Define $R(Z)=\sigma\tr Z$ and for $b=\pm1$
+\begin{equation}\label{eq:instr1}
+ \begin{split}
+ T_x&=(1-\delta^2)\id+\delta^2R+\delta s_xK,\\
+ A_{b,x}&=T_x/2+b\kappa\delta^2B_0+
+              b\kappa\delta(s_xB_1+e_xK).
+ \end{split}
+\end{equation}
+The sum of branches is trace preserving. The averaged total fixes $H_t$ by its stationary identity. By \eqref{eq:pencil1}, the averaged branches return precisely
+\[
+ \sum_xp_t(x)A_{b,x}(H_t)
+   =q_t(b)H_t,\qquad q_t(b)=1/2+b\kappa\delta^2 h(t).
+\]
+Both physical laws are strictly positive and normalized. For rational $\delta,t$ their entries, and the matrix data, are rational or Gaussian rational.
+
+It remains to check each physical branch is CP. The identity and reset part of its Choi matrix is bounded below by
+\[
+ \tfrac{1-\delta^2}{2}\ketbra II +\tfrac{\delta^2}{8} I_4 .
+\]
+The maps $K,B_1$ have the form $VZ+ZV^*$ with $V_K=-iS_3/2$ and $V_1=(I_2+aS_1)/2$. Their squared Frobenius norms are $1/2$ and $5/8$. The order-$\delta$ term in the Choi matrix is thus
+\[
+ \delta(\ketbra WI+\ketbra IW),
+ \quad W=(s_x/2+b\kappa e_x)V_K+b\kappa s_xV_1 ,
+ \qquad \|W\|_F<1/64.
+\]
+Equation \eqref{eq:paulicho} gives $\|\Ch(B_0)\|\le3$. The identity term absorbs the first term of \eqref{eq:young}; the cost to the isotropic floor is at most
+\[
+ \delta^2(8/64^2+3\kappa)=5\delta^2/1024<\delta^2/16 .
+\]
+Therefore $\Ch(A_{b,x})\succeq\delta^2I_4/16$ at all six branches. In particular their sums are channels and \eqref{eq:qr} holds for a faithful qubit.
+
+\subsection{Distance from quadratic features and explicit tuning}
+
+The seven functions $1,t,c,t^2,tc,c^2,h$ are independent over $\R$. In an identity $h=A+Bt+Ct^2+(E+Ft)c+Gc^2$, the double poles at $t=\pm i$ force $G=0$. The simple residue ratios there are $1/t=-t$, forcing $E=0,F=-1$. This would give a quadratic $h+tc=t^3$, a contradiction. The zero-combination argument likewise first forces $G=E=F=0$, then $A=B=C=0$. Multiplication by $D^2$ turns all seven functions into integer polynomials of degree at most eight. Independence then implies full column rank on any nine distinct real nodes.
+
+For $m\ge1$ take $k=8m+1$, $N=k+1$ and $t_i=i/N$ for $1\le i\le k$. On any nine-node subset, choose a nonzero seven-row minor. Multiplying each of its rows by $N^8D(t_i)^2$ gives integer entries, and the multipliers are at most $4N^8$. Each of the six feature columns is bounded by one. Applying \eqref{eq:cof} gives distance at least $1/L$, with
+\[
+ L=(4N^8)^7\,7\cdot6!,\qquad C_m=\frac{26}{6}(198m)^3 .
+\]
+Use the explicit positive rational tuning
+\[
+ \delta=\min\left\{1/216,\frac{\kappa}{2C_mL}\right\}.
+\]
+Lemma \ref{lem:class} shows that no classical helper with at most $m$ labels exists. The identifying-label bound gives $\Mcl\le k$.
+
+This proves the separation in Theorem \ref{thm:one}. The binary-input bound in \cite{cala010} is at most three classical labels for a qubit. The one-input case reduces to two identical input copies with probabilities $1/2$, and the resulting classical converters can be averaged back to one input. Thus three physical inputs are minimal for the unbounded normalized phenomenon.
+
+\section{A second family with exact label cost}
+
+\subsection{A second qubit pencil}
+
+Use $\mu=1/64$, $\kappa=1/4096$ and $0<\delta\le1/240$. In Pauli notation put
+\[
+ \begin{gathered}
+ D=1+t^2,\quad H_t=\tfrac12\big(I_2+(tY_{\rm P}+Z_{\rm P})/(2D)\big),\\
+ c(t)=-4D+t/D,\qquad h(t)=t^2/D,\qquad 0\le t\le1.
+ \end{gathered}
+\]
+Let $\sigma=(I_2+Z_{\rm P}/2)/2$, $\mathcal L(B)=i[X_{\rm P}/2,B]$, $J(B)=(Z_{\rm P}B+BZ_{\rm P})/2$. Since $\mathcal L$ maps the $Y_{\rm P},Z_{\rm P}$ pair $(y,z)$ to $(z,-y)$, one has $H_t-t\mathcal L(H_t)=\sigma$. The Bloch length is $1/(2\sqrt D)$ and $H_t\succeq I_2/4$.
+
+Take the physical laws as before, $p_t=p_*+\delta v(t)$ with the new $c$. The direction has infinity norm at most $40$ because $-8\le c(t)\le0$, so all segment coordinates are at least $1/6$. Define
+\[
+ B_0=\begin{pmatrix}1&0&-2&-2\\0&0&0&0\\-2&0&1&0\\0&0&0&0\end{pmatrix}.
+\]
+In the scaled coordinate column $(D,0,t/2,1/2)^T$, applying $B_0+2tJ-c(t)\mathcal L$ gives the column with coordinates
+\[
+ (D-1,\ 0,\ -2D+t/2-c/2,\ 2tD+ct/2)^T
+  =(t^2,\ 0,\ t^3/(2D),\ t^2/(2D))^T .
+\]
+This is exactly the whole-state pencil $(B_0+2tJ-c\mathcal L)(H_t)=h(t)H_t$.
+
+Use
+\[
+ T_x=(1-\delta^2)\id+\delta^2\sigma\tr+\delta s_x\mathcal L,\qquad
+ A_{b,x}=T_x/2+b\kappa[\delta^2B_0+
+                           \delta(2s_xJ-e_x\mathcal L)] .
+\]
+The totals are TP. Here $V=iX_{\rm P}/2$ realizes $\mathcal L$, and $Z_{\rm P}/2$ realizes $J$ in the Choi cross-term formula. At each physical branch the order-$\delta$ term is $\delta(\ketbra WI+\ketbra IW)$ with
+\[
+ W=(s_x/2-b\kappa e_x)V+b\,2\kappa s_xZ_{\rm P}/2.
+\]
+The norms give $\|W\|_F\le1/128+\kappa/3+2\kappa/64<1/64$ and $\|\Ch(B_0)\|\le4$. The identity and reset parts have the same lower bound as in the first construction. By \eqref{eq:young}, the total isotropic loss is bounded by $\delta^2(8/64^2+4\kappa)<\delta^2/16$. Thus every branch has Choi floor $\delta^2I_4/16$.
+
+The averaged total is stationary and the exact branch return is $q_t(b)H_t$ with $q_t(b)=1/2+b\kappa\delta^2 h(t)$. Both rows are strictly positive and normalized; all physical and matrix entries have the same rationality as before. The six quadratic features and $h$ are independent: the double poles force the coefficient of $c^2$ to vanish, and the simple residue ratios of $h$ and $c$ at $\pm i$ equal $t$, forcing the linear multiplier of $c$ to be $t$. The identity $h-tc=4tD$ then contradicts quadratic degree. For zero combinations the pole coefficients must all vanish and the remaining quadratic is zero.
+
+\subsection{A sharper interpolation obstruction on a short interval}
+
+We now show that on $0<t\le1/100$ any seven distinct nodes certify this nonquadratic signal. Clearing by $D^2$ yields polynomials $P(t)=\sum_{j=0}^8a_jt^j$ satisfying
+\[
+ L_o(P)=-a_1+a_3-a_5+a_7=0,\qquad
+ L_e(P)=16(a_0-a_2+a_4-a_6)+17a_8=0.
+\]
+These identities follow by coefficient comparison on the seven functions. Suppose $P$ vanishes at seven distinct nodes $r_1,\ldots,r_7$ of the short interval. Then $P=(At+B)F$ with $F(t)=\prod_j(t-r_j)$. If $e_j$ denotes the $j$th elementary symmetric function of the nodes, then
+\[
+ L_o(F)=1-e_2+e_4-e_6>0,\qquad
+ L_o(tF)=-e_1+e_3-e_5+e_7<0.
+\]
+The first inequality follows from $e_j\le\binom7j 100^{-j}$. For the second, $je_j\le\binom6{j-1}100^{1-j}e_1$ implies $e_3+e_7<e_1$. Moreover $L_e(F)=-16L_o(tF)>0$ and $L_e(tF)=16L_o(F)+1>0$. The equation $L_o(P)=0$ forces $A,B$ to have the same strict sign unless both vanish. The equation $L_e(P)=0$ then forces both to vanish. Independence of the functions proves full rank on every seven-node subset.
+
+Similarly the four functions $1,t,c,h$, cleared by $D$, give polynomials of degree at most four satisfying $4a_1-4a_3+a_4=0$. A nonzero such polynomial vanishing at four nodes would be a multiple of their monic product, for which $4a_1-4a_3+a_4=1+4(e_1-e_3)>0$ by the same estimate. Thus every four-node subset excludes an affine fit of $h$ in $t,c$.
+
+\subsection{The exact lower and upper bounds}
+
+Take any integer $k\ge1$ and the rational nodes
+\[
+ t_i=\frac{i}{100(k+1)},\quad 1\le i\le k,\quad N=100(k+1).
+\]
+Multiplying each minor row by $N^8D(t_i)^2\le4N^8$ gives integers. The six feature columns are bounded by $64$ in absolute value. Set
+\[
+ L_N=(4N^8)^7\,7\cdot6!\,64^6,\qquad
+ C_k=\frac{26}{6}(240k)^3,\qquad
+ \delta_0=\min\{1/240,\kappa/(2C_k L_N)\}.
+\]
+For any $0<\delta\le\delta_0$, Lemma \ref{lem:class} and \eqref{eq:cof} imply that any closed class of a helper with at most $k$ labels covers at most six nodes. A singleton class has an affine stationary output in the physical laws, so the four-node affine obstruction implies that it covers at most three. Every minimum helper has at most $k$ labels by identifying tags. In that helper a class of size $b$ covers at most $3b$ nodes (for $b\ge2$, use the six-node bound). Summing over the assigned classes gives $k\le3\Mcl$.
+
+Conversely partition the nodes into groups of three and, if necessary, a remaining group of one or two. The function $c$ is strictly concave on this interval:
+\[
+ c''=-8+2t(t^2-3)/D^3<0.
+\]
+The rows $(1,t,c(t))$ have full row rank on each group, so fit $h=A+Bt+Cc$ separately on every group using rational coefficients. Give every group its own deterministic label and return that label with plus-output probability at input $x$
+\[
+ \frac12+\kappa(\delta^2 A+\delta B s_x+\delta C e_x).
+\]
+These probabilities average to exactly $1/2+\kappa\delta^2h(t_i)$ on the group's hypotheses. Choose
+\[
+ M_0=\max_{\rm groups}(|A|+|B|+|C|),\qquad
+ \delta=\min\{\delta_0,\,1/[4\kappa(1+M_0)]\}.
+\]
+As $\delta\le1$ and $|s_x|,|e_x|\le1$, all probabilities lie strictly between zero and one. Their complementary outputs give a column-stochastic instrument with exact product return. This construction uses $\lceil k/3\rceil$ labels. The lower bound remains valid, proving Theorem \ref{thm:two}.
+
+\section{Scope and proof artifacts}
+
+The reduction of the physical input threshold from twelve to three at qubit dimension uses two independent input controls in a new outcome pencil, not the direct restriction of the qutrit construction. In the latter there are two distinct conjugate frequency pairs; retaining one pair alone in its published formula makes its output a quadratic in the two controls. The trace-changing term $tB_1$ in \eqref{eq:pencil1} instead gives the cubic identity $h+tc=t^3$. This produces a nonquadratic signal of order $\delta^2$ despite the uniform third-order classical estimates.
+
+The exact minimum in Theorem \ref{thm:two} is specific to its constructed family. The present arguments do not settle the optimal raw growth constant in \cite{cala010} or the minimum faithful hypothesis count. Theorem~\ref{thm:fixed} uses a different instrument and does not settle what happens upon fixing the tuning parameter in \eqref{eq:instr1}. Small $\delta$ is a parameter of exact comparisons, not permission for error in the product returned on either branch.
+
+\paragraph{Proof artifacts and verification scope.}
+The source of the tuned constructions is \href{https://github.com/information-composition/research/pull/1}{GitHub PR \#1}, pinned to revision \href{https://github.com/information-composition/research/commit/552092606edfbb95ae53ab6c94c6f786c8f3ce8d}{\texttt{552092606edf}}; their proofs are drawn from its \texttt{note.md} and \texttt{alt\_construction.md}. The supplied finite Python/SymPy and rational arithmetic checks reproduce the displayed pencils, full product identities, physical-branch Choi tests, interpolation minors, and particular exact-cost fixtures. They are complements to, not replacements for, the arbitrary-budget and arbitrary-competitor proofs above.
+
+The pinned tuned-construction Lean 4/Mathlib v4.28.0 supplement defines the model over rational physical tables cast to reals, complex matrix maps with positive-semidefinite Choi matrices and trace-preserving totals, and arbitrary real classical probability columns and nonnegative column-stochastic instruments. Its theorem
+\begin{center}
+ \texttt{Release010.Ternary.ternary\_qubit\_unbounded}
+\end{center}
+states that for every integer $m\ge1$ there are rational positive normalized tables on $8m+1$ hypotheses, three inputs and two outputs, with a faithful qubit witness, no classical witness of any size at most $m$, and a classical witness of size $8m+1$. An independent lab rebuild of the pinned source verified all 14 submitted Lean modules byte-for-byte, completing 2459 build jobs; a separate trust-zero kernel recheck reported 48 axiom audits containing only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorryAx}. This is internal formal verification, not an external peer-review outcome. The state-floor lemma is also formalized. This formalization proves the existential tuning via positive separation and rational density; it does not prove the explicit cofactor constant, the stated quantitative Choi floor $\delta^2I_4/16$, Theorem \ref{thm:two}, or the complete original binary-input theorem. None of these distinctions is changed by successful replay of finite fixtures. The supplied replay entry points are \texttt{python -I -B run\_all.py} in the addendum's \texttt{verification/} subdirectory (with the listed requirements installed) and \texttt{lake build} in its \texttt{formal/} subdirectory using the pinned Lean toolchain.
+
+\paragraph{Fixed-instrument artifacts.}
+The source of Theorem~\ref{thm:fixed} is Burke's \href{https://github.com/information-composition/research/pull/3}{PR \#3}, revision \href{https://github.com/information-composition/research/commit/592db4629b9baa10cad056da2b0cebcc6677a3dc}{\texttt{592db4629b9b}}. Under the namespace \texttt{Release010.FixedInstrument}, the theorem \texttt{rational\_experiment} treats every finite injective family of rational nodes above $1/4$; it gives the same maps, the state floor, the lower bound on arbitrary classical witnesses and the $k$-label upper witness. The theorem \texttt{fixed\_instrument\_unbounded} in \texttt{Release010} explicitly places the instrument before the budget quantifier. The proof in Lean uses stationary cofactors of total-transition classes rather than the continuous Perron-root argument above. Separate formal lemmas cover faithful quantum returns at real nodes (\texttt{quantumWitness}) and the unrestricted lower bound at distinct real nodes (\texttt{classical\_nodes\_le}); the packaged rational experiment additionally supplies rational physical tables. The Gaussian-rational matrix entries and the explicit grid-probability constants are consequences of the displayed formulas rather than independent statements of the headline Lean theorem. The accompanying exact arithmetic checks verify the physical formulas; finite tests do not establish the unrestricted lower bound.
+
+An independent network-disabled replay of PR \#3 with Lean 4.28.0 and its pinned Mathlib rebuilt all 20 project modules (4,024 lines; 2,675 jobs). All 55 axiom reports used only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Separate \texttt{--trust=0} theorem checks placed the six maps before the budget, checked the rational-node floor and label bounds, and tested the real-node lower bound. This verifies the formal statements, not line-by-line identity of the manuscript's and Lean's classical arguments.
+
+\paragraph{Contributions, editorial assistance and status.}
+Daniel Burke is the sole author and contributed the original proofs and Lean formalizations submitted in PRs \#1 and \#3. Erald Cala posed the ternary-input question and established the parent results in Release 010. The author approved the combined manuscript and supplied this disclosure in the \href{https://github.com/information-composition/research/pull/2\#issuecomment-7642545531}{author-review discussion}: \textquotedblleft AI assistants were used to develop and check the proofs, write and check the Lean formalizations, and edit the text. The author reviewed and takes responsibility for all results.\textquotedblright{} The full expanded text is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Internal review is not external peer review or a determination of priority.
+
+\begin{thebibliography}{9}
+\bibitem{cala010}
+E. Cala, \emph{Exact memory size in catalytic statistical comparison: sharp physical-alphabet thresholds}, Information Composition, Release 010, version 1.0 (2026). \href{https://doi.org/10.5281/zenodo.25009634}{doi:10.5281/zenodo.25009634}. Relevant sections: Model and statements, Classical tools for normalized return, Normalized binary-input rigidity, and What is and is not separated.
+\bibitem{flw}
+M. Fanizza, J. Lumbreras and A. Winter, \emph{Quantum theory in finite dimension cannot explain every general process with finite memory}, Communications in Mathematical Physics \textbf{405}, 50 (2024). \href{https://doi.org/10.1007/s00220-023-04913-4}{doi:10.1007/s00220-023-04913-4}.
+\end{thebibliography}
+
+\appendix
+\section{An alternative ternary pencil supplied with the contribution}
+
+The contribution also provides a third construction of Theorem \ref{thm:one}, with anisotropic stationary drift and three poles in the second input feature. We record its algebraic data and estimates so that the alternative is independently reproducible.
+
+Put $\beta=20/101$, $s_0=99/101$ and $F(t)=1+\frac65 t+t^2$ for $1\le t\le2$. Then $\beta^2+s_0^2=1$. Set
+\[
+ \Lambda(v)=(v_0-\beta v_1,v_1-\beta v_0,s_0v_2,s_0v_3),
+ \quad n'(t)=(F(t),\beta t(t+3/5),4\beta t/5,0)^T,
+ \quad n=\Lambda n'.
+\]
+The state is $H_t=H(n/n_0)$, with $n_0=1+\tfrac35(2-\beta^2)t+s_0^2t^2>0$. Its Bloch numerator is $(-\beta(1+3t/5),4\beta s_0t/5,0)$. To see faithfulness, before applying $\Lambda$ the squared trace minus the squared spatial length is $F(t)(F(t)-\beta^2t^2)>0$. The transformation multiplies this quantity by $s_0^2$.
+
+Let $R_0$ send $(v_1,v_2)$ to $(-v_2,v_1)$ and $S$ interchange these coordinates, extending both by zero along the third spatial coordinate. Define
+\[
+ \begin{gathered}
+ a=\frac4{5s_0},\quad g=\frac{3(1+s_0^{-2})}{10},\quad
+ d_0=\frac{3(s_0^{-2}-1)}{10},\\
+ A=aI_3+gR_0+d_0S,\quad w=a(-\beta,-3\beta/(4s_0),0)^T .
+ \end{gathered}
+\]
+The Bloch vector $r(t)$ satisfies $(A+tR_0)r(t)=w$ by direct multiplication by its denominator. For coordinate maps put
+\[
+ \mathcal K(v_0,v)=(0,-R_0v),\qquad
+ \mathcal G(v_0,v)=(0,v_0w-Av),\qquad
+ \mathcal E(v_0,v)=(0,-d_0Sv).
+\]
+Writing $\sigma$ for the density with Bloch vector $w/a$, we have $\sigma\succeq I_2/4$ since $\|w/a\|\le\beta(1+3/(4s_0))<1/2$; also
+\[
+ \mathcal G=a(\sigma\tr-\id)+g\mathcal K+\mathcal E,\qquad
+ (\mathcal G+t\mathcal K)(H_t)=0 .
+\]
+Use
+\[
+ c(t)=\frac1{tF(t)},\quad h(t)=\frac{7/20-3t/4}{F(t)},\quad
+ N(t)=\tfrac7{20}t-\tfrac34t^2.
+\]
+Let $J'$ act by $R_0$ on spatial coordinates with zero trace component, and let $B'$ have last row and column zero and upper-left block
+\[
+ \begin{pmatrix}
+ 7/20&-707/400&-303/50\\
+ 16/101&-4/5&-123/80\\
+ -12/101&3/5&9/20
+ \end{pmatrix}.
+\]
+The identity
+\[
+ B'n'(t)=(7/20-3t/4,\ (16-15t)/101,\ -12/101,\ 0)^T
+       =\frac{N(t)n'(t)-J'n'(t)}{tF(t)}
+\]
+gives $(B+cJ)(H_t)=h(t)H_t$ for $B=\Lambda B'\Lambda^{-1}$, $J=\Lambda J'\Lambda^{-1}$. Their physical coordinate matrices are
+\[
+ B=\begin{pmatrix}
+ 0&-65007/40400&-6459/1100&0\\
+ 0&-9/20&-303/880&0\\
+ 0&297/505&9/20&0\\
+ 0&0&0&0
+ \end{pmatrix},\quad
+ J=\begin{pmatrix}
+ 0&0&\beta/s_0&0\\
+ 0&0&-1/s_0&0\\
+ \beta/s_0&1/s_0&0&0\\
+ 0&0&0&0
+ \end{pmatrix}.
+\]
+
+Take $\mu=1/64,\kappa=1/4096$, $0<\delta\le1/390$ and physical laws as above: $p_t=p_*+\delta v(t)$, $q_t(b)=1/2+b\kappa\delta^2 h(t)$. All probabilities are strictly positive and normalized; input segment coordinates are at least $1/6$ because $0<c(t)<1$ and $\|v(t)\|_\infty\le65$, while $|h(t)|<2$. Use $s=(\mu,-\mu,0)$, $e=(1/6,1/6,-1/3)$ and
+\[
+ T_x=\id+\delta^2\mathcal G+\delta s_x\mathcal K,\qquad
+ A_{b,x}=T_x/2+b\kappa\delta^2B+b\kappa\delta e_xJ .
+\]
+Trace preservation and the whole-product return follow from the two pencil identities and the averages of $s_x,e_x$.
+
+For CP use the cross-term realizers $V_K=iZ_{\rm P}/2$ and $V_J=(\beta Y_{\rm P}-iZ_{\rm P})/(2s_0)$. They have Frobenius norms at most one. The identity and reset terms contribute $(1-a\delta^2)\ketbra II/2+a\delta^2(I_2\otimes\sigma)/2$, with rank-one coefficient above $1/8$ and floor at least $\delta^2I_4/10$. The cross term uses
+\[
+ V=(s_x/2+\delta g/2)V_K+b\kappa e_xV_J,\qquad
+ \|V\|_F\le1/128+1/780+1/12288<1/64 .
+\]
+The other Choi norms satisfy $\|\Ch(\mathcal E)\|\le d_0<1/12$ and $\|\Ch(B)\|\le129339/27775<5$. After \eqref{eq:young} the total isotropic cost is at most $\delta^2(1/512+1/24+5/4096)<\delta^2/20$, proving every actual branch Choi matrix is bounded below by $\delta^2 I_4/20$.
+
+Here $c$ has three simple poles, at zero and at $z_\pm=(-3\pm4i)/5$. A quadratic feature representation of $h$ first has zero coefficient of $c^2$ by the double-pole test. At the two nonzero poles the residue ratios $h/c=N(t)$ equal $(5t+3)/4$, since $N=(5t+3)/4-3F/4$. Thus the linear multiplier of $c$ would have to be $(5t+3)/4$, but $h$ is regular at zero while this multiplier does not vanish there. This contradiction, and the corresponding zero-combination argument, prove independence of the seven functions.
+
+With $D_1=5tF(t)$, multiplication by $4D_1^2$ turns these functions into integer polynomials of degree at most eight. Any nine distinct nodes therefore suffice. For $k=8m+1$, take $N_1=k+1$ and $t_i=1+i/N_1$. Each minor row can be multiplied by $4D_1(t_i)^2N_1^8\le22000N_1^8$ to obtain integers. The six feature columns are bounded by four. The preceding cofactor and classical arguments apply with
+\[
+ L_*=(22000N_1^8)^7\,7\cdot6!\,4^6,\qquad
+ C_m=\tfrac{26}{6}(390m)^3,\qquad
+ \delta=\min\{1/390,\kappa/(2C_mL_*)\}.
+\]
+This gives the claimed unbounded unrestricted label count with a faithful qubit. Generic rational nodes also permit $6m+1$ hypotheses, because independence of seven rational functions implies a nonzero product of seven-node determinants over all subsets; rational tuples suffice by density, and a finite minimum positive separation replaces the uniform grid bound. This appendix is an alternative to the first construction, not a different threshold theorem.
+
+\end{document}
