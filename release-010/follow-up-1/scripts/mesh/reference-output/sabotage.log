@@ -1,0 +1,11 @@
+S0 honest mesh, eps=1e-6: {"labels": 21, "continuum": {}, "finite": {}}
+S1 built at eps(1+1e-3), real checker: {"labels": 21, "continuum": {"continuum |err| > eps on a cell": 20}, "finite": {"per-row TV > eps": 20}}
+S1 same, BROKEN checker (accepts TV<=eps(1+1e-3)): {"continuum": {}, "finite": {}}
+S1b built at eps(1+1e-12), real checker: {"continuum": {"continuum |err| > eps on a cell": 1}, "finite": {}}
+S2 honest finite witness: {}
+S3 minus branch of label 0 jumps to label 1 (return broken): {"product_return": 2}
+S4 one entry +1e-30 (not column stochastic): {"column_stochastic": 1, "product_return": 2}
+S5 row 0 state mixed over two labels with different betas: {"product_return": 2}
+S6a D2-SCALED m=16 two clusters, honest mesh: {"labels": 2, "check": {}}
+S6b same rows, one label for both clusters: {"per-row TV > eps": 6}
+SABOTAGE CONTROL OK: every sabotage rejected, every honest run accepted

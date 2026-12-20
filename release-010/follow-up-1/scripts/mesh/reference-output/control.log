@@ -1,0 +1,16 @@
+# PR #3 fixed instrument, family u in [3/4,5/4]
+rows positive on interval (exact Sturm): {'S>0': True, 'N0>0': True, 'N1>0': True, 'N2>0': True, 'Nq>0': True, 'S-Nq>0': True}
+cross-check of the rational rows against the resolvent definition at 9 nodes, mismatches: 0
+{"mode": "first", "eps": "1e-5", "labels": 7, "continuum_cert_failures": {}, "finite_rows": 1013, "witness_failures": {}, "orders": {"1": 7}, "secs": 0.2}
+{"mode": "first", "eps": "1e-6", "labels": 21, "continuum_cert_failures": {}, "finite_rows": 1041, "witness_failures": {}, "orders": {"1": 21}, "secs": 0.5}
+{"mode": "first", "eps": "1e-7", "labels": 65, "continuum_cert_failures": {}, "finite_rows": 1130, "witness_failures": {}, "orders": {"1": 65}, "secs": 1.5}
+{"mode": "first", "eps": "1e-8", "labels": 205, "continuum_cert_failures": {}, "finite_rows": 1410, "witness_failures": {}, "orders": {"1": 205}, "secs": 4.7}
+{"mode": "first", "eps": "1e-9", "labels": 648, "continuum_cert_failures": {}, "finite_rows": 2296, "witness_failures": {}, "orders": {"1": 648}, "secs": 15.6}
+{"mode": "first", "eps": "1e-10", "labels": 2048, "continuum_cert_failures": {}, "finite_rows": 5096, "witness_failures": {}, "orders": {"1": 2048}, "secs": 52.2}
+{"mode": "first", "eps": "1e-11", "labels": 6477, "continuum_cert_failures": {}, "finite_rows": 13953, "witness_failures": {}, "orders": {"1": 6477}, "secs": 185.6}
+{"mode": "zeroth", "eps": "1e-3", "labels": 38, "continuum_cert_failures": {}, "finite_rows": 1075, "witness_failures": {}, "orders": {"0": 38}, "secs": 0.7}
+{"mode": "zeroth", "eps": "1e-4", "labels": 371, "continuum_cert_failures": {}, "finite_rows": 1741, "witness_failures": {}, "orders": {"0": 371}, "secs": 6.0}
+{"mode": "zeroth", "eps": "1e-5", "labels": 3701, "continuum_cert_failures": {}, "finite_rows": 8402, "witness_failures": {}, "orders": {"0": 3701}, "secs": 70.4}
+fit first: labels ~ 0.02128 * eps^-0.4983 over 6 points (labels>=20)
+fit zeroth: labels ~ 0.03939 * eps^-0.9943 over 3 points (labels>=20)
+ALL EXACT CHECKS PASSED
