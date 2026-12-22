@@ -85,6 +85,8 @@ excluded by the Lean bound, not by this test.
 - [proof/D2-lower-bound.md](proof/D2-lower-bound.md): model, general reductions (§1–2) and the full D2 proof (§3).
   Its arithmetic certificates are in `proof/verification/`.
 - [proof/corollary.md](proof/corollary.md): derivation of the explicit ε-form.
+- [pr3-cube-root.md](pr3-cube-root.md): an ε^(-1/3) upper bound for the fixed PR #3 instrument, proved in Lean
+  as `Release010.Approximate.PR3.cost_le_cube_root`. It does not change the bounds on W(ε).
 - [formal/](formal): the Lean project. Run `lake build CatalystSize` (toolchain v4.28.0, Mathlib v4.28.0).
 - [verification/d2check.py](verification/d2check.py): exact rational check of the witness, positivity and the
   corollary arithmetic (log included, 0 failures). [verification/sabotage.py](verification/sabotage.py) is a
