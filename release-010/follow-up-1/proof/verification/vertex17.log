@@ -1,0 +1,17 @@
+Trace, full symmetric products, TP, preparation and four pole identities: PASS
+Angles, margins and response derivative: PASS
+(-1, -1) objective 1494016/4913 primal (-340480/4913, -1153536/4913) dual (11024/4913, 0, 6912/4913)
+(-1, 1) objective 735232/1989 primal (-350720/1989, 384512/1989) dual (5384/1989, 640/663, 0)
+(1, -1) objective 813056/4913 primal (-340480/4913, -1153536/4913) dual (5272/4913, 0, 11520/4913)
+(1, 1) objective 11264/663 primal (-350720/1989, 384512/1989) dual (16/663, 128/221, 0)
+robust norm bound 3011510272/8146031 pole bound 6071896730/8146031
+log2(1/eps) 120 V1 dual 50/9 5m cluster minimum 2
+log2(1/eps) 122 V1 dual 98/9 5m cluster minimum 4
+log2(1/eps) 124 V1 dual 194/9 5m cluster minimum 8
+log2(1/eps) 126 V1 dual 386/9 5m cluster minimum 16
+log2(1/eps) 128 V1 dual 770/9 5m cluster minimum 32
+log2(1/eps) 130 V1 dual 1538/9 5m cluster minimum 64
+log2(1/eps) 132 V1 dual 3074/9 5m cluster minimum 128
+log2(1/eps) 134 V1 dual 6146/9 5m cluster minimum 256
+log2(1/eps) 136 V1 dual 12290/9 5m cluster minimum 512
+slope 1/2

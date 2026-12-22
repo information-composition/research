@@ -1,0 +1,12 @@
+============================== PART L: LITERAL D2 constants D=2^32, c=2^-320
+============================== PART S1: SCALED schedule, D=2^8, c=2^-12, u=2^-8 m^-1/2, r=1
+============================== PART S2: SCALED fixed member m=4, eps -> 0 on the continuum [u/4,u/2]
+{"m": 4, "eps": "delta*1", "labels": 127, "cert_failures": {}, "finite_rows": 254, "witness_failures": {}, "orders": [0], "lower_bound": 124, "s_eff": 520.0947361894724}
+{"m": 4, "eps": "delta*1/2", "labels": 253, "cert_failures": {}, "finite_rows": 506, "witness_failures": {}, "orders": [0], "lower_bound": 247, "s_eff": 262.1071411832711}
+{"m": 4, "eps": "delta*1/4", "labels": 505, "cert_failures": {}, "finite_rows": 1010, "witness_failures": {}, "orders": [0], "lower_bound": 493, "s_eff": 131.57310851877267}
+{"m": 4, "eps": "delta*1/8", "labels": 1009, "cert_failures": {}, "finite_rows": 2018, "witness_failures": {}, "orders": [0], "lower_bound": 986, "s_eff": 65.9170183904817}
+{"m": 4, "eps": "delta*1/16", "labels": 2017, "cert_failures": {}, "finite_rows": 4034, "witness_failures": {}, "orders": [0], "lower_bound": 1971, "s_eff": 32.99119801960972}
+{"m": 4, "eps": "delta*1/32", "labels": 4033, "cert_failures": {}, "finite_rows": 8067, "witness_failures": {}, "orders": [0], "lower_bound": 3942, "s_eff": 16.5037803359084}
+fit fixed member m=4: labels ~ eps^-0.9980
+============================== PART S3: SCALED m=64, sweep c (constants outside D2 when c is large)
+DONE run_d2
