@@ -1,18 +1,18 @@
 \documentclass[10pt]{article}
-\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[a4paper,hmargin=22mm,top=19.5mm,bottom=18.5mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,longtable,calc,array,adjustbox,xcolor,hyperref,fancyhdr}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=black,pdfauthor={Daniel Burke (submitted research)},pdftitle={A two-thirds lower bound for approximate classical memory}}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=black,pdfauthor={Daniel Burke},pdftitle={A two-thirds lower bound for approximate classical memory}}
 \pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
-\lhead{\small Information Composition}\rhead{\small Release 010 \ensuremath{\cdot}\ Author review}\cfoot{\thepage}
+\lhead{\small Information Composition}\rhead{\small Release 010 \ensuremath{\cdot}\ Follow-up 1}\cfoot{\thepage}
 \setcounter{secnumdepth}{-1}
 \setlength{\emergencystretch}{2em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\real}[1]{#1}
 \providecommand{\pandocbounded}[1]{#1}
-\newcommand{\src}[2]{\href{https://github.com/dtburke/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/information-composition/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/#1}{#2}}
 \title{\textbf{A two-thirds lower bound for approximate classical memory}\\[1mm]\large Exact product return in ternary-input qubit experiments}
-\author{Daniel Burke\\[-1mm]\small Submitted research, prepared for author review}
-\date{22 December 2026 \quad $\cdot$ \quad Not a published addendum}
+\author{Daniel Burke\\[-1mm]\small\href{https://orcid.org/0009-0004-9223-5655}{ORCID: 0009-0004-9223-5655}\quad$\cdot$\quad\href{mailto:dan@information-composition.com}{dan@information-composition.com}}
+\date{22 December 2026}
 \begin{document}\maketitle\thispagestyle{plain}
 \begin{abstract}
 A faithful qubit can assist some finite statistical experiments for which every classical helper needs many labels, even if its output is only required to be accurate to total variation $\varepsilon$. The helper itself must return exactly, uncorrelated with that output, for every hypothesis. For three physical inputs and two outputs, write $W(\varepsilon)$ for the worst-case minimum classical label count. We give a lower bound of order $\varepsilon^{-2/3}$ for this quantity. The elementary upper bound is of order $\varepsilon^{-1}$. The hard qubit instrument varies with the tolerance. By contrast, the particular fixed instrument from the preceding addendum admits an upper bound of order $\varepsilon^{-1/3}$ on its chart. Neither the worst-case exponent nor the optimal fixed-instrument rate is determined here.
@@ -27,7 +27,7 @@ For $0<\varepsilon\le 2^{-512}$,
 The quantity being counted is the \emph{number of classical labels}, not a number of bits or qubits. The supremum ranges over finite experiments of unrestricted row count. There is no uniform lower bound on positive input probabilities. The lower bound allows arbitrary finite real stochastic instruments and hypothesis-dependent label laws, not just protocols that keep one deterministic label. It proves neither a matching exponent for the worst case nor a lower bound with the qubit instrument fixed.
 
 \paragraph{Guide to the proof.}
-Sections 1--3 below reproduce the mathematical argument of the \src{proof/D2-lower-bound.md}{submitted proof}, omitting the redundant premise tables but retaining the claims, estimates and example tables. Section 4 derives the stated error bound; Section 5 records the separate fixed-instrument estimate. The \href{https://doi.org/10.5281/zenodo.25009634}{parent paper} and its earlier \href{https://github.com/information-composition/research/pull/3}{fixed-instrument addendum} are not revised by this work.
+Sections 1--3 below reproduce the mathematical argument of the \src{proof/D2-lower-bound.md}{submitted proof}, omitting the redundant premise tables but retaining the claims, estimates and example tables. Section 4 derives the stated error bound; Section 5 records the separate fixed-instrument estimate. Related work: the \href{https://doi.org/10.5281/zenodo.25009634}{Release 010 parent paper} and Daniel Burke's earlier \emph{A fixed qubit instrument with unbounded classical label cost} (\href{https://doi.org/10.5281/zenodo.25110742}{doi:10.5281/zenodo.25110742}; \href{https://github.com/information-composition/research/pull/3}{source, PR \#3}). The earlier paper treats exact outputs; the fixed-instrument cube-root upper bound for approximate outputs in Section 5 is a result of the present work.
 \subsection{Model}\label{model}
 
 Let \(I\) be finite and nonempty, \(X=\{1,2,3\}\), \(Y=\{+,-\}\). Each \(p_i\) on X and \(q_i\) on Y is a strictly positive normalized probability row. An admissible table has trace-one positive definite \(H_i\in M_2(\mathbb C)\) and common complex-linear completely positive maps \(A_{y,x}:M_2(\mathbb C)\to M_2(\mathbb C)\). Each \(\sum_y A_{y,x}\) preserves trace. For every i,y,
@@ -79,7 +79,7 @@ For assignments \(u<w_0\) put \(\Delta=w_0-u,\ \mathcal E=\Delta E/\varepsilon\)
 \begin{equation*}\begin{adjustbox}{max width=.94\linewidth}$\displaystyle \mathcal E-J=(z-u)(z-w_0)(B+A z).$\end{adjustbox}\end{equation*}
 Divide the first test of (2.1) by \((u-b)(w_0-b)>1/128\). On the factored part the three tests are then \(\Re(w_j(B+iA))\) with
 \begin{equation*}\begin{adjustbox}{max width=.94\linewidth}$\displaystyle w_1=1-ib,\quad w_2=-2\bar R_0(i-u)(i-w_0),\quad w_3=w_2/2-i M^2.$\end{adjustbox}\end{equation*}
-Thus \(-\Re(w_j(B+iA))\le r_j,\ r=(128,24,12)\). Replacing \(a,b,u,w_0\) by \(1/3,1/4,3/8,3/8\) changes each complex coefficient by at most \(32\eta\), by product differences using \(|R_0|,|(i-u)(i-w_0)|\le2\), changes at most \(3\eta,4\eta\), respectively. For each of the four sign objectives on \((B,A)\), \href{https://github.com/dtburke/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/proof/verification/vertex17.log}{the log} gives a feasible primal attaining the nonnegative dual value F' at these central coefficients, with dual sum G'. Using the dual for the actual signs gives
+Thus \(-\Re(w_j(B+iA))\le r_j,\ r=(128,24,12)\). Replacing \(a,b,u,w_0\) by \(1/3,1/4,3/8,3/8\) changes each complex coefficient by at most \(32\eta\), by product differences using \(|R_0|,|(i-u)(i-w_0)|\le2\), changes at most \(3\eta,4\eta\), respectively. For each of the four sign objectives on \((B,A)\), \href{https://github.com/information-composition/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/proof/verification/vertex17.log}{the log} gives a feasible primal attaining the nonnegative dual value F' at these central coefficients, with dual sum G'. Using the dual for the actual signs gives
 \begin{equation*}\begin{adjustbox}{max width=.94\linewidth}$\displaystyle |B|+|A|\le F'+32\eta G'(|B|+|A|),\quad
  |B|+|A|\le3011510272/8146031,\quad |E(i)|\le 1024\varepsilon/\Delta .$\end{adjustbox}\tag{2.2}\end{equation*}
 No assumption on the actual optimizer's signs enters the four dual checks.
@@ -102,7 +102,7 @@ By (2.2) any two assignments then have \(\Delta<n\eta/(48m)\) for \(\varepsilon\
 
 Instead put five nodes at offsets \(j\epsilon_m/32,\ -2\le j\le2\), from each midpoint of m equal subdivisions of J. The gap between different clusters exceeds \(\eta/(2m)\), so continuing capacity is at most \(5(1+\lfloor n/24\rfloor)\). The LP with separate nonnegative variables for the two types of class and demand \(5m\) has feasible price \(1/5\) per node for either type. The primal with m retained singletons emitting the corresponding center's output on every input is feasible by the derivative bound. All rows have error at most \(\epsilon_m/16\), proving D1.
 
-\textbf{Examples, not proof.} Exact LP certificates and the slope of \(\log_2 M_\varepsilon\) against \(\log_2(1/\varepsilon)\), with intercept, are in \href{https://github.com/dtburke/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/proof/verification/vertex17.log}{vertex17.log}.
+\textbf{Examples, not proof.} Exact LP certificates and the slope of \(\log_2 M_\varepsilon\) against \(\log_2(1/\varepsilon)\), with intercept, are in \href{https://github.com/information-composition/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/proof/verification/vertex17.log}{vertex17.log}.
 
 \begin{longtable}[]{@{}rrr@{}}
 \toprule\noalign{}
@@ -216,7 +216,7 @@ Suppose two assignments of a continuing class of size \(n\le m\) have distance a
 Since \(\eta/(uv)\le T\le c\), after dividing by uv the right side is at most \(R=2^{12}v z+512 T+512 c(H_++H_-+vY)\). If \(H\ge0\), the index with \(e_j J\ge0\) gives \(Y\le2R\). Index 2 then gives \(H/2\le R+3Y\). For \(H<0\) the same selected index gives \(Y\le2R+6H_-\). Combining with the average derivative of (3.1) between the assignments gives
 \begin{equation*}\begin{adjustbox}{max width=.94\linewidth}$\displaystyle H_+\le14R,\qquad Y\le 2R+6H_-,\qquad
  z/8+H_-/16-H_+-vY\le8192T .$\end{adjustbox}\tag{3.3}\end{equation*}
-The derivative bound uses \(|E|\le3\delta\) at each endpoint. Divide the variables by T and increase v on the right to \(2^{-62}\), including the \(vY\) moved to the right in the last inequality. The rational LP maximizing the sum of the four nonnegative variables in this relaxation has ceiling 1728513 by \href{https://github.com/dtburke/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/proof/verification/words.log}{matched primal and dual}. Hence
+The derivative bound uses \(|E|\le3\delta\) at each endpoint. Divide the variables by T and increase v on the right to \(2^{-62}\), including the \(vY\) moved to the right in the last inequality. The rational LP maximizing the sum of the four nonnegative variables in this relaxation has ceiling 1728513 by \href{https://github.com/information-composition/research/blob/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1/proof/verification/words.log}{matched primal and dual}. Hence
 \begin{equation*}\begin{adjustbox}{max width=.94\linewidth}$\displaystyle z+Y+H_++H_-\le 2^{24}T,\quad U\le2,\quad |Z|\le2^{27}u T .$\end{adjustbox}\end{equation*}
 In particular \(R_j/2\le L_j(0)\le2 R_j\), by the expression for \(L_j\) and \(d_j\le 2^{24}s_j T\). The zero-tilt radial deficit before division is bounded by
 \(2^{12}uv^2 z+512\eta U+3u s_j|H|+3u|J|\le2^{28}uvT\).
@@ -286,7 +286,7 @@ general stochastic helpers.
 
 \smallskip\noindent
 \textbf{Reproducibility.} The exact files are pinned at
-\href{https://github.com/dtburke/research/tree/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1}{\texttt{160f4e5}}.
+\href{https://github.com/information-composition/research/tree/160f4e5f28b153060e27e8041de33617b9846d36/release-010/follow-up-1}{\texttt{160f4e5}}.
 Use Lean and Mathlib v4.28.0 as pinned in \texttt{formal/}, then run
 \texttt{lake build CatalystSize} there. From the supplement root,
 \texttt{sha256sum -c SHA256SUMS} checks the 103 named files.
@@ -296,10 +296,14 @@ control: its output should report six failed tests, not zero.
 These finite examples complement, not replace, the proofs.
 
 \smallskip\noindent
-\textbf{Provenance and author-review status.}
-Submitted proof, formalization, and computational materials:
-Daniel Burke, \href{https://github.com/information-composition/research/pull/5}{public pull request 5}.
-This editorial rendering is for author approval. It is not an independent
-peer-reviewed publication. The final byline, disclosures, acknowledgments,
-license and exact publication files are pending confirmation for this work.
+\textbf{Contribution and AI use.}
+The proofs were developed with substantial AI assistance. Every claim was then checked by an independent review and by a Lean 4 formalization of the headline theorem, which uses only the standard axioms. The author is responsible for the content.
+The scope of the formalization is specified above; independent review here does not mean external journal peer review.
+
+\smallskip\noindent
+\textbf{Source and license.}
+Daniel Burke contributed the proof, formalization and computational materials in
+\href{https://github.com/information-composition/research/pull/5}{PR \#5}.
+This manuscript and its \LaTeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
 \end{document}
