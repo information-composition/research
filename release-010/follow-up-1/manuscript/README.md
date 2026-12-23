@@ -1,13 +1,17 @@
 # A two-thirds lower bound for approximate classical memory
 
-**Daniel Burke · Release 010, Follow-up 1.** [Final PDF](approximate_classical_memory.pdf) · [Editable LaTeX](approximate_classical_memory.tex). These are the exact release files submitted for the author's final signoff in [PR #6](https://github.com/information-composition/research/pull/6).
+Daniel Burke · [ORCID 0009-0004-9223-5655](https://orcid.org/0009-0004-9223-5655) · 22 December 2026
+
+[PDF](approximate_classical_memory.pdf) · [LaTeX source](approximate_classical_memory.tex) · [DOI 10.5281/zenodo.25552686](https://doi.org/10.5281/zenodo.25552686)
+
+This is a separately citable follow-up to [Release 010](https://doi.org/10.5281/zenodo.25009634), presenting Daniel Burke's proof and Lean 4 formalization from [PR #5](https://github.com/information-composition/research/pull/5). See the [proof and verification index](../README.md) and the [author review and signoff in PR #6](https://github.com/information-composition/research/pull/6) ([metadata and license confirmation](https://github.com/information-composition/research/pull/6#issuecomment-7957065738)). No affiliation or acknowledgments are listed, as requested.
+
+Preprint. Manuscript and LaTeX source licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 | File | SHA-256 |
 |---|---|
 | `approximate_classical_memory.pdf` | `0e7abf4062c1b36fa1de0fe3fc19bed0b4c673b32a8fdc29cd9bb4abcdfc6030` |
 | `approximate_classical_memory.tex` | `45e8a3f7ebdee622b516516e0c900c0b55851f50154702c30e3fe1f012917e57` |
-
-Daniel [confirmed the scope, byline, disclosure and CC BY 4.0 manuscript/TeX license](https://github.com/information-composition/research/pull/6#issuecomment-7957065738). No affiliation or acknowledgments are listed, as requested.
 
 Related publications: [Release 010 parent paper](https://doi.org/10.5281/zenodo.25009634) and Daniel Burke, [*A fixed qubit instrument with unbounded classical label cost*](https://doi.org/10.5281/zenodo.25110742) ([PR #3](https://github.com/information-composition/research/pull/3)). The latter treats exact outputs; the approximate fixed-chart cube-root upper is in [the present proof contribution](https://github.com/information-composition/research/pull/5).
 
